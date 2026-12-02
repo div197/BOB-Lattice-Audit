@@ -1,0 +1,147 @@
+{
+  "bead": 108,
+  "chapter": 9,
+  "title": "Unified Synthesis Audit (The Meru Bead)",
+  "status": "PASS",
+  "metrics": {
+    "total_beads_verified": 108,
+    "total_passed": 108,
+    "ch1_to_9_elapsed_sec": 108.944,
+    "max_lean_rss_mb": 421.9,
+    "chapter_summary": {
+      "1": {
+        "chapter": 1,
+        "elapsed_sec": 5.982,
+        "count": 12,
+        "passed": 12,
+        "file": "/Users/suru/Documents/BOB-Lattice/mala-research/results/ch1.json"
+      },
+      "2": {
+        "chapter": 2,
+        "elapsed_sec": 2.267,
+        "count": 12,
+        "passed": 12,
+        "file": "/Users/suru/Documents/BOB-Lattice/mala-research/results/ch2.json"
+      },
+      "3": {
+        "chapter": 3,
+        "elapsed_sec": 10.833,
+        "count": 12,
+        "passed": 12,
+        "file": "/Users/suru/Documents/BOB-Lattice/mala-research/results/ch3.json"
+      },
+      "4": {
+        "chapter": 4,
+        "elapsed_sec": 19.538,
+        "count": 12,
+        "passed": 12,
+        "file": "/Users/suru/Documents/BOB-Lattice/mala-research/results/ch4.json"
+      },
+      "5": {
+        "chapter": 5,
+        "elapsed_sec": 65.637,
+        "count": 12,
+        "passed": 12,
+        "file": "/Users/suru/Documents/BOB-Lattice/mala-research/results/ch5.json"
+      },
+      "6": {
+        "chapter": 6,
+        "elapsed_sec": 0.118,
+        "count": 12,
+        "passed": 12,
+        "file": "/Users/suru/Documents/BOB-Lattice/mala-research/results/ch6.json"
+      },
+      "7": {
+        "chapter": 7,
+        "elapsed_sec": 3.388,
+        "count": 12,
+        "passed": 12,
+        "file": "/Users/suru/Documents/BOB-Lattice/mala-research/results/ch7.json"
+      },
+      "8": {
+        "chapter": 8,
+        "elapsed_sec": 0.088,
+        "count": 12,
+        "passed": 12,
+        "file": "/Users/suru/Documents/BOB-Lattice/mala-research/results/ch8.json"
+      },
+      "9": {
+        "chapter": 9,
+        "elapsed_sec": 1.093,
+        "count": 11,
+        "passed": 11,
+        "file": "/Users/suru/Documents/BOB-Lattice/mala-research/results/ch9.json"
+      }
+    },
+    "headline_comparison": [
+      {
+        "id": "P1_copy_count_2_840",
+        "paper": "Paper 1 (Parts 1 & 5)",
+        "anthropic_headline_bound": "N <= 2^840 copies at m=1024 (Thm 5.2) / 2^551 (Thm 37.13)",
+        "tightest_observed_bound": "kappa p90 is 11 bits lower at r=4, R=145m^2; HNF nu>=2r hits 1.00 full rank vs nu=65536; BKZ q compression=96.0x at m=4; tight R=O(m) saves 57.279 bits log2 N at r=4; Part 5 drops m=1024 log2 copies from 840.12 -> 600.08",
+        "classification": "MIXED: MIX OF PROOF SLACK & GENUINE 2-GROUP WALL",
+        "proof_slack_components": [
+          "Conservative R = 145 m^2 vs BKZ-reduced O(m) and 12*m^2 dual-norm tail (+17 shift).",
+          "Union-bound kappa formula 2^kappa >= 2dR vs empirical p90 inner-product tail (~4\u201312 bits slack).",
+          "HNF oversampling nu = 4rd vs observed full-rank threshold nu ~ 2r."
+        ],
+        "genuine_wall_components": [
+          "Minkowski Level-4 sharpness (Bead 2): modulus 2 collapses reflection -I and 1-2p.",
+          "Symmetric matrix lift leak (Bead 5): x*y = x + y + 2xGy exits Sym_r once r >= 3.",
+          "Flat isotypic spectrum (Bead 7): H cap Gamma_1 = {0} forces uniform ||P_eta Theta||^2 = 2^{-r^2} across all characters."
+        ]
+      },
+      {
+        "id": "P1_weyl_rank_n_52k2",
+        "paper": "Paper 1 (Parts 3\u20135 & Ideal-SVP)",
+        "anthropic_headline_bound": "Sampler rank >= n^{52 k^2} (~2^{10400} at k=5, n=256; Remark 23.9)",
+        "tightest_observed_bound": "Andres exterior-power mu_max(wedge^c U) <= p_U(c) had 0/1000 violations; rk L_nu vs d(nu) trims +2.83148 slack at delta=5; N=2->1 tower F beats Prop 23.5 Theta_0^4 (~5.8e+06) down to 16x; at n=1024, Thm B Ideal-SVP beats Thm 26.3 by 17766.0x at sampler rank log2=2080.0",
+        "classification": "MIXED: BOOTSTRAP CONSTANT SLACK OVER GENUINE REPRESENTATION WALL",
+        "proof_slack_components": [
+          "Prop 23.5 / Remark 23.9 worst-case trace & Weyl constants (Theta_0^4, 17N^{88}, +(1/2)ln d(nu) error absent empirically).",
+          "Tailored majorization cuts trace bound s by 5x\u201315x (Bead 28); Quadrics condition number cut 11.4x -> 2.0x (Bead 35)."
+        ],
+        "genuine_wall_components": [
+          "Fourth-root bootstrap recurrence M^{1/4} vs (ln M)^4 forces M >= 2^{25+} even at unit constants (Bead 30).",
+          "Polynomial Weyl representation dimension growth O(m^{g(delta-g)}) hits 8721 already at delta=4, m=16, g=2 (Bead 43).",
+          "Non-CM Kummer Galois conjugation |C|^{log n} -> 1.7e8 at n=54 and root-discriminant growth (Beads 64, 71)."
+        ]
+      },
+      {
+        "id": "P1_sigma_over_q_n_half",
+        "paper": "Paper 1 (Part 2: ML-KEM / ML-DSA / Falcon)",
+        "anthropic_headline_bound": "Real-world MLWE / MSIS wall: sigma/q < n^{-1/2} (Thms 9.1, C, D; Table 12.1)",
+        "tightest_observed_bound": "Reverse Minkowski t_0=1.2427 vs 10(ln n+2)=54.6574 (43.98x slack at n=32); ML-KEM toy recovers secret past Thm 9.1 3x bound (Bead 53), YET Kannan fails sharply at sigma/q=0.0078 << n^{-1/2}=0.25 for d=m=2; ML-DSA-87 Prop 12.7 bound=476.769 > 1 (needs n>558.9); Falcon-1024 only 5.5% < q; ML-DSA-87 Phi*q^{d/k}=24760291 > q",
+        "classification": "GENUINE GEOMETRIC & PARAMETER WALL (FIXED RING n=256)",
+        "proof_slack_components": [
+          "Reverse Minkowski 10(ln n + 2) vs actual ~1.1\u20131.24 (>35x inflation; improved by [LRR26]).",
+          "Theorem 9.1's 3x safety factor in 3*sigma*sqrt(kn) <= q^{1/k}."
+        ],
+        "genuine_wall_components": [
+          "Fixed-rank ring n=256 blocks asymptotic n -> inf advantage in ML-KEM & ML-DSA; increasing security grows k,d instead.",
+          "Euclidean/information-theoretic threshold ||(s,e)|| < nd_min(Lambda_A) halts fixed-ratio MLWE below n^{-1/2}.",
+          "ML-DSA-65/87 Theorem D MSIS bound exceeds trivial vector q; Falcon-512/1024 key norms exceed sqrt(q) (0% pass Euclidean Cor 13.8)."
+        ]
+      },
+      {
+        "id": "P2_P3_P4_classical_q_2_n_half",
+        "paper": "Papers 2, 3 & 4 (Dequantization, Dual Converse & Classical LWE)",
+        "anthropic_headline_bound": "Paper 4 classical GapSVP requires modulus q >= 2^{n/2} / alpha (Thm 1.2) & Paper 3 |theta_1 K| >= 2 (Cor 21.3)",
+        "tightest_observed_bound": "Paper 2 smoothing s_i/nd_i=1.2987..1.3458 vs Remark 3.11=39.22; Voronoi hit rate decays 0.05842 (n=4) -> 2.215e-06 (n=12); Paper 3 Blaschke err -> 1.22e-19 at J=20; Remark 6.4 row error=0.3412 (n=8) -> 0.1448 (n=48) (~sqrt(2/n)); Bost tensor ratio=1.0..1.0 across 12 pairs (rk<=18); Random GSO slope=0.0411 (LLL) vs 0.5 worst-case; [LRR26] cuts k=3 GapSVP crossover 3.43e+15 -> 332,105; All 3 Lean 4 proofs pass in <= 0.21s, <= 421.9 MB RSS",
+        "classification": "MIXED: WORST-CASE LLL/RSD SLACK VS VORONOI / COMPLEXITY / ADVICE WALLS",
+        "proof_slack_components": [
+          "Paper 4 worst-case LLL GSO spread 0.50n bits vs 0.041n typical random Goldstein-Mayer slope (replaceable by BKZ-beta trade-off).",
+          "Paper 4 reverse Minkowski RSD17 ln r vs [LRR26] sqrt(ln r), pulling k=3 crossover down by ~10^{10} in n.",
+          "Paper 2 Remark 3.11 smoothing constant ~35\u201339 vs observed ~1.30\u20131.35."
+        ],
+        "genuine_wall_components": [
+          "Problem 23.2 Voronoi inradius trap: classical BDD strictly inside 0.5*lambda_1(X^*) reveals zero lattice info locally.",
+          "Single-copy quantum advice reflection failure (Fact A.3 / Bead 96) and Cor 21.3 SVP_poly collapse if theta_1 K < 2.",
+          "Paper 4 Cor 1.4 poly-modulus requires dimension n' = tilde(n^2) and k^2 n^4-bit public keys; Bost's tensor problem stays open beyond rank <= 18."
+        ]
+      }
+    ],
+    "report_path": "/Users/suru/Documents/BOB-Lattice/mala-research/MALA_REPORT.md"
+  },
+  "takeaway": "Aggregated all 107 verified empirical/formal probes in 108.94s (Lean 4 peak 421.9 MB < 2048 MB): cleanly separates reducible proof-artifact slack (R=145m^2, t_0=10(ln n+2), 0.50n LLL slope, RSD17 ln r) from genuine walls (Minkowski mod-4, 2^{-r^2} flat spectrum, n=256 ML-KEM/DSA/Falcon geometry, Problem 23.2 Voronoi inradius, Fact A.3 quantum advice, Cor 1.4 key-size & Weyl bootstrap barriers)."
+}

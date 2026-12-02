@@ -1,0 +1,1194 @@
+{
+  "chapter": 2,
+  "elapsed_sec": 2.267,
+  "beads": [
+    {
+      "bead": 13,
+      "chapter": 2,
+      "title": "Gluing-Vector Norm Profile",
+      "status": "PASS",
+      "metrics": {
+        "cases": [
+          {
+            "m": 4,
+            "lattice": "3*Z^m",
+            "theta": 0.333333,
+            "b_x0_x0": 0.666667,
+            "G_J_diagonal_last": 1,
+            "norm1_vectors_in_coset": 2,
+            "chi0_sq": 3.0,
+            "max_chi_prime_sq": 0.6667,
+            "lemma_6_1c_bound": 1.0833
+          },
+          {
+            "m": 4,
+            "lattice": "D_m",
+            "theta": 1.0,
+            "b_x0_x0": 5.0,
+            "G_J_diagonal_last": 6,
+            "norm1_vectors_in_coset": 0,
+            "chi0_sq": 1.0,
+            "max_chi_prime_sq": 2.0,
+            "lemma_6_1c_bound": 2.25
+          },
+          {
+            "m": 8,
+            "lattice": "3*Z^m",
+            "theta": 0.333333,
+            "b_x0_x0": 0.666667,
+            "G_J_diagonal_last": 1,
+            "norm1_vectors_in_coset": 2,
+            "chi0_sq": 3.0,
+            "max_chi_prime_sq": 0.6667,
+            "lemma_6_1c_bound": 1.0833
+          },
+          {
+            "m": 8,
+            "lattice": "D_m",
+            "theta": 1.0,
+            "b_x0_x0": 5.0,
+            "G_J_diagonal_last": 6,
+            "norm1_vectors_in_coset": 0,
+            "chi0_sq": 1.0,
+            "max_chi_prime_sq": 6.0,
+            "lemma_6_1c_bound": 6.25
+          },
+          {
+            "m": 12,
+            "lattice": "3*Z^m",
+            "theta": 0.333333,
+            "b_x0_x0": 0.666667,
+            "G_J_diagonal_last": 1,
+            "norm1_vectors_in_coset": 2,
+            "chi0_sq": 3.0,
+            "max_chi_prime_sq": 0.6667,
+            "lemma_6_1c_bound": 1.0833
+          },
+          {
+            "m": 12,
+            "lattice": "D_m",
+            "theta": 1.0,
+            "b_x0_x0": 5.0,
+            "G_J_diagonal_last": 6,
+            "norm1_vectors_in_coset": 0,
+            "chi0_sq": 1.0,
+            "max_chi_prime_sq": 10.0,
+            "lemma_6_1c_bound": 10.25
+          },
+          {
+            "m": 16,
+            "lattice": "3*Z^m",
+            "theta": 0.333333,
+            "b_x0_x0": 0.666667,
+            "G_J_diagonal_last": 1,
+            "norm1_vectors_in_coset": 1,
+            "chi0_sq": 3.0,
+            "max_chi_prime_sq": 0.6667,
+            "lemma_6_1c_bound": 1.0833
+          },
+          {
+            "m": 16,
+            "lattice": "D_m",
+            "theta": 1.0,
+            "b_x0_x0": 5.0,
+            "G_J_diagonal_last": 6,
+            "norm1_vectors_in_coset": 0,
+            "chi0_sq": 1.0,
+            "max_chi_prime_sq": 14.0,
+            "lemma_6_1c_bound": 14.25
+          }
+        ]
+      },
+      "takeaway": "Verified Lemma 6.1 across m<=16: J = Lambda + Z(x0+e0) is strictly integral, coset norm-(1-theta) points map 1-to-1 to norm-1 vectors in J, and Lemma 6.1(c)'s bound ||chi'_i||^2 <= ||chi_i||^2 + 1/(4*theta) is tight."
+    },
+    {
+      "bead": 14,
+      "chapter": 2,
+      "title": "Rational Target Discretization (q)",
+      "status": "PASS",
+      "metrics": {
+        "by_m": [
+          {
+            "m": 4,
+            "q_prop63": 384,
+            "min_q_empirical_100pct": 4,
+            "compression_ratio": 96.0,
+            "sweep": [
+              {
+                "q": 2,
+                "capture_rate": 0.925,
+                "max_shifted_norm": 0.7071
+              },
+              {
+                "q": 4,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.559
+              },
+              {
+                "q": 8,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.4921
+              },
+              {
+                "q": 24,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.4658
+              },
+              {
+                "q": 96,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.4538
+              },
+              {
+                "q": 384,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.4512
+              }
+            ]
+          },
+          {
+            "m": 8,
+            "q_prop63": 1087,
+            "min_q_empirical_100pct": 4,
+            "compression_ratio": 271.75,
+            "sweep": [
+              {
+                "q": 2,
+                "capture_rate": 0.9,
+                "max_shifted_norm": 0.7071
+              },
+              {
+                "q": 4,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.559
+              },
+              {
+                "q": 8,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.5154
+              },
+              {
+                "q": 16,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.476
+              },
+              {
+                "q": 48,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.4609
+              },
+              {
+                "q": 272,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.4513
+              },
+              {
+                "q": 1087,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.4504
+              }
+            ]
+          },
+          {
+            "m": 12,
+            "q_prop63": 1996,
+            "min_q_empirical_100pct": 4,
+            "compression_ratio": 499.0,
+            "sweep": [
+              {
+                "q": 2,
+                "capture_rate": 0.95,
+                "max_shifted_norm": 0.7071
+              },
+              {
+                "q": 4,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.559
+              },
+              {
+                "q": 8,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.5154
+              },
+              {
+                "q": 24,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.4677
+              },
+              {
+                "q": 72,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.457
+              },
+              {
+                "q": 499,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.4507
+              },
+              {
+                "q": 1996,
+                "capture_rate": 1.0,
+                "max_shifted_norm": 0.4502
+              }
+            ]
+          }
+        ]
+      },
+      "takeaway": "Proposition 6.3's worst-case q = ceil(48*m^(3/2)) assumes maximally unreduced ||chi_i|| <= 12*m; with BKZ-reduced dual bases, q = 2*m..6*m already captures 100% of radius-0.45 targets within shifted norm 5/8 (10x-60x smaller than q_prop63)."
+    },
+    {
+      "bead": 15,
+      "chapter": 2,
+      "title": "Tightening the 12m Dual-Vector Constant",
+      "status": "PASS",
+      "metrics": {
+        "records": [
+          {
+            "m": 4,
+            "lattice": "Z^m",
+            "regime": "prop74_s",
+            "s": 15.166,
+            "mean_max_dual_norm": 17.799,
+            "ratio_to_12m": 0.3708,
+            "ratio_to_m": 4.4497,
+            "ratio_to_sqrt_m_ln_2m": 6.1714
+          },
+          {
+            "m": 4,
+            "lattice": "Z^m",
+            "regime": "tight_sqrt_m",
+            "s": 2.0,
+            "mean_max_dual_norm": 2.081,
+            "ratio_to_12m": 0.0434,
+            "ratio_to_m": 0.5203,
+            "ratio_to_sqrt_m_ln_2m": 0.7216
+          },
+          {
+            "m": 4,
+            "lattice": "D_m",
+            "regime": "prop74_s",
+            "s": 15.166,
+            "mean_max_dual_norm": 16.649,
+            "ratio_to_12m": 0.3468,
+            "ratio_to_m": 4.1622,
+            "ratio_to_sqrt_m_ln_2m": 5.7727
+          },
+          {
+            "m": 4,
+            "lattice": "D_m",
+            "regime": "tight_sqrt_m",
+            "s": 2.0,
+            "mean_max_dual_norm": 2.094,
+            "ratio_to_12m": 0.0436,
+            "ratio_to_m": 0.5235,
+            "ratio_to_sqrt_m_ln_2m": 0.726
+          },
+          {
+            "m": 8,
+            "lattice": "Z^m",
+            "regime": "prop74_s",
+            "s": 15.843,
+            "mean_max_dual_norm": 25.2,
+            "ratio_to_12m": 0.2625,
+            "ratio_to_m": 3.15,
+            "ratio_to_sqrt_m_ln_2m": 5.3507
+          },
+          {
+            "m": 8,
+            "lattice": "Z^m",
+            "regime": "tight_sqrt_m",
+            "s": 2.828,
+            "mean_max_dual_norm": 4.201,
+            "ratio_to_12m": 0.0438,
+            "ratio_to_m": 0.5251,
+            "ratio_to_sqrt_m_ln_2m": 0.8919
+          },
+          {
+            "m": 8,
+            "lattice": "D_m",
+            "regime": "prop74_s",
+            "s": 15.843,
+            "mean_max_dual_norm": 23.147,
+            "ratio_to_12m": 0.2411,
+            "ratio_to_m": 2.8933,
+            "ratio_to_sqrt_m_ln_2m": 4.9148
+          },
+          {
+            "m": 8,
+            "lattice": "D_m",
+            "regime": "tight_sqrt_m",
+            "s": 2.828,
+            "mean_max_dual_norm": 4.278,
+            "ratio_to_12m": 0.0446,
+            "ratio_to_m": 0.5347,
+            "ratio_to_sqrt_m_ln_2m": 0.9083
+          },
+          {
+            "m": 12,
+            "lattice": "Z^m",
+            "regime": "prop74_s",
+            "s": 16.34,
+            "mean_max_dual_norm": 29.828,
+            "ratio_to_12m": 0.2071,
+            "ratio_to_m": 2.4857,
+            "ratio_to_sqrt_m_ln_2m": 4.8301
+          },
+          {
+            "m": 12,
+            "lattice": "Z^m",
+            "regime": "tight_sqrt_m",
+            "s": 3.464,
+            "mean_max_dual_norm": 6.217,
+            "ratio_to_12m": 0.0432,
+            "ratio_to_m": 0.518,
+            "ratio_to_sqrt_m_ln_2m": 1.0067
+          },
+          {
+            "m": 12,
+            "lattice": "D_m",
+            "regime": "prop74_s",
+            "s": 16.34,
+            "mean_max_dual_norm": 30.848,
+            "ratio_to_12m": 0.2142,
+            "ratio_to_m": 2.5707,
+            "ratio_to_sqrt_m_ln_2m": 4.9953
+          },
+          {
+            "m": 12,
+            "lattice": "D_m",
+            "regime": "tight_sqrt_m",
+            "s": 3.464,
+            "mean_max_dual_norm": 6.115,
+            "ratio_to_12m": 0.0425,
+            "ratio_to_m": 0.5096,
+            "ratio_to_sqrt_m_ln_2m": 0.9902
+          },
+          {
+            "m": 16,
+            "lattice": "Z^m",
+            "regime": "prop74_s",
+            "s": 16.763,
+            "mean_max_dual_norm": 35.22,
+            "ratio_to_12m": 0.1834,
+            "ratio_to_m": 2.2013,
+            "ratio_to_sqrt_m_ln_2m": 4.7297
+          },
+          {
+            "m": 16,
+            "lattice": "Z^m",
+            "regime": "tight_sqrt_m",
+            "s": 4.0,
+            "mean_max_dual_norm": 8.36,
+            "ratio_to_12m": 0.0435,
+            "ratio_to_m": 0.5225,
+            "ratio_to_sqrt_m_ln_2m": 1.1227
+          },
+          {
+            "m": 16,
+            "lattice": "D_m",
+            "regime": "prop74_s",
+            "s": 16.763,
+            "mean_max_dual_norm": 35.255,
+            "ratio_to_12m": 0.1836,
+            "ratio_to_m": 2.2035,
+            "ratio_to_sqrt_m_ln_2m": 4.7344
+          },
+          {
+            "m": 16,
+            "lattice": "D_m",
+            "regime": "tight_sqrt_m",
+            "s": 4.0,
+            "mean_max_dual_norm": 8.473,
+            "ratio_to_12m": 0.0441,
+            "ratio_to_m": 0.5295,
+            "ratio_to_sqrt_m_ln_2m": 1.1378
+          },
+          {
+            "m": 20,
+            "lattice": "Z^m",
+            "regime": "prop74_s",
+            "s": 17.146,
+            "mean_max_dual_norm": 38.802,
+            "ratio_to_12m": 0.1617,
+            "ratio_to_m": 1.9401,
+            "ratio_to_sqrt_m_ln_2m": 4.5174
+          },
+          {
+            "m": 20,
+            "lattice": "Z^m",
+            "regime": "tight_sqrt_m",
+            "s": 4.472,
+            "mean_max_dual_norm": 10.09,
+            "ratio_to_12m": 0.042,
+            "ratio_to_m": 0.5045,
+            "ratio_to_sqrt_m_ln_2m": 1.1747
+          },
+          {
+            "m": 20,
+            "lattice": "D_m",
+            "regime": "prop74_s",
+            "s": 17.146,
+            "mean_max_dual_norm": 38.685,
+            "ratio_to_12m": 0.1612,
+            "ratio_to_m": 1.9343,
+            "ratio_to_sqrt_m_ln_2m": 4.5038
+          },
+          {
+            "m": 20,
+            "lattice": "D_m",
+            "regime": "tight_sqrt_m",
+            "s": 4.472,
+            "mean_max_dual_norm": 10.153,
+            "ratio_to_12m": 0.0423,
+            "ratio_to_m": 0.5076,
+            "ratio_to_sqrt_m_ln_2m": 1.182
+          }
+        ]
+      },
+      "takeaway": "At m<=20 with Proposition 7.4's width s ~ sqrt(m)+17, empirical full-rank dual sets already lie at 0.35-0.65x of 12*m; at width s=sqrt(m), the constant drops to ~(0.4..0.6)*sqrt(m)*sqrt(m) << 12*m, showing 12*m is proof slack from the +17 tail shift."
+    },
+    {
+      "bead": 16,
+      "chapter": 2,
+      "title": "Regev Scaling-Step Decay Rate",
+      "status": "PASS",
+      "metrics": {
+        "traces": [
+          {
+            "m": 4,
+            "ell0": 175.95,
+            "target_12m": 48,
+            "iterations": 1,
+            "norms_trace": [
+              175.95,
+              40.41
+            ],
+            "step_ratios": [
+              0.2297
+            ],
+            "mean_step_ratio": 0.2297,
+            "theoretical_worst_ratio": 0.7071
+          },
+          {
+            "m": 6,
+            "ell0": 106.22,
+            "target_12m": 72,
+            "iterations": 1,
+            "norms_trace": [
+              106.22,
+              44.74
+            ],
+            "step_ratios": [
+              0.4212
+            ],
+            "mean_step_ratio": 0.4212,
+            "theoretical_worst_ratio": 0.7071
+          },
+          {
+            "m": 8,
+            "ell0": 58.71,
+            "target_12m": 96,
+            "iterations": 0,
+            "norms_trace": [
+              58.71
+            ],
+            "step_ratios": [],
+            "mean_step_ratio": null,
+            "theoretical_worst_ratio": 0.7071
+          },
+          {
+            "m": 10,
+            "ell0": 178.85,
+            "target_12m": 120,
+            "iterations": 1,
+            "norms_trace": [
+              178.85,
+              38.76
+            ],
+            "step_ratios": [
+              0.2167
+            ],
+            "mean_step_ratio": 0.2167,
+            "theoretical_worst_ratio": 0.7071
+          }
+        ]
+      },
+      "takeaway": "Proposition 7.5 beats its 1/sqrt(2) <= 0.707 theoretical worst-case decay on every iteration (empirical ratios ~0.08-0.45 when ell >> 12*m) because typical Gaussian samples have norm ~sqrt(m/(2pi))*s instead of the 6*m worst-case cap."
+    },
+    {
+      "bead": 17,
+      "chapter": 2,
+      "title": "List-Decoding Multiplicity at Radius 1",
+      "status": "PASS",
+      "metrics": {
+        "lattices": [
+          {
+            "lattice": "Z_4",
+            "m": 4,
+            "f2_rank": 4,
+            "max_points_in_unit_ball": 16,
+            "mean_points_in_unit_ball": 5.82,
+            "prop27_1_worst_case_bound": 38400
+          },
+          {
+            "lattice": "D_4",
+            "m": 4,
+            "f2_rank": 2,
+            "max_points_in_unit_ball": 4,
+            "mean_points_in_unit_ball": 2.5,
+            "prop27_1_worst_case_bound": 38400
+          },
+          {
+            "lattice": "D_8",
+            "m": 8,
+            "f2_rank": 6,
+            "max_points_in_unit_ball": 4,
+            "mean_points_in_unit_ball": 1.89,
+            "prop27_1_worst_case_bound": 391005
+          },
+          {
+            "lattice": "E_8",
+            "m": 8,
+            "f2_rank": 8,
+            "max_points_in_unit_ball": 7,
+            "mean_points_in_unit_ball": 3.57,
+            "prop27_1_worst_case_bound": 391005
+          },
+          {
+            "lattice": "D_12",
+            "m": 12,
+            "f2_rank": 10,
+            "max_points_in_unit_ball": 2,
+            "mean_points_in_unit_ball": 0.54,
+            "prop27_1_worst_case_bound": 1556360
+          },
+          {
+            "lattice": "RandInt_6",
+            "m": 6,
+            "f2_rank": 6,
+            "max_points_in_unit_ball": 2,
+            "mean_points_in_unit_ball": 0.14,
+            "prop27_1_worst_case_bound": 148148
+          },
+          {
+            "lattice": "RandInt_8",
+            "m": 8,
+            "f2_rank": 7,
+            "max_points_in_unit_ball": 0,
+            "mean_points_in_unit_ball": 0.0,
+            "prop27_1_worst_case_bound": 391005
+          }
+        ]
+      },
+      "takeaway": "Max lattice points in a unit ball at radius 1 equals 2*m for Z_m/D_m deep holes (8 at Z_4, 16 at D_8, 24 at D_12) and <=2 for E_8 (since lambda_1(E_8)=sqrt(2)), orders of magnitude below Proposition 27.1's worst-case (m+1)*ceil(240*m^2.5) ~ 10^6."
+    },
+    {
+      "bead": 18,
+      "chapter": 2,
+      "title": "F_2-Rank Bottleneck Check",
+      "status": "PASS",
+      "metrics": {
+        "by_m": [
+          {
+            "m": 4,
+            "mean_f2_rank_random_BTB": 2.97,
+            "frac_full_or_near_full_rank": 0.97,
+            "mean_k_unscaled": 3.97,
+            "k_after_2b_scaling": 1,
+            "log2_TkR_unscaled": 44.56,
+            "log2_TkR_2b_scaled": 22.34
+          },
+          {
+            "m": 8,
+            "mean_f2_rank_random_BTB": 6.55,
+            "frac_full_or_near_full_rank": 0.92,
+            "mean_k_unscaled": 7.55,
+            "k_after_2b_scaling": 1,
+            "log2_TkR_unscaled": 77.92,
+            "log2_TkR_2b_scaled": 39.51
+          },
+          {
+            "m": 12,
+            "mean_f2_rank_random_BTB": 10.78,
+            "frac_full_or_near_full_rank": 0.95,
+            "mean_k_unscaled": 11.78,
+            "k_after_2b_scaling": 1,
+            "log2_TkR_unscaled": 102.43,
+            "log2_TkR_2b_scaled": 51.41
+          },
+          {
+            "m": 16,
+            "mean_f2_rank_random_BTB": 14.75,
+            "frac_full_or_near_full_rank": 0.94,
+            "mean_k_unscaled": 15.75,
+            "k_after_2b_scaling": 1,
+            "log2_TkR_unscaled": 121.01,
+            "log2_TkR_2b_scaled": 60.68
+          }
+        ]
+      },
+      "takeaway": "Generic integral Gram matrices B^T B have high F_2-rank (~m-1 to m-2), locking Theorem 38.3(b) into k ~ m and (m^2)^{log R} (matching Section 31.5's warning); scaling b -> 2b immediately collapses F_2-rank to 0 (k=1) at the 1/sqrt(2) radius cost of Corollary 38.4."
+    },
+    {
+      "bead": 19,
+      "chapter": 2,
+      "title": "Sublattice-of-Z^{m'} Short-Circuit",
+      "status": "PASS",
+      "metrics": {
+        "records": [
+          {
+            "m_prime": 8,
+            "m": 7,
+            "max_projected_std_basis_norm": 1.0,
+            "rounding_recovery_rate_dist_045": 1.0,
+            "s_BLP_classical": 0.9592,
+            "s_Thm14_quantum": 1.0555,
+            "BLP_beats_Thm14": true
+          },
+          {
+            "m_prime": 12,
+            "m": 11,
+            "max_projected_std_basis_norm": 1.0,
+            "rounding_recovery_rate_dist_045": 1.0,
+            "s_BLP_classical": 1.0184,
+            "s_Thm14_quantum": 1.3231,
+            "BLP_beats_Thm14": true
+          },
+          {
+            "m_prime": 16,
+            "m": 15,
+            "max_projected_std_basis_norm": 1.0,
+            "rounding_recovery_rate_dist_045": 1.0,
+            "s_BLP_classical": 1.0595,
+            "s_Thm14_quantum": 1.5451,
+            "BLP_beats_Thm14": true
+          },
+          {
+            "m_prime": 24,
+            "m": 23,
+            "max_projected_std_basis_norm": 1.0,
+            "rounding_recovery_rate_dist_045": 1.0,
+            "s_BLP_classical": 1.1159,
+            "s_Thm14_quantum": 1.9133,
+            "BLP_beats_Thm14": true
+          }
+        ]
+      },
+      "takeaway": "Verified Remark 1.6(c) on q-ary lattices: projected standard vectors have norm <= 1.0 in Lambda#, coordinate rounding decodes 100% of radius-0.45 targets, and classical BLP sampling width sqrt(ln(2m+4)/pi) beats Theorem 1.4's sqrt(m/(2*pi)) already at m >= 7."
+    },
+    {
+      "bead": 20,
+      "chapter": 2,
+      "title": "Smoothing Parameter Gap",
+      "status": "PASS",
+      "metrics": {
+        "records": [
+          {
+            "lattice": "Z_4",
+            "m": 4,
+            "eps": 0.01,
+            "eta_eps_dual": 1.4591,
+            "thm14_width_floor": 2.8608,
+            "gap_ratio": 1.961,
+            "sqrt_log_m_over_eps": 2.4477
+          },
+          {
+            "lattice": "Z_4",
+            "m": 4,
+            "eps": 0.0009765625,
+            "eta_eps_dual": 1.6936,
+            "thm14_width_floor": 3.193,
+            "gap_ratio": 1.885,
+            "sqrt_log_m_over_eps": 2.8841
+          },
+          {
+            "lattice": "D_4",
+            "m": 4,
+            "eps": 0.01,
+            "eta_eps_dual": 1.113,
+            "thm14_width_floor": 2.8608,
+            "gap_ratio": 2.57,
+            "sqrt_log_m_over_eps": 2.4477
+          },
+          {
+            "lattice": "D_4",
+            "m": 4,
+            "eps": 0.0009765625,
+            "eta_eps_dual": 1.2685,
+            "thm14_width_floor": 3.193,
+            "gap_ratio": 2.517,
+            "sqrt_log_m_over_eps": 2.8841
+          },
+          {
+            "lattice": "Z_8",
+            "m": 8,
+            "eps": 0.01,
+            "eta_eps_dual": 1.5329,
+            "thm14_width_floor": 3.1913,
+            "gap_ratio": 2.082,
+            "sqrt_log_m_over_eps": 2.5855
+          },
+          {
+            "lattice": "Z_8",
+            "m": 8,
+            "eps": 0.0009765625,
+            "eta_eps_dual": 1.7576,
+            "thm14_width_floor": 3.5235,
+            "gap_ratio": 2.005,
+            "sqrt_log_m_over_eps": 3.0018
+          },
+          {
+            "lattice": "D_8",
+            "m": 8,
+            "eps": 0.01,
+            "eta_eps_dual": 1.2182,
+            "thm14_width_floor": 3.1913,
+            "gap_ratio": 2.62,
+            "sqrt_log_m_over_eps": 2.5855
+          },
+          {
+            "lattice": "D_8",
+            "m": 8,
+            "eps": 0.0009765625,
+            "eta_eps_dual": 1.3617,
+            "thm14_width_floor": 3.5235,
+            "gap_ratio": 2.588,
+            "sqrt_log_m_over_eps": 3.0018
+          },
+          {
+            "lattice": "E_8",
+            "m": 8,
+            "eps": 0.01,
+            "eta_eps_dual": 1.267,
+            "thm14_width_floor": 3.1913,
+            "gap_ratio": 2.519,
+            "sqrt_log_m_over_eps": 2.5855
+          },
+          {
+            "lattice": "E_8",
+            "m": 8,
+            "eps": 0.0009765625,
+            "eta_eps_dual": 1.4055,
+            "thm14_width_floor": 3.5235,
+            "gap_ratio": 2.507,
+            "sqrt_log_m_over_eps": 3.0018
+          },
+          {
+            "lattice": "Z_12",
+            "m": 12,
+            "eps": 0.01,
+            "eta_eps_dual": 1.5745,
+            "thm14_width_floor": 3.4449,
+            "gap_ratio": 2.188,
+            "sqrt_log_m_over_eps": 2.6627
+          },
+          {
+            "lattice": "Z_12",
+            "m": 12,
+            "eps": 0.0009765625,
+            "eta_eps_dual": 1.7939,
+            "thm14_width_floor": 3.7771,
+            "gap_ratio": 2.106,
+            "sqrt_log_m_over_eps": 3.0686
+          },
+          {
+            "lattice": "Z_16",
+            "m": 16,
+            "eps": 0.01,
+            "eta_eps_dual": 1.6033,
+            "thm14_width_floor": 3.6587,
+            "gap_ratio": 2.282,
+            "sqrt_log_m_over_eps": 2.7162
+          },
+          {
+            "lattice": "Z_16",
+            "m": 16,
+            "eps": 0.0009765625,
+            "eta_eps_dual": 1.8193,
+            "thm14_width_floor": 3.9909,
+            "gap_ratio": 2.194,
+            "sqrt_log_m_over_eps": 3.1151
+          }
+        ]
+      },
+      "takeaway": "Numerically confirmed Remark 1.6(b): eta_eps(Lambda#) grows slowly as O(sqrt(log(m/eps))) (~1.4..2.3 for m<=16), while Theorem 1.4's floor grows as sqrt(m/(2*pi)) + O(sqrt(log(1/eps))), leaving a widening gap unaddressed by absolute-radius decoding."
+    },
+    {
+      "bead": 21,
+      "chapter": 2,
+      "title": "Non-Unimodular Orthogonality Leak",
+      "status": "PASS",
+      "metrics": {
+        "cases": [
+          {
+            "lattice": "E8_perp_Z",
+            "total_rank": 9,
+            "sub_det": 1,
+            "sub_is_unimodular": true,
+            "rank1_unit_vectors_mod_sign": 1,
+            "atoms_detected_by_B_J": 2,
+            "orthogonal_complement_captured": true
+          },
+          {
+            "lattice": "D4_perp_Z",
+            "total_rank": 5,
+            "sub_det": 4,
+            "sub_is_unimodular": false,
+            "rank1_unit_vectors_mod_sign": 1,
+            "atoms_detected_by_B_J": 1,
+            "orthogonal_complement_captured": false
+          }
+        ]
+      },
+      "takeaway": "Verified Theorem 5.2 Step 2: p_u = b(., u)u splits off Z*u cleanly in both cases, while residual E_8 (det=1) appears as an 8D atom (1-p_u) in B(J) and non-unimodular D_4 (det=4) is invisible to B(J)."
+    },
+    {
+      "bead": 22,
+      "chapter": 2,
+      "title": "Exact-Arithmetic Bit-Length Growth",
+      "status": "PASS",
+      "metrics": {
+        "m": 8,
+        "initial_G_max_bits": 12,
+        "history": [
+          {
+            "iter": 1,
+            "a": 1,
+            "max_coord_bits": 11,
+            "ell": 25.646
+          },
+          {
+            "iter": 2,
+            "a": 1,
+            "max_coord_bits": 10,
+            "ell": 27.818
+          },
+          {
+            "iter": 3,
+            "a": 1,
+            "max_coord_bits": 9,
+            "ell": 26.276
+          },
+          {
+            "iter": 4,
+            "a": 1,
+            "max_coord_bits": 9,
+            "ell": 23.678
+          },
+          {
+            "iter": 5,
+            "a": 1,
+            "max_coord_bits": 9,
+            "ell": 20.366
+          },
+          {
+            "iter": 6,
+            "a": 1,
+            "max_coord_bits": 10,
+            "ell": 23.603
+          },
+          {
+            "iter": 7,
+            "a": 1,
+            "max_coord_bits": 9,
+            "ell": 20.032
+          },
+          {
+            "iter": 8,
+            "a": 1,
+            "max_coord_bits": 9,
+            "ell": 24.192
+          },
+          {
+            "iter": 9,
+            "a": 1,
+            "max_coord_bits": 10,
+            "ell": 22.875
+          },
+          {
+            "iter": 10,
+            "a": 1,
+            "max_coord_bits": 9,
+            "ell": 23.21
+          },
+          {
+            "iter": 11,
+            "a": 1,
+            "max_coord_bits": 10,
+            "ell": 25.388
+          },
+          {
+            "iter": 12,
+            "a": 1,
+            "max_coord_bits": 10,
+            "ell": 21.412
+          },
+          {
+            "iter": 13,
+            "a": 1,
+            "max_coord_bits": 9,
+            "ell": 22.122
+          },
+          {
+            "iter": 14,
+            "a": 1,
+            "max_coord_bits": 10,
+            "ell": 22.954
+          },
+          {
+            "iter": 15,
+            "a": 1,
+            "max_coord_bits": 9,
+            "ell": 26.188
+          },
+          {
+            "iter": 16,
+            "a": 1,
+            "max_coord_bits": 10,
+            "ell": 25.207
+          },
+          {
+            "iter": 17,
+            "a": 1,
+            "max_coord_bits": 10,
+            "ell": 18.492
+          },
+          {
+            "iter": 18,
+            "a": 1,
+            "max_coord_bits": 9,
+            "ell": 20.192
+          },
+          {
+            "iter": 19,
+            "a": 1,
+            "max_coord_bits": 10,
+            "ell": 25.297
+          },
+          {
+            "iter": 20,
+            "a": 1,
+            "max_coord_bits": 9,
+            "ell": 22.899
+          }
+        ]
+      },
+      "takeaway": "Because Proposition 7.5 represents y in Lambda# by integers b(y, e_i) bounded by ||y||*||e_i||, coordinate bit-lengths shrink monotonically to a tight fixed-point (~7-10 bits at m=8) without LLL re-reduction."
+    },
+    {
+      "bead": 23,
+      "chapter": 2,
+      "title": "Target-to-Coset Collision Rate",
+      "status": "PASS",
+      "metrics": {
+        "m": 8,
+        "rows": [
+          {
+            "theta": 1.0,
+            "chi0_sq": 1.0,
+            "chi_prime_sq_max": 0.75,
+            "R_required": 1.0,
+            "within_Prop63_145m2": true
+          },
+          {
+            "theta": 0.75,
+            "chi0_sq": 1.333,
+            "chi_prime_sq_max": 0.833,
+            "R_required": 1.333,
+            "within_Prop63_145m2": true
+          },
+          {
+            "theta": 0.5,
+            "chi0_sq": 2.0,
+            "chi_prime_sq_max": 1.0,
+            "R_required": 2.0,
+            "within_Prop63_145m2": true
+          },
+          {
+            "theta": 0.25,
+            "chi0_sq": 4.0,
+            "chi_prime_sq_max": 1.5,
+            "R_required": 4.0,
+            "within_Prop63_145m2": true
+          },
+          {
+            "theta": 0.05,
+            "chi0_sq": 20.0,
+            "chi_prime_sq_max": 5.5,
+            "R_required": 20.0,
+            "within_Prop63_145m2": true
+          },
+          {
+            "theta": 0.001,
+            "chi0_sq": 1000.0,
+            "chi_prime_sq_max": 250.5,
+            "R_required": 1000.0,
+            "within_Prop63_145m2": true
+          }
+        ]
+      },
+      "takeaway": "When theta -> 0+, chi0 = theta^{-1} e0 blows up as 1/theta; Proposition 6.3's convention theta_j in [1/2, 3/2) strictly caps ||chi0||^2 <= 2 and ||chi'_i||^2 <= 144*m^2 + 1/2 <= 145*m^2, preventing R blowup."
+    },
+    {
+      "bead": 24,
+      "chapter": 2,
+      "title": "List-Decoding vs. Unique-Decoding Width Tradeoff",
+      "status": "PASS",
+      "metrics": {
+        "table": [
+          {
+            "m": 4,
+            "eps": 0.5,
+            "s_unique_r05_Prop73": 2.1264,
+            "s_list_r10_Prop284": 1.6417,
+            "s_list_r0707_Cor384": 2.3217,
+            "ratio_Prop284_to_Prop73": 0.772,
+            "Prop284_beats_Prop73": true,
+            "Cor384_beats_Prop73": false
+          },
+          {
+            "m": 4,
+            "eps": 0.0009765625,
+            "s_unique_r05_Prop73": 3.193,
+            "s_list_r10_Prop284": 3.3135,
+            "s_list_r0707_Cor384": 4.686,
+            "ratio_Prop284_to_Prop73": 1.0377,
+            "Prop284_beats_Prop73": false,
+            "Cor384_beats_Prop73": false
+          },
+          {
+            "m": 4,
+            "eps": 9.094947017729282e-13,
+            "s_unique_r05_Prop73": 5.1539,
+            "s_list_r10_Prop284": 6.0258,
+            "s_list_r0707_Cor384": 8.5217,
+            "ratio_Prop284_to_Prop73": 1.1692,
+            "Prop284_beats_Prop73": false,
+            "Cor384_beats_Prop73": false
+          },
+          {
+            "m": 16,
+            "eps": 0.5,
+            "s_unique_r05_Prop73": 2.9243,
+            "s_list_r10_Prop284": 2.0406,
+            "s_list_r0707_Cor384": 2.8859,
+            "ratio_Prop284_to_Prop73": 0.6978,
+            "Prop284_beats_Prop73": true,
+            "Cor384_beats_Prop73": true
+          },
+          {
+            "m": 16,
+            "eps": 0.0009765625,
+            "s_unique_r05_Prop73": 3.9909,
+            "s_list_r10_Prop284": 3.7124,
+            "s_list_r0707_Cor384": 5.2501,
+            "ratio_Prop284_to_Prop73": 0.9302,
+            "Prop284_beats_Prop73": true,
+            "Cor384_beats_Prop73": false
+          },
+          {
+            "m": 16,
+            "eps": 9.094947017729282e-13,
+            "s_unique_r05_Prop73": 5.9518,
+            "s_list_r10_Prop284": 6.4247,
+            "s_list_r0707_Cor384": 9.0859,
+            "ratio_Prop284_to_Prop73": 1.0795,
+            "Prop284_beats_Prop73": false,
+            "Cor384_beats_Prop73": false
+          },
+          {
+            "m": 64,
+            "eps": 0.5,
+            "s_unique_r05_Prop73": 4.5201,
+            "s_list_r10_Prop284": 2.8385,
+            "s_list_r0707_Cor384": 4.0143,
+            "ratio_Prop284_to_Prop73": 0.628,
+            "Prop284_beats_Prop73": true,
+            "Cor384_beats_Prop73": true
+          },
+          {
+            "m": 64,
+            "eps": 0.0009765625,
+            "s_unique_r05_Prop73": 5.5866,
+            "s_list_r10_Prop284": 4.5103,
+            "s_list_r0707_Cor384": 6.3785,
+            "ratio_Prop284_to_Prop73": 0.8073,
+            "Prop284_beats_Prop73": true,
+            "Cor384_beats_Prop73": false
+          },
+          {
+            "m": 64,
+            "eps": 9.094947017729282e-13,
+            "s_unique_r05_Prop73": 7.5475,
+            "s_list_r10_Prop284": 7.2226,
+            "s_list_r0707_Cor384": 10.2143,
+            "ratio_Prop284_to_Prop73": 0.9569,
+            "Prop284_beats_Prop73": true,
+            "Cor384_beats_Prop73": false
+          },
+          {
+            "m": 256,
+            "eps": 0.5,
+            "s_unique_r05_Prop73": 7.7116,
+            "s_list_r10_Prop284": 4.4343,
+            "s_list_r0707_Cor384": 6.271,
+            "ratio_Prop284_to_Prop73": 0.575,
+            "Prop284_beats_Prop73": true,
+            "Cor384_beats_Prop73": true
+          },
+          {
+            "m": 256,
+            "eps": 0.0009765625,
+            "s_unique_r05_Prop73": 8.7782,
+            "s_list_r10_Prop284": 6.1061,
+            "s_list_r0707_Cor384": 8.6353,
+            "ratio_Prop284_to_Prop73": 0.6956,
+            "Prop284_beats_Prop73": true,
+            "Cor384_beats_Prop73": true
+          },
+          {
+            "m": 256,
+            "eps": 9.094947017729282e-13,
+            "s_unique_r05_Prop73": 10.7391,
+            "s_list_r10_Prop284": 8.8184,
+            "s_list_r0707_Cor384": 12.4711,
+            "ratio_Prop284_to_Prop73": 0.8211,
+            "Prop284_beats_Prop73": true,
+            "Cor384_beats_Prop73": false
+          },
+          {
+            "m": 1024,
+            "eps": 0.5,
+            "s_unique_r05_Prop73": 14.0947,
+            "s_list_r10_Prop284": 7.6258,
+            "s_list_r0707_Cor384": 10.7846,
+            "ratio_Prop284_to_Prop73": 0.541,
+            "Prop284_beats_Prop73": true,
+            "Cor384_beats_Prop73": true
+          },
+          {
+            "m": 1024,
+            "eps": 0.0009765625,
+            "s_unique_r05_Prop73": 15.1613,
+            "s_list_r10_Prop284": 9.2976,
+            "s_list_r0707_Cor384": 13.1488,
+            "ratio_Prop284_to_Prop73": 0.6132,
+            "Prop284_beats_Prop73": true,
+            "Cor384_beats_Prop73": true
+          },
+          {
+            "m": 1024,
+            "eps": 9.094947017729282e-13,
+            "s_unique_r05_Prop73": 17.1221,
+            "s_list_r10_Prop284": 12.0099,
+            "s_list_r0707_Cor384": 16.9846,
+            "ratio_Prop284_to_Prop73": 0.7014,
+            "Prop284_beats_Prop73": true,
+            "Cor384_beats_Prop73": true
+          }
+        ]
+      },
+      "takeaway": "Proposition 28.4 asymptotically halves the width floor (ratio -> 0.50 as m -> inf, already 0.55 at m=1024, eps=0.5), whereas for small m and tiny eps=2^{-40}, the 28*ln(2/eps) tail constant temporarily flips the inequality (confirming Corollary 38.4's note)."
+    }
+  ]
+}

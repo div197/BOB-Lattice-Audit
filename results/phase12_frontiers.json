@@ -1,0 +1,664 @@
+{
+  "P12_A_double_contour": {
+    "even_mehler_falsification": [
+      {
+        "C_prime": 25,
+        "opt_poisson_mehler": 2.378095,
+        "doubled_even_only": 4.75619,
+        "clears_lt_1": false
+      },
+      {
+        "C_prime": 26,
+        "opt_poisson_mehler": 1.567352,
+        "doubled_even_only": 3.134704,
+        "clears_lt_1": false
+      },
+      {
+        "C_prime": 27,
+        "opt_poisson_mehler": 0.996543,
+        "doubled_even_only": 1.993085,
+        "clears_lt_1": false
+      },
+      {
+        "C_prime": 28,
+        "opt_poisson_mehler": 0.611928,
+        "doubled_even_only": 1.223856,
+        "clears_lt_1": false
+      }
+    ],
+    "parseval_cs_C8": {
+      "C_prime": 25,
+      "q_at_25": 0.683179,
+      "err_sq_D25": 0.634435,
+      "err_sq_D26": 0.594998,
+      "lt_2_thirds": true,
+      "shell": {
+        "C_prime": 25,
+        "b": "501/500",
+        "C_prime_b2": 25.1001,
+        "pi_C_LRR": 25.132741,
+        "gap": 0.032641,
+        "mult": 3,
+        "C_LRR": 8,
+        "worst_n1_shell_sum": 4.3246e-05,
+        "gap_free_shell_sum": 4.4293e-05,
+        "shell_sum_lt_half": true
+      }
+    },
+    "double_contour_C7": {
+      "M32_rational": {
+        "M": 32,
+        "D": 22,
+        "alpha": "28/25",
+        "q0_hi": 0.813312,
+        "kappa_rat_ub": 0.986819,
+        "kap_pow_D_ub": 0.746829,
+        "err_sq_rat_ub": 0.685596,
+        "bessel_mult": 4
+      },
+      "M64_rational": {
+        "M": 64,
+        "D": 22,
+        "alpha": "28/25",
+        "q0_hi": 0.813312,
+        "kappa_rat_ub": 0.986819,
+        "kap_pow_D_ub": 0.746829,
+        "err_sq_rat_ub": 0.486915,
+        "bessel_mult": 2
+      },
+      "continuous_D22_alpha112": 0.319151,
+      "shell_M32_mult4": {
+        "C_prime": 21,
+        "b": "51/50",
+        "C_prime_b2": 21.8484,
+        "pi_C_LRR": 21.991149,
+        "gap": 0.142749,
+        "mult": 4,
+        "C_LRR": 7,
+        "worst_n1_shell_sum": 7.9006e-05,
+        "gap_free_shell_sum": 8.7613e-05,
+        "shell_sum_lt_half": true
+      },
+      "shell_M64_mult2": {
+        "C_prime": 21,
+        "b": "51/50",
+        "C_prime_b2": 21.8484,
+        "pi_C_LRR": 21.991149,
+        "gap": 0.142749,
+        "mult": 2,
+        "C_LRR": 7,
+        "worst_n1_shell_sum": 3.9503e-05,
+        "gap_free_shell_sum": 4.3807e-05,
+        "shell_sum_lt_half": true
+      }
+    }
+  },
+  "P12_B_parseval_2e_lower_bound": {
+    "gaussian_tau2_per_w2": 17.079468,
+    "floor_2e": 5.436564,
+    "C7_over_2e": 1.28758,
+    "C130_over_C7": 18.57143,
+    "poisson_lower_bound_sweep": [
+      {
+        "C_LRR": 5.0,
+        "C_prime": 15.707963,
+        "pois_tail": {
+          "r=1": 0.635714,
+          "r=5": 0.953912,
+          "r=10": 0.999621,
+          "r=30": 1.0
+        }
+      },
+      {
+        "C_LRR": 5.4,
+        "C_prime": 16.9646,
+        "pois_tail": {
+          "r=1": 0.539895,
+          "r=5": 0.54474,
+          "r=10": 0.607671,
+          "r=30": 0.796879
+        }
+      },
+      {
+        "C_LRR": 5.436564,
+        "C_prime": 17.079468,
+        "pois_tail": {
+          "r=1": 0.443628,
+          "r=5": 0.506179,
+          "r=10": 0.502705,
+          "r=30": 0.499533
+        }
+      },
+      {
+        "C_LRR": 7.0,
+        "C_prime": 21.991149,
+        "pois_tail": {
+          "r=1": 0.143024,
+          "r=5": 0.0,
+          "r=10": 0.0,
+          "r=30": 0.0
+        }
+      },
+      {
+        "C_LRR": 8.0,
+        "C_prime": 25.132741,
+        "pois_tail": {
+          "r=1": 0.026492,
+          "r=5": 0.0,
+          "r=10": 0.0,
+          "r=30": 0.0
+        }
+      }
+    ]
+  },
+  "P12_C_bost_prop74_cascade": {
+    "bost_2x5_quintic_discriminant": {
+      "reference_forms": [
+        {
+          "form": "Pentagon x1^5 - x2^5",
+          "coeffs": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            -1
+          ],
+          "bombieri_sq": 2.0,
+          "discriminant": 3125,
+          "abs_disc_over_B8": 195.3125
+        },
+        {
+          "form": "Trigonal bipyramid x1 x2 (x1^3 - x2^3)",
+          "coeffs": [
+            0,
+            1,
+            0,
+            0,
+            -1,
+            0
+          ],
+          "bombieri_sq": 0.4,
+          "discriminant": -27,
+          "abs_disc_over_B8": 1054.6875
+        },
+        {
+          "form": "Octa-pole x1 (x1^4 - x2^4)",
+          "coeffs": [
+            1,
+            0,
+            0,
+            0,
+            -1,
+            0
+          ],
+          "bombieri_sq": 1.2,
+          "discriminant": -256,
+          "abs_disc_over_B8": 123.4568
+        },
+        {
+          "form": "Sparse irreducible x1^5 + x1^2 x2^3 + x2^5",
+          "coeffs": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "bombieri_sq": 2.1,
+          "discriminant": 3233,
+          "abs_disc_over_B8": 166.2373
+        },
+        {
+          "form": "Double-root singular (x1-x2)^2 x1^3",
+          "coeffs": [
+            1,
+            -2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "bombieri_sq": 1.9,
+          "discriminant": 0,
+          "abs_disc_over_B8": 0.0
+        }
+      ],
+      "integral_squarefree_samples": 100,
+      "min_abs_disc_observed": 92325050343,
+      "min_det_GW_observed": 73125.0,
+      "global_bipyramid_max": "16875/16",
+      "pentagon_ratio": "3125/16"
+    },
+    "prop74_trace_wall": [
+      {
+        "m": 256,
+        "s2_min_cond71": 64.4481,
+        "trace_wall_2ms2_over_m2": 0.5035,
+        "klein_Classical127_over_m2": 286.3004,
+        "pub_Prop74_over_m2": 145.0,
+        "R_uncond_Bead112_over_m2": 0.37652,
+        "klein_over_R_uncond": 760.39
+      },
+      {
+        "m": 512,
+        "s2_min_cond71": 113.8898,
+        "trace_wall_2ms2_over_m2": 0.44488,
+        "klein_Classical127_over_m2": 317.894,
+        "pub_Prop74_over_m2": 145.0,
+        "R_uncond_Bead112_over_m2": 0.32079,
+        "klein_over_R_uncond": 990.97
+      },
+      {
+        "m": 1024,
+        "s2_min_cond71": 207.6779,
+        "trace_wall_2ms2_over_m2": 0.40562,
+        "klein_Classical127_over_m2": 349.5762,
+        "pub_Prop74_over_m2": 145.0,
+        "R_uncond_Bead112_over_m2": 0.2858,
+        "klein_over_R_uncond": 1223.13
+      },
+      {
+        "m": 2048,
+        "s2_min_cond71": 388.0485,
+        "trace_wall_2ms2_over_m2": 0.37895,
+        "klein_Classical127_over_m2": 381.3031,
+        "pub_Prop74_over_m2": 145.0,
+        "R_uncond_Bead112_over_m2": 0.26257,
+        "klein_over_R_uncond": 1452.18
+      }
+    ],
+    "kem_dsa_C8_C7": {
+      "rows": [
+        {
+          "family": "ML-KEM-512 (key)",
+          "d": 2,
+          "m": 2,
+          "a0_C8": 9,
+          "n256_passes_C8": false,
+          "a0_C7": 8,
+          "n256_passes_C7": true
+        },
+        {
+          "family": "ML-KEM-768 (key)",
+          "d": 3,
+          "m": 3,
+          "a0_C8": 8,
+          "n256_passes_C8": true,
+          "a0_C7": 8,
+          "n256_passes_C7": true
+        },
+        {
+          "family": "ML-KEM-1024 (key)",
+          "d": 4,
+          "m": 4,
+          "a0_C8": 8,
+          "n256_passes_C8": true,
+          "a0_C7": 7,
+          "n256_passes_C7": true
+        },
+        {
+          "family": "ML-KEM-512 (ct)",
+          "d": 2,
+          "m": 2,
+          "a0_C8": 9,
+          "n256_passes_C8": false,
+          "a0_C7": 9,
+          "n256_passes_C7": false
+        },
+        {
+          "family": "ML-KEM-768 (ct)",
+          "d": 3,
+          "m": 3,
+          "a0_C8": 9,
+          "n256_passes_C8": false,
+          "a0_C7": 8,
+          "n256_passes_C7": true
+        },
+        {
+          "family": "ML-KEM-1024 (ct)",
+          "d": 4,
+          "m": 4,
+          "a0_C8": 8,
+          "n256_passes_C8": true,
+          "a0_C7": 8,
+          "n256_passes_C7": true
+        },
+        {
+          "family": "ML-DSA-44 (key)",
+          "d": 4,
+          "m": 4,
+          "a0_C8": 7,
+          "n256_passes_C8": true,
+          "a0_C7": 6,
+          "n256_passes_C7": true
+        },
+        {
+          "family": "ML-DSA-65 (key)",
+          "d": 5,
+          "m": 6,
+          "a0_C8": 5,
+          "n256_passes_C8": true,
+          "a0_C7": 4,
+          "n256_passes_C7": true
+        },
+        {
+          "family": "ML-DSA-87 (key)",
+          "d": 7,
+          "m": 8,
+          "a0_C8": 7,
+          "n256_passes_C8": true,
+          "a0_C7": 6,
+          "n256_passes_C7": true
+        }
+      ],
+      "n256_pass_count_C8": 6,
+      "n256_pass_count_C7": 8
+    },
+    "minimal_d1m1_n1024": {
+      "C130": {
+        "req_sqrt_q": 1802.436,
+        "cont_q_min": 3248778,
+        "dyadic_q_exp": 22,
+        "dyadic_q": 4194304,
+        "dyadic_drop_vs_2pow28": 64
+      },
+      "C8": {
+        "req_sqrt_q": 110.919,
+        "cont_q_min": 12304,
+        "dyadic_q_exp": 14,
+        "dyadic_q": 16384,
+        "dyadic_drop_vs_2pow28": 16384
+      },
+      "C7": {
+        "req_sqrt_q": 97.054,
+        "cont_q_min": 9420,
+        "dyadic_q_exp": 14,
+        "dyadic_q": 16384,
+        "dyadic_drop_vs_2pow28": 16384
+      }
+    },
+    "paper4_C8_C7": {
+      "par_lead_pub": 200,
+      "par_lead_C8": 12,
+      "par_lead_C7": 10,
+      "side_pub": 31,
+      "side_C7_n_ge_3": 4,
+      "side_C7_n_ge_3_exact": 3.7896,
+      "side_C7_n_ge_8": 3,
+      "side_C7_n_ge_8_exact": 2.5795,
+      "ok_pow_le_n_pub_exp": 35,
+      "ok_pow_le_n_C7_exp": 12,
+      "ok_pow_le_n_gain": 8388608
+    }
+  },
+  "P12_D_all_lean_certs": {
+    "total_certs": 26,
+    "all_passed": true,
+    "total_compile_s": 15.74,
+    "max_rss_mb": 933.7,
+    "certs": [
+      {
+        "file": "Bead105_Minkowski4.lean",
+        "lines": 130,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.86,
+        "rss_mb": 418.1,
+        "pass": true
+      },
+      {
+        "file": "Bead106_Parallelogram.lean",
+        "lines": 95,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.31,
+        "rss_mb": 418.2,
+        "pass": true
+      },
+      {
+        "file": "Bead107_Remark64.lean",
+        "lines": 177,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.27,
+        "rss_mb": 423.9,
+        "pass": true
+      },
+      {
+        "file": "Bead109_LRR26_GapSVP.lean",
+        "lines": 70,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.22,
+        "rss_mb": 399.0,
+        "pass": true
+      },
+      {
+        "file": "Bead110_Prop38_TightKappa.lean",
+        "lines": 57,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.18,
+        "rss_mb": 402.3,
+        "pass": true
+      },
+      {
+        "file": "Bead111_AndreRank4.lean",
+        "lines": 215,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.43,
+        "rss_mb": 431.6,
+        "pass": true
+      },
+      {
+        "file": "Bead112_Prop74_TightR.lean",
+        "lines": 59,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.21,
+        "rss_mb": 402.4,
+        "pass": true
+      },
+      {
+        "file": "Bead113_P04_FullSharp.lean",
+        "lines": 52,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.18,
+        "rss_mb": 405.8,
+        "pass": true
+      },
+      {
+        "file": "Bead114_Prob232_BlackBox.lean",
+        "lines": 48,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.16,
+        "rss_mb": 396.8,
+        "pass": true
+      },
+      {
+        "file": "Bead115_AndreAllDimK1.lean",
+        "lines": 234,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.32,
+        "rss_mb": 446.7,
+        "pass": true
+      },
+      {
+        "file": "Bead116_Delta5_Plucker.lean",
+        "lines": 357,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.27,
+        "rss_mb": 554.4,
+        "pass": true
+      },
+      {
+        "file": "Bead117_Part3_WeylSlack.lean",
+        "lines": 390,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.41,
+        "rss_mb": 435.7,
+        "pass": true
+      },
+      {
+        "file": "Bead118_Delta5_All15HN_Frames.lean",
+        "lines": 184,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.38,
+        "rss_mb": 431.3,
+        "pass": true
+      },
+      {
+        "file": "Bead119_Downstream_TheoremA.lean",
+        "lines": 153,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.31,
+        "rss_mb": 411.5,
+        "pass": true
+      },
+      {
+        "file": "Bead120_Delta5_K4_Dichotomy.lean",
+        "lines": 182,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 2.49,
+        "rss_mb": 933.7,
+        "pass": true
+      },
+      {
+        "file": "Bead121_KEM_LRR26_Bridge.lean",
+        "lines": 114,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.83,
+        "rss_mb": 403.3,
+        "pass": true
+      },
+      {
+        "file": "Bead122_Rankin_Universal_AndreBost.lean",
+        "lines": 79,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.28,
+        "rss_mb": 421.2,
+        "pass": true
+      },
+      {
+        "file": "Bead123_RS24_LRR26_130Collapse.lean",
+        "lines": 110,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.67,
+        "rss_mb": 416.2,
+        "pass": true
+      },
+      {
+        "file": "Bead124_P03_AdviceBarrier_And_P01Rank4.lean",
+        "lines": 136,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.21,
+        "rss_mb": 413.4,
+        "pass": true
+      },
+      {
+        "file": "Bead125_P02_TheoremAB_Remark311_Slack.lean",
+        "lines": 206,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.26,
+        "rss_mb": 419.8,
+        "pass": true
+      },
+      {
+        "file": "Bead126_P03_Blaschke_P04_Wallis32.lean",
+        "lines": 148,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.39,
+        "rss_mb": 424.1,
+        "pass": true
+      },
+      {
+        "file": "Bead127_Bost2x5_SingularPencil_DoubleAbel.lean",
+        "lines": 129,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.33,
+        "rss_mb": 418.2,
+        "pass": true
+      },
+      {
+        "file": "Bead128_MehlerHermite_LRR26_Sub10Collapse.lean",
+        "lines": 198,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.32,
+        "rss_mb": 435.3,
+        "pass": true
+      },
+      {
+        "file": "Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean",
+        "lines": 102,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.22,
+        "rss_mb": 405.0,
+        "pass": true
+      },
+      {
+        "file": "Bead130_DoubleContour_Sub7_2eLowerBound.lean",
+        "lines": 208,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.34,
+        "rss_mb": 543.5,
+        "pass": true
+      },
+      {
+        "file": "Bead131_Cyclic_Prop74_TraceWall_And_C7Cascade.lean",
+        "lines": 128,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.89,
+        "rss_mb": 406.8,
+        "pass": true
+      }
+    ]
+  }
+}

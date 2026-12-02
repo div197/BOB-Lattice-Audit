@@ -1,0 +1,373 @@
+{
+  "P8_A_rankin_universal": {
+    "delta5_universal": {
+      "k3": 0.057762,
+      "k3_vs_GR": 21.51,
+      "k7": 0.024755,
+      "k7_vs_GR": 50.189,
+      "k4": 0.101366,
+      "k4_vs_GR": 12.257,
+      "k6": 0.067578,
+      "k6_vs_GR": 18.386,
+      "k5_global": 0.153352,
+      "k5_vs_GR": 8.102,
+      "k5_vs_half_ln10": 7.508
+    },
+    "delta6_universal": {
+      "global_all_32_HN": 0.297063,
+      "vs_GR": 4.182,
+      "vs_half_ln15": 4.558
+    },
+    "delta7_blichfeldt": {
+      "k_1_to_8_exact_gamma8": 0.346574,
+      "k_9_10_blichfeldt": 0.432134,
+      "vs_GR": 2.875
+    },
+    "bost_open_dims": {
+      "bost_2x5_global_k5": 0.051986,
+      "bost_2x5_vs_BC13_half_ln2": 6.6667,
+      "bost_2x5_vs_GR": 23.9,
+      "bost_3x4_global_k6": 0.102991,
+      "bost_3x4_vs_BC13_half_ln3": 5.3336
+    }
+  },
+  "P8_B_lrr26_130_collapse": {
+    "four_e2_pi": 92.853617,
+    "asymptotic_4e2_limit": 29.556224,
+    "rem_at_94_naive": 0.315552,
+    "rem_at_93_wallis": 0.051618,
+    "best_C_naive_94": 32.673,
+    "best_cfg_naive_94": {
+      "b": 1.02,
+      "q": 0.85,
+      "delta": 4.8477
+    },
+    "best_C_wallis_93": 32.3418,
+    "best_cfg_wallis_93": {
+      "b": 1.02,
+      "q": 0.85,
+      "delta": 4.8477
+    },
+    "c_lrr_integer_ceil": 33,
+    "speedup_factor_on_t_sq": 3.939,
+    "minimal_d1m1_n1024_sqrt_q_tight": 457.54,
+    "kem_dsa_a0_shift_vs_130": [
+      {
+        "family": "ML-KEM-512 (key)",
+        "a0_130": 19,
+        "a0_tight": 14,
+        "passes_n256": false
+      },
+      {
+        "family": "ML-KEM-768 (key)",
+        "a0_130": 19,
+        "a0_tight": 14,
+        "passes_n256": false
+      },
+      {
+        "family": "ML-KEM-1024 (key)",
+        "a0_130": 19,
+        "a0_tight": 14,
+        "passes_n256": false
+      },
+      {
+        "family": "ML-KEM-512 (ct)",
+        "a0_130": 19,
+        "a0_tight": 15,
+        "passes_n256": false
+      },
+      {
+        "family": "ML-KEM-768 (ct)",
+        "a0_130": 19,
+        "a0_tight": 15,
+        "passes_n256": false
+      },
+      {
+        "family": "ML-KEM-1024 (ct)",
+        "a0_130": 19,
+        "a0_tight": 14,
+        "passes_n256": false
+      },
+      {
+        "family": "ML-DSA-44 (key)",
+        "a0_130": 18,
+        "a0_tight": 13,
+        "passes_n256": false
+      },
+      {
+        "family": "ML-DSA-65 (key)",
+        "a0_130": 17,
+        "a0_tight": 12,
+        "passes_n256": false
+      },
+      {
+        "family": "ML-DSA-87 (key)",
+        "a0_130": 18,
+        "a0_tight": 13,
+        "passes_n256": false
+      }
+    ]
+  },
+  "P8_B_upstream_audit": {
+    "rs24_constant_hits": [
+      "RS24.lean:L16: form with `t\u00b2 = 130 log (n + 1)`, `ReverseMinkowski.gaussianMass_le`, which is proved as in [LRR26], and the other",
+      "RS24.lean:L29: (hX : ENNReal.ofReal l \u2264 extendedMinNormalizedDet X) (wide : 130 * log (latticeRank X + 1) \u2264 t ^ 2) :",
+      "RS24.lean:L49: private theorem mul_log_le {n : \u2115} (hn : 1 \u2264 n) : 130 * log (n + 1) \u2264 (10 * (log n + 2)) ^ 2 := by",
+      "RS24.lean:L56: gaussianMass (l / (10 * (log (latticeRank X) + 2))) (X : Set F) \u2264 3 / 2 :=",
+      "RS24.lean:L61: smoothingParameter (1 / 2) X \u2264 10 * (log (latticeRank X) + 2) * determinantSmoothing X := by",
+      "RS24.lean:L63: have width_pos : 0 < 10 * (log (latticeRank X) + 2) * determinantSmoothing X :=",
+      "RS24.lean:L82: (hX : ENNReal.ofReal l \u2264 extendedMinNormalizedDet X) (hs : 0 < s) (le : s \u2264 l / (10 * (log (latticeRank X) + 2))) :",
+      "RS24.lean:L83: gaussianMass s ((X : Set F) \\ {0}) \u2264 exp (-\u03c0 * (l ^ 2 / s ^ 2 - (10 * (log (latticeRank X) + 2)) ^ 2)) / 2 :=",
+      "RS24.lean:L90: (le : s \u2264 1 / (10 * (log (latticeRank X) + 2))) :",
+      "RS24.lean:L91: gaussianMass s (X : Set F) \u2264 1 + exp (-\u03c0 * (1 / s ^ 2 - (10 * (log (latticeRank X) + 2)) ^ 2)) / 2 := by",
+      "Bound.lean:L18: constants of Section 4.4 unnamed; the numbers 100 and 130 are one possible choice. -/",
+      "Bound.lean:L30: private theorem count_mul_weight_le {N : \u2115} (hN : 2 \u2264 N) (wide : 130 * log N \u2264 t ^ 2) (i : \u2115) :",
+      "Bound.lean:L31: 2 * N ^ (400 * 4 ^ i) * exp (-\u03c0 * (t ^ 2 * 4 ^ i)) \u2264 1 / 4 * (1 / 2) ^ i := by",
+      "Bound.lean:L33: have weight : exp (-\u03c0 * (t ^ 2 * 4 ^ i)) \u2264 1 / N ^ (400 * 4 ^ i + 3 * 4 ^ i) := by",
+      "Bound.lean:L34: have : 403 * log N \u2264 \u03c0 * t ^ 2 := by nlinarith [pi_gt_d2, log_natCast_nonneg N]",
+      "Bound.lean:L41: calc 2 * N ^ (400 * 4 ^ i) * exp (-\u03c0 * (t ^ 2 * 4 ^ i))",
+      "Bound.lean:L42: \u2264 2 * N ^ (400 * 4 ^ i) * (1 / N ^ (400 * 4 ^ i + 3 * 4 ^ i) : \u211d) := by gcongr",
+      "Bound.lean:L48: (wide : 130 * log (latticeRank L + 1) \u2264 t ^ 2)",
+      "Bound.lean:L56: have radius : \u230a100 * ((2 : \u211d) ^ (i + 1)) ^ 2\u230b\u208a = 400 * 4 ^ i := by",
+      "Bound.lean:L57: rw [\u2190 Nat.floor_natCast (R := \u211d) (400 * 4 ^ i), \u2190 pow_mul', pow_mul]",
+      "Bound.lean:L68: _ \u2264 2 * (latticeRank L + 1 : \u2115) ^ (400 * 4 ^ i) * exp (-\u03c0 * (t ^ 2 * 4 ^ i)) := by",
+      "Bound.lean:L74: `t\u00b2 \u2265 130 log (n + 1)`, where `n` is the rank. -/",
+      "Approximation.lean:L15: The second claim in the proof of [LRR26, Lemma 4.3], with the constant `C' = 100`.",
+      "Approximation.lean:L29: private theorem remainder_le {r x : \u211d} (hr : 1 \u2264 r) (hx : 0 \u2264 x) (le : x \u2264 r) {p : \u2115} (hp : 100 * r ^ 2 \u2264 p) :",
+      "Approximation.lean:L31: have large : 100 \u2264 p := by exact_mod_cast (by nlinarith : (100 : \u211d) \u2264 p)",
+      "Approximation.lean:L37: have ratio : 4 * (exp 1 * \u03c0 * exp 1 * x ^ 2 / p) \u2264 0.93 := by",
+      "Approximation.lean:L38: have constant : 4 * (exp 1 * \u03c0 * exp 1) \u2264 93 := by interval",
+      "Approximation.lean:L45: _ \u2264 0.93 ^ p := by gcongr",
+      "Approximation.lean:L46: _ \u2264 0.93 ^ 100 := pow_le_pow_of_le_one (by norm_num) (by norm_num) large",
+      "Approximation.lean:L49: /-- The character of `w` has squared distance at most `1/2` from its Taylor polynomial with `p \u2265 100 r\u00b2` terms. -/",
+      "Approximation.lean:L51: {p : \u2115} (hp : 100 * r ^ 2 \u2264 p) : \u222b x, \u2016ee \u27eaw, x\u27eb_\u211d - eeTaylor p \u27eaw, x\u27eb_\u211d\u2016 ^ 2 \u2202\u03bc \u2264 1 / 2 := by"
+    ],
+    "p01_to_p04_t0_sites_count": 157,
+    "p01_to_p04_t0_sites_sample": [
+      "PaperDefs/P04.lean:L265: fun L s => 2 * \u03b3 * (10 * (log x.n + 2) + \u221a(log (1 / \u03b5))) * s < smoothingParameter \u03b5 L",
+      "PaperDetails/P04.lean:L132: (2 * \u03b3 * (10 * (log x.n + 2) + \u221a(log (1 / \u03b5))) * s < smoothingParameter \u03b5 (latticeOf basis) \u2192",
+      "PaperDetails/P02.lean:L50: largest s \u2264 smoothTerm \u03b5 L ((10 * (log (latticeRank L) + 2) + integerSmoothing \u03b5) * s)",
+      "PaperDetails/P01/PartTwo.lean:L297: 2 * (10 * (log n + 2)) ^ k \u2264 (q : \u211d) ^ ((d * m : \u211d) / k) \u2227 3 * \u03c3 * \u221a(k * n) \u2264 (q : \u211d) ^ ((m : \u211d) / k)",
+      "PaperDetails/P01/PartTwo.lean:L315: let t\u2080 := 10 * (log x.n + 2)",
+      "PaperDefs/P01/Cases.lean:L241: largeModulus : 2 * (10 * (log x.n + 2)) ^ x.k \u2264 (x.q : \u211d) ^ ((x.d * x.m : \u211d) / x.k)",
+      "PaperDefs/P01/PartTwo.lean:L255: idealCountRoot x.n x.q * (10 * (log x.n + 2)) ^ x.k \u2264 (x.q / x.\u03c9) ^ ((x.d * x.m : \u211d) / x.k)",
+      "PaperDefs/P01/PartTwo.lean:L473: \u2200 \u03c3 \u2265 (0 : \u211d), \u2200 B \u2265 (1 : \u211d), 2 * (10 * (log n + 2)) ^ k \u2264 (q : \u211d) ^ ((d * m : \u211d) / k) \u2192",
+      "proof/QL/P04/Intro.lean:L253: (10 * (log x.n + 2) + \u221a(log (1 / \u03b5))) \u2264 2 * (C' * _) * _ by gcongr)",
+      "proof/QL/P04/Side.lean:L82: 10 * (log n + 2) + \u221a(log (1 / \u03b5)) := by",
+      "proof/QL/Minimal/ModuleLWEGeneral.lean:L109: (large : 2 * (10 * (log n + 2)) ^ (d + m) \u2264 (q : \u211d) ^ ((d * m : \u211d) / (d + m)))",
+      "proof/QL/P01/Witness/ModuleLWE.lean:L286: (large : 2 * (10 * (log n + 2)) ^ (D + m) \u2264 (q : \u211d) ^ ((D * m : \u211d) / (D + m)))",
+      "proof/QL/P01/Witness/ModuleLWE.lean:L305: have large : 2 * (10 * (log (2 ^ 10 : \u2115) + 2)) ^ (1 + 1) \u2264 2 ^ 14 := by interval",
+      "proof/QL/P01/KEM/Family.lean:L72: large : \u2200 {a q} {\u03c7 : ZMod q \u2192 \u2124}, F.Member a \u03c7 \u2192 a\u2080 \u2264 a \u2192 LargeModulus (2 ^ a) q F.d F.m E.\u03c9 (tZero (2 ^ a))",
+      "proof/QL/P01/KEM/Family.lean:L245: LargeModulus (2 ^ a) q d m E.\u03c9 (tZero (2 ^ a)) := by",
+      "proof/QL/P01/KEM/Family.lean:L250: have t_nonneg : 0 \u2264 tZero (2 ^ a) := by unfold tZero; positivity",
+      "proof/QL/P01/KEM/Family.lean:L263: have square : (thetaQ (2 ^ a) q * tZero (2 ^ a) ^ (d + m)) ^ 2 \u2264 (E.\u03c3s ^ 2 * ((d + m) * 2 ^ a)) ^ d :=",
+      "proof/QL/P01/KEM/Family.lean:L264: calc _ = thetaQ (2 ^ a) q ^ 2 * tZero (2 ^ a) ^ (2 * (d + m)) := by ring",
+      "proof/QL/P01/KEM/Family.lean:L272: calc _ = ((thetaQ (2 ^ a) q * tZero (2 ^ a) ^ (d + m)) ^ 2) ^ (d + m) := pow_right_comm ..",
+      "proof/QL/P01/KEM/Family.lean:L298: LargeModulus (2 ^ a) q F.d F.m \u03c9 (tZero (2 ^ a)) := by",
+      "proof/QL/P01/KEM/Family.lean:L300: have t_nonneg : 0 \u2264 tZero (2 ^ a) := by unfold tZero; positivity",
+      "proof/QL/P01/KEM/Family.lean:L302: have pow_le : (thetaQ (2 ^ a) q * tZero (2 ^ a) ^ (F.d + F.m)) ^ (F.d + F.m) \u2264 (q / \u03c9) ^ (F.d * F.m) := by",
+      "proof/QL/P01/KEM/Family.lean:L304: calc _ = thetaQ (2 ^ a) q ^ (F.d + F.m) * \u03c9 ^ (F.d * F.m) * tZero (2 ^ a) ^ (F.d + F.m) ^ 2 := by ring",
+      "proof/QL/P01/KEM/Family.lean:L377: LargeModulus (2 ^ a) q F.d F.m (errOf V V' B\u2080 h).\u03c9 (tZero (2 ^ a)) := by",
+      "proof/QL/P01/MLWE/Rates.lean:L27: @[sign] private theorem ten_le_tZero (n : \u2115) : 10 \u2264 tZero n := by",
+      "proof/QL/P01/MLWE/Rates.lean:L28: unfold tZero",
+      "proof/QL/P01/MLWE/Rates.lean:L49: theorem mul_pow_le_rpow (hd : 1 \u2264 d) (hc : 2 \u2264 c) (h : \u03b8 * tZero n ^ c \u2264 \u221aq) :",
+      "proof/QL/P01/MLWE/Rates.lean:L50: \u03b8 * tZero n ^ (d + (c - 1) * d) \u2264 (q : \u211d) ^ ((d * ((c - 1) * d : \u2115) : \u211d) / (d + ((c - 1) * d : \u2115))) := by",
+      "proof/QL/P01/MLWE/Rates.lean:L59: calc _ \u2264 \u03b8 ^ d * tZero n ^ (c * d) := by rw [add_pred_mul hc]; logs",
+      "proof/QL/P01/MLWE/Rates.lean:L64: theorem le_mul_log_div (h : \u03b8 * tZero n ^ c \u2264 \u221aq) (hqa : (q : \u211d) \u2264 (n : \u211d) ^ a) (ha : 0 < a) :",
+      "proof/QL/P01/MLWE/Rates.lean:L70: have tZero_large : 26 < tZero n := by logs [tZero]",
+      "proof/QL/P01/MLWE/Rates.lean:L73: calc exp (6 * c) \u2264 tZero n ^ (2 * c) := by logs [exp_three.trans tZero_large]",
+      "proof/QL/P01/MLWE/Rates.lean:L79: theorem rpow_inv_mul_sqrt_le (hc : 2 \u2264 c) (hl : (c : \u211d) \u2264 a * log n / 6) (h : \u221aq < \u03b8 * tZero n ^ (c + 1)) :",
+      "proof/QL/P01/MLWE/Rates.lean:L80: (q : \u211d) ^ (c : \u211d)\u207b\u00b9 * \u221a(c * d) \u2264 \u03b8 * tZero n ^ 3 * ((\u221a6)\u207b\u00b9 * \u221a(a * d * log n)) := by",
+      "proof/QL/P01/MLWE/Rates.lean:L83: generalize tZero n = t at *"
+    ]
+  },
+  "P8_C_lean_suite": {
+    "count": 18,
+    "passed": 18,
+    "all_ok": true,
+    "total_time_s": 8.31,
+    "max_rss_mb": 945.8,
+    "certificates": [
+      {
+        "file": "Bead105_Minkowski4.lean",
+        "lines": 130,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 0.21,
+        "rss_mb": 419.8,
+        "ok": true
+      },
+      {
+        "file": "Bead106_Parallelogram.lean",
+        "lines": 95,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 0.22,
+        "rss_mb": 416.6,
+        "ok": true
+      },
+      {
+        "file": "Bead107_Remark64.lean",
+        "lines": 177,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 0.2,
+        "rss_mb": 423.9,
+        "ok": true
+      },
+      {
+        "file": "Bead109_LRR26_GapSVP.lean",
+        "lines": 70,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 0.17,
+        "rss_mb": 398.0,
+        "ok": true
+      },
+      {
+        "file": "Bead110_Prop38_TightKappa.lean",
+        "lines": 57,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 0.17,
+        "rss_mb": 402.2,
+        "ok": true
+      },
+      {
+        "file": "Bead111_AndreRank4.lean",
+        "lines": 215,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 0.37,
+        "rss_mb": 436.3,
+        "ok": true
+      },
+      {
+        "file": "Bead112_Prop74_TightR.lean",
+        "lines": 59,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 0.17,
+        "rss_mb": 402.2,
+        "ok": true
+      },
+      {
+        "file": "Bead113_P04_FullSharp.lean",
+        "lines": 52,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 0.16,
+        "rss_mb": 404.6,
+        "ok": true
+      },
+      {
+        "file": "Bead114_Prob232_BlackBox.lean",
+        "lines": 48,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 0.15,
+        "rss_mb": 397.1,
+        "ok": true
+      },
+      {
+        "file": "Bead115_AndreAllDimK1.lean",
+        "lines": 234,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 0.35,
+        "rss_mb": 447.9,
+        "ok": true
+      },
+      {
+        "file": "Bead116_Delta5_Plucker.lean",
+        "lines": 357,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 1.36,
+        "rss_mb": 555.5,
+        "ok": true
+      },
+      {
+        "file": "Bead117_Part3_WeylSlack.lean",
+        "lines": 390,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 0.4,
+        "rss_mb": 435.3,
+        "ok": true
+      },
+      {
+        "file": "Bead118_Delta5_All15HN_Frames.lean",
+        "lines": 184,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 0.41,
+        "rss_mb": 431.8,
+        "ok": true
+      },
+      {
+        "file": "Bead119_Downstream_TheoremA.lean",
+        "lines": 153,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 0.24,
+        "rss_mb": 412.6,
+        "ok": true
+      },
+      {
+        "file": "Bead120_Delta5_K4_Dichotomy.lean",
+        "lines": 182,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 2.17,
+        "rss_mb": 945.8,
+        "ok": true
+      },
+      {
+        "file": "Bead121_KEM_LRR26_Bridge.lean",
+        "lines": 114,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 0.7,
+        "rss_mb": 401.9,
+        "ok": true
+      },
+      {
+        "file": "Bead122_Rankin_Universal_AndreBost.lean",
+        "lines": 79,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 0.25,
+        "rss_mb": 422.0,
+        "ok": true
+      },
+      {
+        "file": "Bead123_RS24_LRR26_130Collapse.lean",
+        "lines": 110,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings": "",
+        "real_s": 0.61,
+        "rss_mb": 415.4,
+        "ok": true
+      }
+    ]
+  }
+}

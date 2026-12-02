@@ -1,0 +1,939 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\DeclareRobustCommand{\_}{\ifmmode\text{\textunderscore}\else\textunderscore\fi\allowbreak}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{p{#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\nd}{\operatorname{nd}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\gapsvp}{\text{\mdseries\textsc{GapSVP}}}
+\newcommand{\sivp}{\text{\mdseries\textsc{SIVP}}}
+\newcommand{\svp}{\text{\mdseries\textsc{SVP}}}
+\newcommand{\cvp}{\text{\mdseries\textsc{CVP}}}
+\newcommand{\zlip}{\ensuremath{\ZZ\text{\mdseries\textsc{-LIP}}}}
+
+\title{\textbf{Sharpening and Auditing Anthropic's November~2026 Lattice Papers:\\
+Exact Rank-4, Rank-1, and Pl\"ucker--Bost Andr\'e Theorems, Unconditional $507\times$\\
+Dual-Norm Compression, Part~3 Boot/Weyl Slack Removal, \texorpdfstring{\cite{LRR26} \texttt{130} $\to$ \texttt{5.75}}{[LRR26] 130 to 5.75}\\
+Double-Contour Collapse, and Hybrid BKZ Barriers in Lean~4}}
+
+\author{Divyanshu Singh Chouhan\\
+CEO \& Founder, ABC Steps Technologies Pvt Ltd (\texttt{ABCsteps.com})\\
+Jodhpur, Rajasthan, India\;$\cdot$\;\texttt{divyanshu@abcsteps.com}\\
+\small \texttt{BOB-Lattice Research Program}\;$\cdot$\;\texttt{https://github.com/div197/BOB-Lattice-Audit}\\
+\small Twenty-Eight Standalone Mathlib-Free Lean~\texttt{v4.34.1} Certificates}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+{\emergencystretch 2.5em
+Anthropic's November~2026 release of four foundational lattice manuscripts accompanied by the Lean~4 formalization \texttt{formal-math/lattices/} established galactic quasi-polynomial quantum algorithms for orthogonal/module lattices alongside new $\gapsvp$, $\sivp$, and $\textsc{LWE}$ reductions. Starting from a 108-probe single-MacBook computational audit ($108/108$ checks passing in $108.944\,\mathrm{s}$) separating worst-case proof-machinery slack from intrinsic convex-geometric walls, we prove six families of unconditional mathematical and formal tightenings spanning \emph{all four papers}, backed by \textbf{twenty-eight standalone Mathlib-free Lean~\texttt{v4.34.1} certificates} (\texttt{0} \texttt{sorry}, zero compiler warnings, $\le 1{,}302.6\,\mathrm{MB}$ peak RSS, $25.31\,\mathrm{s}$ total):
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Unconditional $507\times$ Dual-Norm Compression \& \texttt{Prop~7.4} Bloat/Trace Wall (\texttt{Bead110}, \texttt{Bead112}, \texttt{Bead131}, \texttt{Bead133}).}
+Proving a linear Subgaussian--Poisson Chernoff bound ($B_{\mathrm{SG}} \le \frac{2}{3}dR$), removing $16\lambda^2$ / $512\lambda^2$ bloat, and eliminating an $m=1$-anchored relaxation inside Paper~1's Propositions~7.4 and~7.5 cuts the dual squared-norm ceiling $R$ \emph{with zero extra assumptions and zero BKZ preprocessing} from $145m^2$ to $R_{\mathrm{uncond}}(m) = 2.1\,\ell_{7.4}(m)^2 + \frac{1}{2}$ ($0.2858\,m^2$ at $m=1024$, $507.3\times$ below $145m^2$ and $1{,}223\times$ below Klein's classical \texttt{Classical.lean:125--128} requirement $349.58\,m^2$), while our upstream audit of \texttt{Shape.lean} and \texttt{Width.lean} decomposes that $m=1024$ inflation step by step ($0.406m^2$ Condition~(7.1) trace floor $\to 26.248m$ at $20.6\times \to 36m^2$ at $88.6\times \to 145m^2$ at $356.9\times$) and proves an unbreakable $A = s^{-2} I_m$ matrix-trace wall ($2ms^2 \ge m^2/\pi$) blocking any \cite{LRR26} reduction of Prop.~7.4 to $\Theta(m\ln m)$. At $m=1024$, the quantum copy exponent drops unconditionally from $841.12 \to 541.08$ bits (Part~1) and $545.89 \to 354.98$ bits (Part~5), pulling Part~5's crossover against the classical $2^{0.146m}$ ZLIP solver from $m=4{,}700 \to 2{,}942$ and against QRAM $2^{0.1235m}$ from $m=5{,}900 \to 3{,}549$; Chen~(2013)/BDGL16 hybrid BKZ forcing $R=2m$ exceeds $2^{0.146m}$ by $m=2{,}300$, making zero-BKZ $R_{\mathrm{uncond}}(m)$ strictly superior to conservative size-reduced hybrid BKZ ($m=3{,}400$).
+\item \textbf{Rank-4 Complete Andr\'e, All-Dim Rank-1, $\delta=5..8$ Universal Bounds, \& Bost $2\times 5$, $3\times 4$ (\texttt{Bead111}--\texttt{Bead133}).}
+Using the split signature-$(3,3)$ Hodge involution $*\colon \wedge^2 U_\RR \to \Lambda^+ \oplus \Lambda^-$ together with an unconditional $2\times 2$ PSD determinant inequality $\det(A+B)\ge|\det(A-B)|$, we prove $\mu_{\max}(\wedge^c U) \le p_U(c)$ with \emph{zero} additive error term (removing Gaudron--R\'emond's $\frac{1}{2}\ln 12$) for all Euclidean rank $\delta \le 4$ lattices without assuming semistability, alongside Bost $2\times 2$. Extending to \emph{all} dimensions $\delta \ge 2$, a Schur Pfaffian and SVD rank induction proves $\mu(\ZZ w) \le p_U(2) - \frac{1}{2}\ln r$ unconditionally and $\mu(\ZZ M) \le \mu_{\max}(U_m)+\mu_{\max}(U'_n)-\frac{1}{2}\ln r$. At $\delta=5, c=2$, hyperplane Hodge projection, Pl\"ucker classification, and \cite{BC13} resolve \textbf{$k \in \{1,2,8,9,10\}$ unconditionally} (all $U_5$, zero error), \textbf{all 15 non-semistable rank-5 HN filtration shapes} (\texttt{Bead118}), and Bost $2\times 3$ (all $1\le k\le 6$). On $U_5 = \ZZ^5$, Vedic Frame Conservation lifts single-hyperplane obstructions, $\Sym^3(U_5)\otimes\det U_5$ satisfies $6\|P_W\|_{\mathrm{Bomb}}^2 \in \ZZ_{\ge 0}$ with sharp floor $W_{\min}$ ($6\|P_{W_{\min}}\|^2 = 1$), and incidence geometry + Galois descent close the \emph{entire} $P_W \equiv 0$ locus for all $U_5$ at zero error (\texttt{Bead120}). In Phases~X--XIII (\texttt{Bead127}, \texttt{Bead130}, \texttt{Bead133}), Kronecker canonical balance, Double-Abel Matroid--HN summation, and Cauchy plethysm $\wedge^5(\RR^2\otimes\RR^5) = 6\oplus 96\oplus 150 = 252$ close Bost $2\times 5$ ($k=5$) at \textbf{zero error} on $P_W\equiv 0$, all $SL_5$-unstable sublattices, all $SL_2$-unstable ($a\ge 3$) lines, and Bost $2\times n$ blocks $d_i\le 4$; on nonsingular squarefree integral quintic pencils $\Delta(P_W) \neq 0$, Stickelberger mod~4, $\PP^1(\FF_2)$ pigeonhole, and Minkowski bounds force $\min |\Delta(P_W)| = 3$ (witnessed by $P_3 = x_1 x_2(x_1+x_2)(x_1^2+x_1 x_2+x_2^2)$), upgrading the \textbf{semistability-free} continuous $(U_2,U_5)$ volume floor to $\det G_S \ge \frac{2}{5\sqrt{3}} \approx 0.23094$, whereas repeated-root $x_1^4 x_2$ ($\Delta = 0$) collapses as $s^6 \to 0$ without $U_2$ semistability. Hermite--Rankin--Blichfeldt bounds set continuous all-lattice records: $\varepsilon_5 \le 0.15335$ ($>8.10\times$ vs.\ GR), $\varepsilon_6 \le 0.29706$ (29/31 HN exact), $\varepsilon_7 \le 0.43213$ ($\gamma_{10} < 2.374$, $\gamma_8=2$), $\varepsilon_8 \le 0.53168$, Bost $2\times 5 \le 0.05199$, and Bost $3\times 4 \le 0.10299$ (Double-Abel safe for $3d\le 9, 4e\le 8$).
+\item \textbf{Part~3 Boot/Weyl Slack \& Downstream \texttt{Theorem A} Cascade (\texttt{Bead117}, \texttt{Bead119}, \texttt{Bead124}, \texttt{P5-B}, \texttt{P6-B}).}
+Auditing \texttt{QL/P01/} removes five systematic formal inflations: decoupling $B=1376$ from $c_Q$ and removing $166$ redundant $2^5 \le \Delta$ trades drops $C_M = 27{,}700{,}000$ to $122{,}558$ ($226.02\times$), $28{,}112$ ($985.34\times$), and asymptotically $1{,}408$ ($19{,}673.3\times$), cascading quadratically to slash \texttt{dimExp} ($n=256,k=4$: $194.02\mathrm{B}\to 9.89\mathrm{M}$) and \texttt{unitsA}$^{33}$ exponent by $3.847\times 10^8\times$; $C_z\colon 6\to 5$ cuts $C_M\to 21.05\mathrm{M}$; \texttt{root\_\allowbreak le} drops $25.13\times$ ($4096 \to 163.00 / 67.36$); \texttt{Shape/\allowbreak Alpha.lean} lifts $m^{1/4}\to m^{1/2}$; \texttt{SharpFirst} exposes $\frac{1}{2}$ and $144\pi = 452.39\times$ scalar slack; and \texttt{Abstract.lean} ($576\to 256$) plus \texttt{Secret.lean} separate $2D^4(\lg n)^2 + 2D^8 < D^8(\lg n)^2$ for all $D \ge 2, \lg n \ge 2$ (\texttt{Bead124}).
+\item \textbf{Constructive \cite{LRR26} Crossovers \& Double-Contour Saddle \texorpdfstring{$130 \to 5.75$}{130 to 5.75} Within $5.8\%$ of $2e$ (\texttt{Bead109}--\texttt{Bead132}).}
+Substituting \cite{LRR26}'s $\sqrt{\ln n}$ bound sharpens Paper~4 Cor.~1.4(a) by $(\ln n)^{\frac{1}{2}+\frac{1}{k}}$ ($k=4$ crossover $2.41\times 10^7 \to 93$, $n=128$) and cuts Cor.~1.4(b) crossover $46.9\times$ ($399{,}000 \to 8{,}500$), with all-$k$ separation at $n=2^{16}$. Upstream in \texttt{RS24.lean}, Wallis induction ($130\to 32$), Mehler--Hermite economization + universal symmetric binomial bound $\binom{n+d}{d}2^d \le (d+1)(n+1)^d$ ($32\to 10 / 9$), and our \textbf{Double-Contour Cauchy Saddle} eliminating Mehler's $\sim 33\times$ prefactor collapse $C_{\mathrm{LRR}}$ unconditionally to $C_{\mathrm{LRR}} = 8$ ($C'=25$, $\mathrm{err}^2 \le 0.6345$, $16.25\times$), $C_{\mathrm{LRR}} = 7$ ($C'=21$, $M=64$, $\mathrm{err}^2 \le 0.4870$, $\mathrm{mult}=2$, $18.57\times$), and in Phase~XIII at the critical integer saddle boundary $C' = 18 = \lceil 2\pi e \rceil$ ($\alpha = 1051/1000$, uniform over the entire shell band $[q_{\min}, q_0]$, $K=48 \implies \mathrm{err}^2 \le 0.9835 < 66/67$, $\mathrm{mult}=67$) to \textbf{integer $C_{\mathrm{LRR}} = 6$} ($b=51/50$, gap-free all-$i$ shell sum $<1/48$, $21.67\times$) and \textbf{rational $C_{\mathrm{LRR}} = 23/4 = 5.75$} ($b=1001/1000$, $22.61\times$ below $130$). This sits within \textbf{$1.0577\times$ ($5.77\%$)} of our exact model-independent Parseval--Poisson Gaussian lower bound \textbf{$2e \approx 5.4366$}. Consequently, at $C_{\mathrm{LRR}} = 6$, \textbf{all $9/9$} \texttt{KEM/Family} sets cross \texttt{LargeModulus} below $n=256$ (\texttt{ML-KEM-512} ct crosses to $a_0=8$ below threshold $6.9022$; \texttt{ML-DSA-65} drops $a_0 \colon 30 \to 1$), \texttt{Minimal} $q$ drops $469\times$ non-dyadic ($6{,}921$) hitting the unbeatable $2^{14}$ dyadic floor, Paper~4 \texttt{Par.lead} drops \textbf{$200 \to 9$} ($C=6$) and \textbf{$200 \to 8$} ($C=5.75$, \textbf{$25\times$}), \texttt{Side.lean:95} drops $31\to 3.58 / 2.44$, and \texttt{Ok.pow\_le\_n} drops \textbf{$2^{35} \to 2^{12} = 4{,}096$} ($8.39\times 10^6\times$), stopped only by the secondary radical wall $2(k+15) \le 2^{\lfloor k/2 \rfloor}$.
+\item \textbf{Problem~23.2 Unconditional Classical Query Lower Bound (\texttt{Bead114}).}
+Disjoint $(\lambda_1/2)$-balls prove $\mathrm{Vol}(B_n(r))/\det(X^*) \le (2\alpha)^n$ unconditionally (and $\le 2^{-0.599n+o(n)}(2\alpha)^n$ via Ka\-ba\-tian\-sky--Lev\-en\-shtein~\cite{KL78}), forcing $Q = \Omega((2\alpha)^{-n})$ classical queries against a masked $\bot$-oracle vs.\ $O(n)$ quantum queries.
+\item \textbf{Forensic Audit of Papers~2--3 and All-$k$ Advice Barriers (\texttt{Bead124}--\texttt{Bead129}).}
+In Paper~2 (\texttt{QL/P02/}), \texttt{cAll} carries $>2^{28{,}000{,}021}$ ($8{,}428{,}847$ digits), \texttt{cPair} drops $4\times$ ($2^{18}\to 2^{16}$), Cor.~9.1 exponent drops $2C+2c+8 \to C+2c+6$, and Rem.~3.11 drops $5.1\times$--$6.9\times$ ($21.67\times$ inside the radical at $C=6$). In Paper~3 (\texttt{QL/P03/}), Bernoulli induction proves arbitrary $k$-copy static advice non-amplification ($1-(1-p)^k \le kp$) vs.\ Grover $\sin^2((2k+1)\theta)$ ($38.2\times$ at $k=10, p=10^{-3}$), Blaschke \texttt{FineJ} drops $5.44\times$, Thm.~5.1 drops to $\sqrt{32\ln(r+1)}$, and \texttt{cB} sheds $1.282\times 10^{15}\times$ (from $2.2528\times 10^{27}$ down to $1.7572\times 10^{12}$).
+\end{enumerate}
+Conversely, \texttt{KEM/Laws.lean} ($a \ge 16$), ML-DSA Prop.~12.7 ($n > 558.9$), Thm.~D, Part~1/5 exponential copy counts, Falcon Cor.~13.8 ($5.5\%$), NTRU Prime prime obstructions, and Problem~23.2 classical barriers leave all deployed post-quantum schemes unbroken.
+\par}
+\end{abstract}
+
+\section{Introduction and Global Audit Taxonomy}
+
+Anthropic's November~2026 papers \cite{Anthropic26P01,Anthropic26P02,Anthropic26P03,Anthropic26P04} formalize machine-checked asymptotic theorems linking quantum lattice class states, Arakelov canonical filtrations, discrete Gaussian sampling below the smoothing parameter, the dual-attack converse, and exponential-modulus classical reductions from $\gapsvp$ to $\textsc{LWE}$. Yet the papers explicitly present \emph{galactic} upper bounds ($2^{841}$ quantum state copies at $m=1024$ in Part~1, $2^{546}$ in Part~5, $C_M = 27{,}700{,}000$, Weyl sampler ranks exceeding $n^{52k^2}$) and highlight sharp open questions in finite-rank Arakelov geometry (Andr\'e's exterior-power question \cite{And09,And11}, Bost's tensor multiplicativity problem \cite{Bos96,BC13}), class-state tightening, and \cite{LRR26} parameter crossovers.
+
+This paper synthesizes thirteen progressive layers across \emph{all four Anthropic papers} inside the companion repository \texttt{BOB-Lattice-Audit} (\url{https://github.com/div197/BOB-Lattice-Audit}):
+{\emergencystretch 2.5em
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Phase~I (108-Bead \emph{M\=al\=a}, Ch.~1--9):} Single-laptop algebraic, convex-geometric, and BKZ probes across Papers~1--4 and NIST PQC standards ($108/108$ PASS in $108.944\,\mathrm{s}$; Table~\ref{tab:chapters}).
+\item \textbf{Phase~II (Deep Probes \& Referee Audit):} Extremal non-root checks ($\Lambda_{24}, K_{12}, BW_{16}, \mathcal{O}_2$), fixed-point copy-count decomposition, and a Chen~(2013)/BDGL16 hybrid BKZ preprocessing audit.
+\item \textbf{Phases~III--IX (Proved Theorems \& 21 Lean~4 Certificates):} Unconditional elimination of Gaudron--R\'emond's error at $\delta=4$ (\texttt{Bead111}), all-dimension rank-1 Andr\'e/Bost (\texttt{Bead115}), $\delta=5, c=2$ Pl\"ucker Hodge closure at $k\in\{1,2,8,9,10\}$ plus all 15 non-semistable HN shapes, Vedic Frame Conservation, $\Sym^3$/$\beta$-plane zero-error closure, complete $k=4$ $P_W\equiv 0$ algebraic dichotomy + Galois descent + $W_{\min}$ $1/6$ floor (\texttt{Bead116}, \texttt{Bead118}, \texttt{Bead120}), universal continuous Rankin--Hermite record bounds for $\delta=5,6$ and Bost $2\times 5$, $3\times 4$ (\texttt{Bead122}), Part~3 bootstrap/Weyl slack collapse including $C_M\colon 27.7\mathrm{M}\to 1{,}408$, $3.85\times 10^8\times$ \texttt{unitsA} collapse, and universal $D^8\to D^4$ headline separation (\texttt{Bead117}, \texttt{Bead119}, \texttt{Bead124}), $507\times$ unconditional dual-norm compression (\texttt{Bead110}, \texttt{Bead112}), universal \cite{LRR26} all-$k$ separation plus upstream \texttt{KEM/\allowbreak Family} $a_0$ collapse $29..30 \to 17..20 \to 12..15$ via Wallis $130 \to 33 \to 32$ \texttt{RS24.lean} collapse (\texttt{Bead109}, \texttt{Bead113}, \texttt{Bead121}, \texttt{Bead123}, \texttt{Bead126}), Problem~23.2 classical query lower bounds (\texttt{Bead114}), Paper~2 $2^{28\mathrm{M}}$ \texttt{cAll} / Cor.~9.1 / Remark~3.11 deconstruction (\texttt{Bead125}), and Paper~3 advice-barrier + Blaschke / Theorem~5.1 / \texttt{cB} $1.28\times 10^{15}\times$ slack removal (\texttt{Bead124}, \texttt{Bead126}).
+\item \textbf{Phases~X--XIII (Beyond-$4e^2$ Double-Contour $C_{\mathrm{LRR}}{=}6, 5.75$, All $9/9$ NIST Crossover, \& Bost $2\times 5$ Arithmetic Classification, \texttt{Bead127}--\texttt{Bead133}):} Phase~X proves zero-error Bost $2\times 5$ ($k=5$) closure across $P_W\equiv 0$, $SL_5$-/$SL_2$-unstable loci, and $2\times n$ blocks (\texttt{Bead127}); Phase~XI introduces Mehler--Hermite economization ($C_{\mathrm{LRR}}=10,9$), arbitrary-$k$ Bernoulli advice bounds, Bost $3\times 4$ Double-Abel safety, and $\delta=7,8$ records (\texttt{Bead128}, \texttt{Bead129}). Phase~XII introduces Double-Contour Cauchy Saddle to reach $C_{\mathrm{LRR}}=8, 7$ vs.\ the Parseval--Poisson $2e$ lower bound, lifts integral Bost $2\times 5$ to $SL_2$-invariant quintic discriminants, and isolates the $A=s^{-2}I_m$ \texttt{Prop~7.4} trace wall (\texttt{Bead130}, \texttt{Bead131}). Phase~XIII pushes Double-Contour to the exact critical integer saddle threshold $C'=18=\lceil 2\pi e\rceil$ uniformly across shell radii, certifying integer \textbf{$C_{\mathrm{LRR}}=6$} and rational \textbf{$C_{\mathrm{LRR}}=23/4=5.75$} ($1.0577\times$ of $2e$), drives \textbf{all $9/9$ NIST ML-KEM/\allowbreak ML-DSA families} below $n=256$ on \texttt{LargeModulus}, proves $\min_{\Delta\neq 0}|\Delta(P_W)| = 3$ for Bost $2\times 5$ (upgrading the semistability-free floor to $\frac{2}{5\sqrt{3}}\approx 0.23094$), and pins Paper~1 \texttt{Shape.lean} bloat and Paper~4 \texttt{Par.lead}$=8$ vs.\ the $2^{12}$ radical wall (\texttt{Bead132}, \texttt{Bead133}, \texttt{phase13\_\allowbreak frontiers.py}).
+\end{itemize}
+\par}
+
+\begin{table}[htbp]
+\centering
+\caption{Taxonomy of Proof-Artifact Slack vs.\ Structural Walls Across Anthropic's Four Lattice Papers.}
+\label{tab:slack-vs-wall}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}YY@{}}
+\toprule
+\textbf{Paper / Frontier} & \textbf{Tightenable Proof Slack} & \textbf{Genuine Structural Wall} \\
+\midrule
+Paper~1: Class states &
+Prop.~3.8 Subgaussian--Poisson cutoff $\le \frac{2}{3}dR$ ($0.335\times$ decoupled); fixed-point $d^*$ strips $16\lambda^2, 512\lambda^2$ bloat; Prop.~7.4+7.5 sharp $R_{\mathrm{uncond}}(1024)=0.2858m^2$ ($507.3\times$ vs.\ $145m^2$; $1{,}223\times$ vs.\ Klein \texttt{Classical.lean:127}) pulls Part~5 crossover $4{,}700 \to 2{,}942$ with zero BKZ. &
+Minkowski level-4 cannot relax to mod~2 ($-I$ collapses); $H \cap \Gamma_1 = \{0\}$ forces uniform $2^{-r^2}$ spectrum; \texttt{Shape.lean} $A=s^{-2}I_m$ trace wall ($2ms^2 \ge m^2/\pi$) prevents \cite{LRR26} from dropping Prop.~7.4 below $\Theta(m^2)$; forcing $R=2m$ classically loses by $m=2{,}300$. \\
+\addlinespace
+Paper~1: Weyl, Boot, \& Andr\'e &
+Andr\'e's $\mu_{\max}(\wedge^c U) \le p_U(c)$ exact for all $\delta \le 4$, all-dim $k=1$, $\delta=5$ $k\in\{1,2,8,9,10\}$ + all 15 HN + $\beta$-plane / $P_W\equiv 0$ $k=4$; Bost $2\times 3$ and Bost $2\times 5$ ($P_W\equiv 0$, $SL_5$/$SL_2$-unstable) + $3\times 4$ Double-Abel; universal $\delta=5..8$ Rankin records; Part~3 $C_M\colon 27.7\mathrm{M}\to 1{,}408$, \texttt{Secret} $D^8\to 2D^4$; Double-Contour \texttt{RS24} $C_{\mathrm{LRR}}\colon 130\to 6 / 5.75$ ($22.61\times$) pulls \texttt{KEM/Family} $a_0 \to 1..8$ and \texttt{Minimal} $q$ $469\times$ ($2^{14}$ dyadic). &
+Nonsingular ($P_W\not\equiv 0$) semistable locus at $\delta=5, k\in\{3,4,5\}$ and Bost $2\times 5, k=5$ ($\min|\Delta(P_W)| = 3$, floor $0.23094$; repeated-root $x_1^4 x_2$ requires $U_2$ semistability); Gaussian Parseval--Poisson wall $2e \approx 5.4366$ blocks $C_{\mathrm{LRR}} < 2e$ (certified within $5.77\%$). \\
+\addlinespace
+NIST ML-KEM / ML-DSA / Falcon &
+Reverse Minkowski empirical $t_0 \le 1.24$ vs.\ Thm.~9.1 $54.7$; under $C_{\mathrm{LRR}} = 6$, \textbf{all $9/9$} \texttt{KEM/Family} sets clear \texttt{LargeModulus} below $n=256$ (\texttt{ML-KEM-512} ct $a_0=8$, \texttt{ML-DSA-65} $a_0=1$); toy $n=16,32$ Kannan recovers secrets past $1.8\times$ margin. &
+\texttt{Laws.lean} $a \ge 16$; \texttt{ML-DSA-87} Prop.~12.7 bound $476.548 > 1$ (needs $n>558.9$) and Thm.~D $\Phi_{kn}q^{d/k}>q$; $5.5\%$ Falcon-1024 inside Cor.~13.8; primes $p\in\{7,11,13\}$ break 2-power tower. \\
+\addlinespace
+Papers~2--4 &
+P2 \texttt{cAll} $>2^{28\mathrm{M}}\to 2^{32}$, \texttt{cPair} $2^{18}\to 2^{16}$, Cor.~9.1 $a\to C+2c+6$, Rem.~3.11 $21.67\times$; P3 \texttt{FineJ} $70^2\to 30^2$, Thm.~5.1 $\to\sqrt{32\ln(r+1)}$, \texttt{cB} $2.25\times 10^{27}\to 1.76\times 10^{12}$; P4 \texttt{Par.lead} $200\to 9 / 8$ ($25\times$), \texttt{Side} $31\to 3.58 / 2.44$, \texttt{Ok.pow\_le\_n} $2^{35}\to 2^{12}$; \cite{LRR26} $\gapsvp$ crossovers ($n=128$ at $k=4$, $8{,}500$ opt-$k^*$). &
+Modulus $q \ge 2^{n/2}/\alpha$ remains worst-case Lov\'asz wall; \texttt{Ok.pow\_le\_n} hits $2(k+15)\le 2^{\lfloor k/2\rfloor}$ at $2^{12}$; all-$k$ static advice non-amplification ($1-(1-p)^k \le kp$ vs.\ Grover); Prob.~23.2 classical query prob $\le (2\alpha)^n$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Phase~I 108-Bead Research \emph{M\=al\=a} (\texttt{run\_mala.py --all}: $108/108$ PASS in $108.944\,\mathrm{s}$).}
+\label{tab:chapters}
+\small
+\begin{tabularx}{\textwidth}{@{}clrcY@{}}
+\toprule
+\textbf{Ch.} & \textbf{Paper Target} & \textbf{Beads} & \textbf{Time (s)} & \textbf{Audited Phenomena} \\
+\midrule
+1 & Paper~1, Part~1 (\S\S2--5, 8) & 1--12 & 5.982 & Boolean atomicity, mod~4 vs.\ mod~2, $\kappa$/HNF/Simon slack, Part~1 vs.\ Part~5 split \\
+2 & Paper~1, Part~1 (\S\S6--7, 31, 38) & 13--24 & 2.267 & Gluing norms, discretization $q$, $12m$ constant, $\FF_2$-rank wall, smoothing gap \\
+3 & Paper~1, Parts~2--3 (\S\S15--23) & 25--36 & 10.833 & Chebyshev rings $\mathcal{O}_N$, Weyl rank, Lemma~17.2(e), $M^{1/4}$ bootstrap, Pl\"ucker \\
+4 & Paper~1, Parts~3--4 (\S\S10--25) & 37--48 & 19.538 & Stuhler--Grayson polygons \cite{Stu76,Gra84}, Andr\'e $\wedge^c U$, parallelogram rule, NP$\cap$coNP \\
+5 & Paper~1, ML-KEM / ML-DSA / Falcon & 49--60 & 65.637 & Reverse Minkowski $t_0$, $\sigma/q$, ML-DSA Prop.~12.7 \& Thm.~D, Falcon Cor.~13.8, $\Psi_{\le\alpha}$ \\
+6 & Paper~1, Cyclic / $BW_{16}$ / Hawk & 61--72 & 0.118 & Non-2-power NTRU Prime failure, extraspecial $BW_{16}$, Hawk splitting, $|\calC|^{\log n}$ \\
+7 & Paper~2 (SVP $\to$ SIS/LWE) & 73--84 & 3.388 & Smoothing ratio, Stein's identity, DilateReduce, $W_n$ sampler, Problem~23.2 \\
+8 & Paper~3 (Converse Dual Attack) & 85--96 & 0.088 & Covariance identity, Blaschke extrapolation, cubicity defect, Thm.~21.2, advice barrier \\
+9 & Paper~4 + Lean~4 Micro-Proofs & 97--107 & 1.093 & Wishart hybrids, alg.\ potential $\phi$, Remark~6.4, Bost $\otimes$, $q \ge 2^{n/2}/\alpha$, Lean~\texttt{105--107} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Unconditional \texorpdfstring{$507\times$}{507x} Dual-Norm Compression and the Hybrid BKZ Barrier}
+
+Paper~1 \cite{Anthropic26P01} drives its class-state tower via two key parameters governed by the squared dual-basis ceiling $R = \max_i \|\chi_i\|^2$: (i) Proposition~3.8 couples Gaussian width $s^2 = dR$ with quadratic Banaszczyk Lemma~A.2(b) to require $\kappa = \lceil\log_2(2dR)\rceil$, inflating $d=16\lambda^2$ ($25{,}600$ at $m=1024$) in Table~5.1 (Part~1) and $d=512\lambda^2$ in Theorem~37.13 (\texttt{Params.lean}, \texttt{SharpFirst.lean}, Part~5), and (ii) Propositions~7.4--7.5 bound $R \le 145 m^2$ (as formalized in \texttt{SharpFirst.lean}). We eliminate \emph{both} sources of bloat unconditionally.
+
+\subsection{Linear Subgaussian--Poisson Chernoff Tail (\texorpdfstring{\texttt{Bead110}}{Bead110})}
+
+\begin{proposition}[Tight Linear Cutoff (\texttt{Bead110\_Prop38\_TightKappa.lean})]
+\label{prop:subgauss}
+Let $L \subset \RR^r$ be a lattice, $\chi \in L^\#$ with $\|\chi\|^2 \le R$, and $y \sim D_{L,s}$ at width $s = a\sqrt{R}$. Applying Poisson summation (Paper~1 Lemma~A.2(a), cf.~\cite{Ban93}) directly to the MGF bound $\mathbb{E}_{y\sim D_{L,s}}[\exp(t\langle y,\chi\rangle)] \le \exp(t^2 s^2 \|\chi\|^2/(4\pi))$ gives
+\begin{equation}
+\label{eq:subgauss}
+\Pr_{y\sim D_{L,s}}\bigl[\,|b(y,\chi)| \ge B\,\bigr] \;\le\; 2\exp\!\left(-\frac{\pi B^2}{s^2 R}\right) \;\le\; e^{-d}
+\qquad\text{for}\qquad
+B_{\mathrm{SG}} \;=\; R\sqrt{\frac{a^2(d+\ln 2)}{\pi}}.
+\end{equation}
+For all $d \ge 9$, $B_{\mathrm{SG}} < \frac{2}{3}dR$ even if $a^2=d$, strictly sharpening Proposition~3.8's $dR$ bound.
+\end{proposition}
+
+Certificate \texttt{Bead110\_Prop38\_TightKappa.lean} proves $9B_{\mathrm{SG}}^2 < 4(dR)^2$ over $\NN$ via \texttt{subgauss\_linear\_threshold\_lt\_two\_thirds} and certifies that saving $\Delta\kappa \ge 8$ bits at $m=1024$ reduces copy count by at least $2^{160}$. Monte Carlo checks on rotated $\ZZ^r$ ($r \in \{4,8,12,16\}$, $4{,}000$ samples/dim at $d=12, R=5.0$) confirm $B_{\mathrm{SG}}/(dR)=0.5803$ coupled ($a^2=d$) and $0.3350$ when decoupling Klein's width $a^2=4$ from $d=12$.
+
+\subsection{Unconditional Proof Tightening of Propositions 7.4 and 7.5 (\texorpdfstring{\texttt{Bead112}, \texttt{P3-B}}{Bead112, P3-B})}
+
+Inspecting Paper~1 Section~7.2 reveals why Proposition~7.5 reaches $(12m)^2 + \frac{1}{2} \le 145 m^2$: Step~1 sets $2ms^2 \le 36m^2$ using the $m=1$ inequality $(1+\sqrt{17})^2 \approx 26.24$, and Step~2 bounds $(\sqrt{m}+\sqrt{6})^2 \le 4\pi m$ (which likewise only saturates at $m=1$). Retaining exact $m$-dependence removes a $\frac{36\pi^2}{1} \approx 355\times$ asymptotic factor unconditionally:
+
+\begin{theorem}[Prop.~7.4--7.5 Compression (\texttt{Bead112})]
+\label{thm:prop74-uncond}
+Fix parameters $(x_1, x_2, \varepsilon_{\mathrm{circ}}) = (3.5, 2.5, 0.1)$ and contraction factor $c = 2.1$ in Paper~1's Propositions~7.4 and~7.5, and define
+\begin{equation}
+\label{eq:Runcond}
+s_*(m)^2 = \left\lceil \frac{2}{\pi}(\sqrt{m} + \sqrt{7})^2 \right\rceil,
+\quad
+\ell_{7.4}(m)^2 = \frac{s_*(m)^2 (\sqrt{m} + \sqrt{5})^2}{2\pi},
+\quad
+R_{\mathrm{uncond}}(m) = 2.1\,\ell_{7.4}(m)^2 + \frac{1}{2}.
+\end{equation}
+Then without any additional assumptions or classical BKZ preprocessing:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Condition~(7.1) of Proposition~7.3 at $\varepsilon_{\mathrm{circ}}=0.1$ holds automatically from $s_*(m)$ for every $m \ge 1$ since $\sqrt{4\ln 80} \approx 4.187 < 2\sqrt{7} \approx 5.292$ (\texttt{prop74\_cond71\_subsumed\_by\_lemma72}).
+\item Per-sample success probability satisfies $1 - \frac{1}{2} - 2e^{-3.5} - e^{-2.5} - 0.1 > 0.2575$, ensuring $O(\log(m/\varepsilon))$ sample blocks return a full-rank set in $\Lambda^\#$ of norm $\le \ell_{7.4}(m)$ with failure $\le \varepsilon$.
+\item Defining scaling step $a = \lceil \ell^2 / (2.1\,\ell_{7.4}^2)\rceil$ whenever $\ell^2 > 2.1\,\ell_{7.4}^2$ gives unconditional geometric contraction $\ell_{\mathrm{next}}^2 \le a\,\ell_{7.4}^2 \le \frac{20}{21}\ell^2$ (\texttt{prop75\_contraction\_case\_small}, \texttt{prop75\_contraction\_case\_large}), terminating in $O(\log \ell_0)$ polynomial iterations and passing $R_{\mathrm{uncond}}(m)$ to Lemma~6.1(c) gluing.
+\item At $m=1024$, $s_*(1024)^2 = 765$ yields $R_{\mathrm{uncond}}(1024) = 299{,}688.0 = 0.2858\,m^2$, a $507.3\times$ reduction below $145m^2$ (strict $>500\times$ gain and $8R_{\mathrm{uncond}} \le 2^{22}$ verified over $\NN$ in \texttt{Bead112}). Asymptotically $R_{\mathrm{uncond}}(m)/m^2 \to \frac{2.1}{\pi^2} \approx 0.2128$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Unconditional Paper~1 Tightening Ladder (\texttt{P2-C}, \texttt{P3-B}) and Crossovers vs.\ Classical ZLIP ($2^{0.146m}$) \& QRAM ($2^{0.1235m}$).}
+\label{tab:prop74-ladder}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$m$ & $\frac{R_{\mathrm{uncond}}}{m^2}$ & $\frac{145m^2}{R_{\mathrm{uncond}}}$ & \makecell[r]{\textbf{Part~1}\\\textbf{Base}} & \makecell[r]{\textbf{Part~1}\\\textbf{Uncond ($\kappa$)}} & \makecell[r]{\textbf{Part~5}\\\textbf{Base}} & \makecell[r]{\textbf{Part~5 $d^*$}\\($145m^2$)} & \makecell[r]{\textbf{Part~5}\\\textbf{Uncond ($\kappa$)}} & \makecell[r]{$0.146m$ /\\$0.1235m$} \\
+\midrule
+64 & 0.6242 & $232.3\times$ & 398.49 & 229.86 (20) & 321.74 & 243.17 & 166.67 (15) & 9.34 / 7.90 \\
+256 & 0.3765 & $385.1\times$ & 609.43 & 369.26 (24) & 429.06 & 341.40 & 252.45 (18) & 37.38 / 31.62 \\
+\textbf{1,024} & \textbf{0.2858} & $\mathbf{507.3\times}$ & 841.12 & \textbf{541.08} (28) & 545.89 & 457.32 & \textbf{354.98} (22) & 149.50 / 126.46 \\
+2,048 & 0.2626 & $552.2\times$ & 991.06 & 639.04 (30) & 608.20 & 522.10 & 412.47 (24) & 299.01 / 252.93 \\
+\textbf{2,950} & 0.2537 & $571.4\times$ & 1,061.48 & 692.62 (31) & 657.40 & 571.35 & \textbf{429.56} (25) & \textbf{430.70} / 364.32 \\
+\textbf{3,550} & 0.2499 & $580.2\times$ & 1,086.05 & 708.64 (31) & 666.09 & 582.56 & \textbf{438.22} (25) & 518.30 / \textbf{438.43} \\
+4,096 & 0.2472 & $586.7\times$ & 1,129.03 & 745.02 (32) & 673.33 & 591.31 & 444.93 (25) & 598.02 / 505.86 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:prop74-ladder} tracks the self-consistent \texttt{SharpFirst.lean} Part~5 exponent (\texttt{prepCount2}) and Part~1 exponent $\log_2(N/2)$ across $m$. With \emph{zero} assumptions and \emph{zero} BKZ preprocessing, Theorem~\ref{thm:prop74-uncond} cuts Part~1 by $300.04$ bits and Part~5 by $190.91$ bits at $m=1024$. At step-$1$ integer resolution, Part~5's unconditional crossover against Paper~1's classical ZLIP solver ($2^{0.146m}$) drops from $m=4{,}700$ to $\mathbf{m=2{,}942}$, and its crossover against QRAM-assisted ZLIP ($2^{0.1235m}$ \cite{Duc24}) drops from $m=5{,}900$ to $\mathbf{m=3{,}549}$ (while Part~1 crosses $2^{0.146m}$ at $m=5{,}450$ and $2^{0.1235m}$ at $m=6{,}590$).
+
+\subsection{Classical BKZ-\texorpdfstring{$\beta$}{beta} Cost Audit \& Minimax Hybrid Pareto Barrier (\texorpdfstring{\texttt{P2-E}, \texttt{P3-B}}{P2-E, P3-B})}
+
+Could classical BKZ-$\beta$ preprocessing push the crossover lower by reducing $R$ to $2m$? Under Chen's~(2013) Geometric Series Assumption $\delta_\beta = \bigl(\frac{\beta}{2\pi e}(\pi\beta)^{1/\beta}\bigr)^{\frac{1}{2(\beta-1)}}$ \cite{Che13} and BDGL16 classical sieving $2^{0.292\beta}$ \cite{BDGL16} (consistent with \cite{Duc24,DPPvW22}'s $2^{0.146m}=2^{0.292(m/2)}$ ZLIP baseline), we compare two models capped at $R_{\mathrm{uncond}}(m)$:
+\[
+R_{\mathrm{opt}}(\beta) = \min\bigl(R_{\mathrm{uncond}},\, \max(2m,\delta_\beta^{2m})\bigr),
+\qquad
+R_{\mathrm{sr}}(\beta) = \min\bigl(R_{\mathrm{uncond}},\, \max(2m,m\delta_\beta^{2m})\bigr),
+\]
+minimizing the minimax hybrid cost $T_{\mathrm{hybrid}}(m)=\min_{\beta\ge 50}\max\bigl(0.292\beta,\, \log_2 \mathrm{Prep}_2(m, R(\beta))\bigr)$.
+
+\begin{table}[htbp]
+\centering
+\caption{Hybrid Classical BKZ + Quantum Part~5 Pareto Audit Capped at $R_{\mathrm{uncond}}(m)$ (\texttt{P2-E}, \texttt{P3-B}).}
+\label{tab:bkz-audit}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$m$ & $0.146m$ & \makecell[r]{\textbf{$R=2m$}\\\textbf{Quantum}} & \makecell[r]{\textbf{$\beta_{\mathrm{opt}}$}\\\textbf{for $2m$}} & \makecell[r]{$0.292\beta_{\mathrm{opt}}$\\\textbf{Classical}} & \makecell[r]{\textbf{Pareto $R_{\mathrm{opt}}$}\\\textbf{($\beta^*$)}} & \makecell[r]{\textbf{Pareto $R_{\mathrm{sr}}$}\\\textbf{(Capped)}} & \makecell[r]{\textbf{Uncond}\\\textbf{$R_{\mathrm{uncond}}$}} \\
+\midrule
+1,024 & 149.50 & 253.25 & 440 & 128.48 & 253.25 (446) & 329.63 (688) & 354.98 \\
+1,500 & 219.00 & 265.78 & 699 & 204.11 & 265.78 (674) & 371.63 (zero-BKZ) & 371.63 \\
+\textbf{1,900} & \textbf{277.40} & 273.52 & \textbf{923} & \textbf{269.52} & \textbf{273.52} (930) & 381.93 (zero-BKZ) & 381.93 \\
+2,300 & 335.80 & 307.34 & 1,152 & \textcolor{red!70!black}{336.38} & 307.39 (962) & 417.87 (zero-BKZ) & 417.87 \\
+\textbf{2,942} & \textbf{429.53} & 316.14 & 1,526 & \textcolor{red!70!black}{445.59} & 344.46 (1,135) & \textbf{429.43} (zero-BKZ) & \textbf{429.43} \\
+3,400 & 496.40 & 321.29 & 1,797 & \textcolor{red!70!black}{524.72} & 378.70 (1,274) & 436.20 (zero-BKZ) & 436.20 \\
+4,700 & 686.20 & 332.91 & 2,581 & \textcolor{red!70!black}{753.65} & 451.35 (1,450) & 480.99 (zero-BKZ) & 480.99 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:bkz-audit} establishes a decisive barrier: under size-reduced GSA ($R_{\mathrm{sr}}$), forcing $R\le 2m$ is infeasible for $\beta \le m$, and once capped by Theorem~\ref{thm:prop74-uncond}'s $R_{\mathrm{uncond}}(m)$ ceiling, the optimal minimax Pareto strategy for all $m \ge 1{,}500$ runs \textbf{zero exponential BKZ} ($\beta^*=50$), crossing at $m=2{,}942$ cleanly. Even under optimistic GSA ($R_{\mathrm{opt}}$), forcing $R=2m$ consumes $97.2\%$ of the classical budget at $m=1{,}900$ ($2^{269.52}$ vs.\ $2^{277.40}$) and fails by $m=2{,}300$ ($336.38 > 335.80$), forcing true hybrid optima to back off to interior $\beta^* < 1{,}450$.
+
+\section{Resolution of Andr\'e's Question at Rank \texorpdfstring{$\delta \le 4$}{delta <= 4} and Bost \texorpdfstring{$2 \times 2$}{2x2}}
+
+Paper~1 Remark~25.20 highlights Andr\'e's open finite-rank exterior-power slope question (\cite{And11}, Section~3.5, Q1): whether $\mu_{\max}(\wedge^c U) \le p_U(c)$ holds without Theorem~25.1(a)'s $+\frac{1}{2}\ln d(\omega_c)$ slack (or Gaudron--R\'emond's $+\frac{1}{2}\ln 12$ bound \cite{GR13,Mac14,Gas00}). While Remark~25.19 settles $\delta \le 3$ and $c \in \{0,1,\delta-1,\delta\}$, the first open case is $\delta=4, c=2$ ($\rk\wedge^2 U = 6$). We resolve $\delta=4$ completely without even assuming $U$ is semistable.
+
+\begin{theorem}[Complete Rank-4 Andr\'e Theorem \& Hodge--PSD Principle (\texttt{Bead111})]
+\label{thm:andre-rank4}
+For \emph{every} Euclidean lattice $U$ of rank $\delta \le 4$ (semistable or not) and every $0 \le c \le \delta$,
+\[
+\mu_{\max}(\wedge^c U) \;\le\; p_U(c)
+\qquad\text{(and hence }\mu_{\max}(\wedge^c U) = p_U(c)\text{ identically)}.
+\]
+Analogously, for any two rank-$2$ lattices $U, U'$, Bost's tensor bound holds unconditionally: $\mu_{\max}(U \otimes U') = \mu_{\max}(U) + \mu_{\max}(U')$, so $\nd_{\min}(U \otimes U') = \nd_{\min}(U)\nd_{\min}(U')$.
+\end{theorem}
+
+\begin{proof}
+By Remark~25.19 only $(\delta, c) = (4, 2)$ requires proof. Choose an oriented $\ZZ$-basis $(e_1,\dots,e_4)$ of $U$ with $\operatorname{vol}_U = \det(U)$, and let $W \le \wedge^2 U$ be a saturated sublattice of rank $k \in \{1,\dots,6\}$ ($k=6$ gives $\mu(\wedge^2 U) = 2\mu(U) = \frac{1}{2}p_U(4) \le p_U(2)$ by slope polygon concavity $p_U(4)\le 2p_U(2)$). Note $p_U(g)$ is concave on $[0,4]$.
+
+On $\wedge^2 U_\RR$, the Euclidean Hodge star $*\colon \wedge^2 U_\RR \to \wedge^2 U_\RR$ satisfies $*^2 = I$, decomposing $\wedge^2 U_\RR = \Lambda^+ \oplus \Lambda^-$ orthogonally into rank-$3$ self-dual and anti-self-dual eigenspaces. Simultaneously, the wedge pairing induces an exact even symmetric integer form $M(u,v) = (u \wedge v)/\operatorname{vol}_U \in \ZZ$ with $M(w,w) = 2\Pf(w) \in 2\ZZ$ of signature $(3,3)$. Writing $w_i = w_i^+ + w_i^-$ ($w_i^\pm \in \Lambda^\pm$) for a $\ZZ$-basis $(w_1,\dots,w_k)$ of $W$, the Euclidean Gram matrix $G_W = (\langle w_i,w_j\rangle)$ and Pfaffian Gram matrix $M_W = (M(w_i,w_j)) \in \Sym_k(\ZZ)$ satisfy
+\begin{equation}
+\label{eq:hodge-split}
+G_W \;=\; A + B,
+\qquad
+(\det U)\,M_W \;=\; A - B,
+\end{equation}
+where $A = (\langle w_i^+,w_j^+\rangle) \succeq 0$ and $B = (\langle w_i^-,w_j^-\rangle) \succeq 0$. Notice $- (A+B) \preceq A-B \preceq A+B$, so setting $S = (A+B)^{-1/2}(A-B)(A+B)^{-1/2}$ forces all eigenvalues $|\lambda_i(S)|\le 1$, hence
+\begin{equation}
+\label{eq:psd-det}
+\det(G_W) \;=\; \det(A+B) \;\ge\; |\det(A-B)| \;=\; (\det U)^k |\det(M_W)|.
+\end{equation}
+
+We now dispatch all remaining ranks $k \in \{1,2,3,4,5\}$ by $r_0 = \rk M_W$:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Full-rank Pfaffian ($r_0 = k$, for $k \in \{1,2,3\}$):} Since $M_W \in M_k(\ZZ)$ is nonsingular, $|\det M_W| \ge 1$ ($\ge 2$ for $k=1$ since $M_{11} \in 2\ZZ$). By~\eqref{eq:psd-det} and concavity $p_U(4) \le 2p_U(2)$, $\det(W)^2 = \det(G_W) \ge (\det U)^k = e^{-k\, p_U(4)/2} \ge e^{-2k\,p_U(2)}$, yielding $\mu(W) \le p_U(2)$.
+\item \emph{Totally isotropic ($r_0 = 0$, $M_W = 0$, for $k \in \{1,2,3\}$):} Every $w \in W$ satisfies $w\wedge w = 0$ and $w_i \wedge w_j = 0$. Over $\QQ$, Klein's incidence theorem on $G(2,4)$ implies either $W_\QQ \subset \wedge^2 V_\QQ$ for a $3$-space $V \subset U$ (reduced to $\delta=3$, giving $\mu(W) \le p_V(2) \le p_U(2)$) or $W_\QQ \subset v_0 \wedge U_\QQ$ for a primitive $v_0 \in U$. Since $\wedge^2 U \cap (v_0\wedge U_\QQ) = v_0 \wedge U$ integrally, $W = v_0 \wedge \widetilde{\Gamma}$ for $\widetilde{\Gamma} \le U$ of rank $k+1$ containing $v_0$, so $\det(W) = \|v_0\|^{k-1}\det(\widetilde{\Gamma})$ and $\mu(W) \le \frac{1}{k}((k-1)p_U(1) + p_U(k+1)) \le p_U(2)$ by polygon concavity at $(1,2,3)$ for $k=2$ and $(1,2,4)$ for $k=3$.
+\item \emph{Degenerate non-zero $M_W$ for $k=2, r_0=1$:} Here $W = \ZZ w_1 \oplus \ZZ w_2$ with $w_1 \in \ker_\ZZ(M_W)$ primitive (hence decomposable: $w_1 = c\,f_1\wedge f_2$ in an orthonormal basis $(f_1,\dots,f_4)$ of $U_\RR$, $c = \|w_1\| \ge e^{-p_U(2)}$) and $w_1 \wedge w_2 = 0$, $\Pf(w_2) \neq 0$. Vanishing $f_{12}\wedge w_2 = 0$ forces $(w_2)_{34} = 0$, so projecting $w_2$ orthogonal to $w_1$ leaves components $(w_2)_{13}, (w_2)_{24}, (w_2)_{14}, (w_2)_{23}$ with $\Pf(w_2)\det U = (w_2)_{14}(w_2)_{23} - (w_2)_{13}(w_2)_{24}$. Thus $\|w_2^\perp\|^2 \ge 2|\Pf(w_2)|\det U \ge 2\det U$, giving $\det(G_W) = \|w_1\|^2 \|w_2^\perp\|^2 \ge 2\,e^{-2p_U(2)-p_U(4)} \ge 2\,e^{-4p_U(2)}$ and $\mu(W) < p_U(2)$.
+\item \emph{Degenerate non-zero $M_W$ for $k=3, r_0 \in \{1,2\}$:} If $r_0=1$, $W = W_0 \oplus \ZZ w_3$ with $W_0 = \ker_\ZZ(M_W)$ isotropic of rank $2$ ($\mu(W_0) \le p_U(2)$ by Case~2). In orthonormal coordinates, choosing $W_0 = \operatorname{span}(f_{12}, f_{13})$ forces $(w_3)_{34}=(w_3)_{24}=0$, leaving $\Pf(w_3)\det U = (w_3)_{14}(w_3)_{23}$ in $w_3^\perp$ so $\|w_3^\perp\|^2 \ge 2\det U$ and $\mu(W) < p_U(2)$. If $r_0=2$, $W = \ZZ w_1 \oplus W_2$ with $w_1 = c f_{12}$ primitive in $\ker_\ZZ(M_W)$ ($\|w_1\|\ge e^{-p_U(2)}$) and $W_2$ lying in $\{u_{34}=0\}$. Projecting $W_2$ orthogonal to $w_1$ preserves $M_{W_2}$ identically since $f_{12}\wedge u=0$ on $\{u_{34}=0\}$, and $|\det M_{W_2}|\ge 1$, so~\eqref{eq:psd-det} applied to $W_2^\perp$ yields $\det(G_{W_2^\perp}) \ge (\det U)^2$; thus $\det(G_W) = \|w_1\|^2 \det(G_{W_2^\perp}) \ge e^{-2p_U(2)-2p_U(4)} \ge e^{-6p_U(2)}$ and $\mu(W) \le p_U(2)$.
+\item \emph{Dual ranks $k \in \{4,5\}$:} Exact Cauchy--Binet duality identifies $(\wedge^2 U)^* \cong \wedge^2(U^*)$ isometrically as integer lattices, mapping $W$ to $W^\perp \le \wedge^2(U^*)$ of rank $6-k \in \{2,1\}$ with $\det(W) = (\det U)^3 \det(W^\perp)$. Applying Cases~1--3 to $U^*$ gives $\det(W^\perp) \ge e^{-(6-k)(p_U(2)-p_U(4))}$, whence $\mu(W) \le \frac{1}{k}((6-k)p_U(2)+(k-3)p_U(4)) \le p_U(2)$ by $p_U(4)\le 2p_U(2)$.
+\end{enumerate}
+
+Finally, replacing $\wedge^2 U_\RR$ with $U_\RR \otimes U'_\RR$ (rank $2\times 2 = 4$) replaces $*$ with polar transposition splitting $M_2(\RR) = \Lambda^+_2 \oplus \Lambda^-_2$ of signature $(2,2)$ and $M(X,Y) = \Tr(X\,\mathrm{adj}(Y)) \in \ZZ$ with $M(X,X) = 2\det(X)\in 2\ZZ$, yielding the identical proof across ranks $k \in \{1,2,3\}$.
+\end{proof}
+
+In \texttt{lean/Bead111\_AndreRank4.lean}, we formalize every polynomial identity and $2\times 2$ PSD determinant inequality underlying Theorem~\ref{thm:andre-rank4} over $\ZZ$ without Mathlib: \texttt{hodge\_norm\_pf\_split}, \texttt{k1\_pf\_nonzero\_ge\_two}, \texttt{bost\_2x2\_norm\_det\_bound}, \texttt{psd\_2x2\_det\_add\_ge\_abs\_sub} (via the trace-adjugate sum-of-squares identity \texttt{trace\_adj\_identity} handling boundary cases $d_1=0$), \texttt{k23\_rank1\_pf\_degenerate\_bound}, and \texttt{polygon\_concavity\_andre\_bounds}.
+
+\subsection{All-Dimension Rank-1 Andr\'e/Bost and \texorpdfstring{$\delta=5$}{delta=5} Duality (\texorpdfstring{\texttt{Bead115}}{Bead115})}
+
+A Schur skew-normal-form rank induction lifts the rank-1 case beyond $\delta=4$ to \emph{every} finite dimension unconditionally, and immediately closes $\delta=5, c=2$ at co-rank~$1$ ($k=9$):
+
+\begin{theorem}[All-Dimension Rank-1 Andr\'e/Bost \& $\delta=5, k=9$ Closure (\texttt{Bead115})]
+\label{thm:andre-all-dim}
+Let $U_\delta, U_m, U'_n$ be arbitrary Euclidean lattices of finite ranks $\delta \ge 2$ and $m,n \ge 1$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{All-Dimension Rank-1 Andr\'e:} For every nonzero bivector $w \in \wedge^2 U_\delta \setminus \{0\}$ of skew-matrix rank $2r \le \delta$ ($r \ge 1$), $\mu(\ZZ w) \le p_{U_\delta}(2) - \frac{1}{2}\ln r \le p_{U_\delta}(2)$.
+\item \emph{Arbitrary-Rank Bost Rank-1:} For every nonzero tensor $M \in (U_m \otimes U'_n) \setminus \{0\}$ of matrix rank $r \ge 1$, $\mu(\ZZ M) \le \mu_{\max}(U_m) + \mu_{\max}(U'_n) - \frac{1}{2}\ln r \le \mu_{\max}(U_m) + \mu_{\max}(U'_n)$.
+\item \emph{Exact $\delta=5, c=2$ Dual Co-Rank~1 ($k=9$) \& $k \in \{6,7,8\}$ Reduction:} For any rank-$5$ lattice $U_5$ and any saturated rank-$9$ sublattice $W \le \wedge^2 U_5$, $\mu(W) \le p_{U_5}(2)$ with \textbf{zero} error term; moreover, confirming rank-$j$ Andr\'e on $U_5^*$ for $j \in \{2,3,4\}$ implies rank-$(10-j)$ Andr\'e ($k \in \{8,7,6\}$) on $\wedge^2 U_5$ with zero error.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), let $S_\QQ \subset (U_\delta)_\QQ$ be the $2r$-dimensional minimal support of $w$ and $S = S_\QQ \cap U_\delta$ its saturated rank-$2r$ sublattice. Over a $\ZZ$-basis of $S$, the coordinate skew-matrix of $w$ has integer entries and nonzero Pfaffian $\Pf_S(w) \in \ZZ \setminus \{0\}$. In a Schur real skew normal-form orthonormal basis $(f_1,\dots,f_{2r})$ of $S_\RR$, $w = \sum_{i=1}^r \sigma_i f_{2i-1}\wedge f_{2i}$ with $\|w\|^2 = \sum_{i=1}^r \sigma_i^2$ and $\prod_{i=1}^r \sigma_i = |\Pf_S(w)|\det(S) \ge \det(S)$. By AM--GM,
+\[
+\|w\|^2 \;\ge\; r\Bigl(\prod_{i=1}^r \sigma_i^2\Bigr)^{\!1/r} \;\ge\; r\,\det(S)^{2/r} \;=\; r\exp\!\Bigl(-\frac{2}{r}\deg S\Bigr) \;\ge\; r\exp\!\Bigl(-\frac{2}{r}p_{U_\delta}(2r)\Bigr).
+\]
+By universal Stuhler--Grayson polygon concavity $2\,p_{U_\delta}(k) \le k\,p_{U_\delta}(2)$ for all $k \ge 2$ (verified cleanly for arbitrary slope lists in \texttt{Bead115}'s \texttt{polygon\_concavity\_all\_dims}, alongside exact integral AM--GM bounds \texttt{am\_gm\_2}, \texttt{am\_gm\_3}, \texttt{am\_gm\_4}), $\frac{2}{r}p_{U_\delta}(2r) \le 2\,p_{U_\delta}(2)$, yielding $\|w\|^2 \ge r\,e^{-2p_{U_\delta}(2)}$ and $\mu(\ZZ w) \le p_{U_\delta}(2) - \frac{1}{2}\ln r$. For~(2), saturating the $r$-dimensional row/column support lattices $S \le U_m$ and $S' \le U'_n$ expresses $M \in S \otimes S'$ via a nonsingular $M_\ZZ \in M_r(\ZZ)$ ($|\det M_\ZZ| \ge 1$) with singular values $\prod_{i=1}^r \sigma_i = |\det M_\ZZ|\det(S)\det(S')$, so AM--GM and $\deg S \le r\,\mu_{\max}(U_m)$, $\deg S' \le r\,\mu_{\max}(U'_n)$ give $\|M\|_F^2 \ge r\,\exp(-2\mu_{\max}(U_m)-2\mu_{\max}(U'_n))$. For~(3), Cauchy--Binet duality $(\wedge^2 U_5)^* \cong \wedge^2(U_5^*)$ maps $W$ of rank $k \in \{6,7,8,9\}$ to a rank-$j$ sublattice $Q^* \le \wedge^2(U_5^*)$ ($j=10-k \in \{1,2,3,4\}$) satisfying $\deg(W) = 4 p_{U_5}(5) + \deg(Q^*)$. At $j=1$ ($k=9$), Part~(1) applied to $U_5^*$ gives $\deg(Q^*) \le p_{U_5^*}(2) = p_{U_5}(3) - p_{U_5}(5)$, hence $\deg(W) \le 3 p_{U_5}(5) + p_{U_5}(3) \le 9 p_{U_5}(2)$ (\texttt{delta5\_k9\_duality\_concavity} in \texttt{Bead115}); likewise $(k-6)p_{U_5}(5) + (10-k)p_{U_5}(3) \le k\,p_{U_5}(2)$ holds for all $k \in \{6,7,8\}$.
+\end{proof}
+
+\subsection{Higher-Rank Extremal Non-Root Audits (\texorpdfstring{\texttt{P2-A}, \texttt{P2-B}, \texttt{P3-A}}{P2-A, P2-B, P3-A})}
+
+To test whether any violation emerges past $\delta=4$ or on non-orthogonal number-field lattices, we built exact integral models of the \textbf{Leech lattice} $\Lambda_{24}$ ($\det=1$, $\lambda_1^2=4$, $0$ nonzero vectors $\le 3.8$), \textbf{Coxeter--Todd} $K_{12}$ ($\det=3^6$, kissing $756$), \textbf{Barnes--Wall} $BW_{16}$ ($\det=256$, verified with \cite{GP17}'s extraspecial $2$-group of order $512$), and skewed $\mathcal{O}_2=\ZZ[\sqrt{2}]$ modules ($t\in [1.0,4.0]$):
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{\texttt{P3-A} ($\delta=4$ Exact, All-Dim $k=1$, \& 45D $\delta=5, c=2$ Enumeration):} Across $265$ rank-4 instances including Nelder--Mead adversary searches, $\max_k (\mu_k(\wedge^2 U)-p_U(2)) = 0.0$ for all $k\in\{1,\dots,5\}$, and~\eqref{eq:hodge-split} holds to $1.705\times 10^{-13}$. Extending to $\delta \in \{4,5,6,7\}$ ($15$ instances per dimension), $k=1$ yields $0.0$ gap everywhere; Bost rank-1 on $2\times 3, 2\times 4, 3\times 3$ pairs likewise yields $0.0$. At $\delta=5, c=2$ ($\rk\wedge^2 U_5=10$), $20$ skewed/root instances satisfy $\mu_1 \le p_U(2)$ and BKZ-10 prefix slopes $\le p_U(2)$ with zero violations ($0.0$), and exact 45D $\wedge^2(\wedge^2 U_5)$ enumeration on $\ZZ^5, A_5, D_5$, and a skewed upper-triangular $\mathrm{Skew}_5$ at both $k=2$ and dual $k=8$ yields $0.0$ gap across all four families.
+\item \textbf{\texttt{P2-A} ($44$ Extremal/Non-Root Andr\'e Audits, $\rk \le 120$):} Primitive $\Lambda_{24}, K_{12}, BW_{16}$ slices (ranks $6$--$8$), full $E_8$ ($\rk=28,56$), $K_{12}$ ($\rk=66$), $BW_{16}$ ($\rk=120$), and skewed $\mathcal{O}_2$ modules show $\max\mathrm{gap} = 0.0$ identically; replacing $d(\nu)$ with $\rk L_\nu(U) = d(\nu)/\prod_{k<\delta} k!$ sharpens Theorem~25.1(a) by $2.831$ at $\delta=5$ (Bead~40).
+\item \textbf{\texttt{P2-B} ($22$ Bost Pairs up to Rank $36$):} Root/extremal pairs ($E_6\otimes E_6^*$, $K_{12}\otimes A_3$, $BW_{16}\otimes A_2$, non-semistable rank-$5$ $\Lambda_{24}$ slices, $\mathcal{O}_2$ pairs) give $\nd_{\min}(U\otimes U')/(\nd_{\min}(U)\nd_{\min}(U')) \in [1.0, 1.0]$ with $0$ counterexamples.
+\end{itemize}
+
+\subsection{Rank-5 Pl\"ucker Geometry, Bost \texorpdfstring{$2 \times 3$}{2x3}, and Exact \texorpdfstring{$k=3,4$}{k=3,4} Obstructions (\texorpdfstring{\texttt{Bead116}, \texttt{P5-A}}{Bead116, P5-A})}
+
+To test how far the signature-$(3,3)$ Hodge principle reaches at $\delta = 5, c = 2$ ($\rk\wedge^2 U_5 = 10$), we restrict $W \le \wedge^2 U_5$ along hyperplanes $H_u = u^\perp \subset U_{5,\RR}$ ($u \in S^4$) and classify the resulting symmetric Pl\"ucker pencil $M_W^{(u)} = \sum_{l=1}^5 u_l M^{(l)} \in \Sym_k(\ZZ[u_1,\dots,u_5])$.
+
+\begin{theorem}[$\delta=5, c=2$ Pl\"ucker Hodge Closure, All-15 HN Reduction, \& Bost \texorpdfstring{$2 \times 3$}{2x3} (\texttt{Bead116}, \texttt{Bead118})]
+\label{thm:delta5-plucker}
+Let $U_5$ be any rank-$5$ Euclidean lattice and let $U_2, U_3$ be semistable lattices of ranks $2,3$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Unconditional $\delta=5, c=2$ at $k \in \{1,2,8,9,10\}$:} For every saturated sublattice $W \le \wedge^2 U_5$ of rank $k \in \{1,2,8,9,10\}$, $\mu(W) \le p_{U_5}(2)$ holds with \textbf{zero} error term and without semistability. Specifically, $G_W \succeq G_{W|_{H_u}} = A_u + B_u$ with $(\det U_5)\,M_W^{(u)} = A_u - B_u$ gives $\det(G_W) \ge (\det U_5)^2 \max_{\|u\|=1} |\det M_W^{(u)}|$ at $k=2$; when $P_W \equiv 0$ Klein incidence reduces $W$ to $\delta \le 3$ (\texttt{delta5\_klein\_isotropic\_k2\_k3\_k4}), when $P_W \neq 0$ and $\det M_W^{(u)} \equiv 0$ rank-1 degeneracy gives $\det G_W \ge 2(\det U_5)^2$, and when $\det M_W^{(u)} = u^T Q_{\mathrm{sym}} u \neq 0$, exact integer invariants across spans $d \in \{1,2,3\}$ (\texttt{rank1\_sym2\_nat\_primitive\_factor}, \texttt{qsym\_2d\_nonzero\_det\_ge\_four}, \texttt{qsym\_3d\_core\_det\_eq\_four\_sq}) force $\|Q_{\mathrm{sym}}\|_{\mathrm{op}} \ge 1$. Duality (\texttt{delta5\_k8\_from\_k2\_duality}) closes $k=8$, while \texttt{Bead115} covers $k \in \{1,9,10\}$.
+\item \emph{All 15 Non-Semistable Rank-5 Filtrations \& Bost $2 \times 3$:} Every rank-$5$ lattice $U_5$ whose canonical Harder--Narasimhan filtration is non-semistable (i.e.\ any of the $\mathbf{15}$ ordered block compositions $(r_1,\dots,r_t)$ with $t \ge 2$ and $\sum r_i = 5$) satisfies $\mu(W) \le p_{U_5}(2)$ across every saturated rank-$k$ sublattice $W \le \wedge^2 U_5$ for \emph{all} $k \in \{1,\dots,10\}$ with zero additive error (\texttt{delta5\_all\_15\_hn\_compositions\_valid} and \texttt{delta5\_all\_10\_exterior\_weights\_le\_p2} in \texttt{Bead118}): every block satisfies $1 \le r_i \le 4$ ($\wedge^2 G_i$ closed by Theorem~\ref{thm:andre-rank4}) and $r_i r_j \le 6 \le 9$ ($G_i \otimes G_j$ closed unconditionally by \cite{BC13} Theorem~B). This reduces $\delta=5, c=2$ strictly to \textbf{semistable $U_5$ at $k \in \{3,4,5\}$} (with $k \in \{6,7\}$ dual to $k \in \{4,3\}$, and $k=5$ self-dual). Likewise, for Bost $2 \times 3$, $M_{2 \times 3} \to M_{2 \times 2}$ Pl\"ucker coordinate projections certify $\mu(W) \le \mu(U_2 \otimes U_3)$ (i.e.\ $\deg(\det W) \le k\,\mu(U_2 \otimes U_3)$) for every saturated rank-$k$ sublattice $W \le U_2 \otimes U_3$ across $k \in \{1,2,4,5,6\}$ (and all $1 \le k \le 6$ follow from \cite{BC13} Theorem~B).
+\item \emph{Genuine Single-Hyperplane Obstructions at $k \in \{3,4\}$:} Single-hyperplane Hodge determinants on $\ZZ^5$ drop strictly below $1$: an explicit rank-$3$ sublattice $W_{k=3}$ ($\det G_W = 6$) has cubic $\det M_W^{(u)} = u_1^2 u_3$ with sphere maximum $\frac{2}{3\sqrt{3}} \approx 0.38490018 < 1$ (\texttt{cubic\_obstruction\_bound}: $27 a^2 b \le 4(a+b)^3$), sparse $k=3$ pencils exhibit $\max_x \rk M_W^{(x)} = 2 < 3$ without any global kernel in $\QQ^3$ ($1/5000$ random draws), and an explicit rank-$4$ $W_{k=4}$ ($\det G_W = 8$) attains sphere maximum $0.25000 < 1$.
+\end{enumerate}
+\end{theorem}
+
+In \texttt{P5-A}, identity $G_W \succeq A_u + B_u$ and $(\det U_5)\,M_W^{(u)} = A_u - B_u$ holds to $1.776\times 10^{-14}$ across $40$ continuous $U_5$ models, all $1{,}500$ dense and $3{,}000$ sparse $\ZZ^5$ rank-$2$ draws obey $\|Q_{\mathrm{sym}}\|_{\mathrm{op}} \ge 1.0$ (observing $\min=1.0$ at rank $1$ and $2.0$ at rank $3$), Bost $2\times 3$ gives $0.0$ max violation across $k \in \{1,2,4,5,6\}$ (and $\min\det G_W = 379.0 \ge 2$ on degenerate integral pairs), and non-semistable $[1,4],[4,1],[2,1,2],[2,3]$ filtrations give $0.0$ gap across $k \in \{1,2,8,9\}$.
+
+\section{Constructive \texorpdfstring{\cite{LRR26}}{[LRR26]} Crossovers and Problem~23.2 Bounds}
+
+Paper~4 \cite{Anthropic26P04} extends \cite{Pei09,BLP+13} to reduce $\gapsvp$ classically to decision LWE in dimension $kn$ with exponential modulus $q \ge 2^{n/2}/\alpha$. Substituting the strongly log-concave Reverse Minkowski bound $\sqrt{\ln n}$ of Letwin--Reis--Rothvoss \cite{LRR26} for \cite{RSD24}'s $\ln n$ factor removes a factor $(\ln n)^{\frac{1}{2}+\frac{1}{k}}$ from fixed-$k$ \texttt{Corollary\_1\_4a} (\texttt{cor14a\_lrr\_savings\_factor}) and $(\ln n)^{1/2}$ from \texttt{Corollary\_1\_4b} (\texttt{cor14b\_lrr\_kth\_power\_savings}), while preserving Bost's \texttt{Remark\_7\_17} conditional advantage (\texttt{bost\_remark717\_preserves\_lrr\_factor}).
+
+\begin{theorem}[Constructive Fixed-$k$ and Universal All-$k$ Crossovers (\texttt{Bead109}, \texttt{Bead113})]
+\label{thm:lrr26}
+Using exact rational bounds $\ln 2 \in (\frac{69}{100}, \frac{7}{10})$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Fixed-$k$ \texttt{Corollary\_1\_4a} (\texttt{Bead109}):} For $k=4$, \cite{LRR26} beats Regev's quantum $\tilde{O}(n^{1.5})$ at $n=128$ ($1{,}407.5 < 1{,}448.2$, continuous crossover $n=93$, vs.\ \cite{RSD24} failing past $2^{24}$); for $k=3$, \cite{LRR26} beats $n^{1.5}$ by $n=2^{20}$ (continuous $332{,}105$, vs.\ \cite{RSD24} failing past $2^{40}$).
+\item \emph{Optimal-$k^*(n)$ \texttt{Corollary\_1\_4b} (\texttt{Bead113}, \texttt{P3-C}):} {\emergencystretch 1.2em Under $k\,n^{1+1/k}\allowbreak(\ln n)^{1/2+1/k}$ (\cite{LRR26}) vs.\ $k\,n^{1+1/k}\allowbreak(\ln n)^{1+2/k}$ (\cite{RSD24}), the \cite{LRR26} crossover against $n^{1.5}$ drops $46.9\times$ from $n=399{,}000$ (\cite{RSD24}) down to $\mathbf{n=8{,}500}$. At $n=2^{16}=65{,}536$, \cite{LRR26} at $k=14$ strictly beats $2^{24}$ ($8{,}012{,}239.6 <\allowbreak 16{,}777{,}216.0$, \texttt{cor14b\_lrr26\_k14\_beats\_regev\_at\_2pow16}), whereas \cite{RSD24} fails for \textbf{every} integer $k \ge 1$ (\texttt{rsd24\_fails\_all\_k\_at\_2pow16}, $\ge 31{,}419{,}085.0$).\par}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Paper~4 \texttt{Corollary\_1\_4b} Optimal-$k^*(n)$ Crossing ($n^{1.5}$) and Paper~2 Problem~23.2 Ball-Miss Barrier (\texttt{P3-C}).}
+\label{tab:p04-prob232}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$n$ & $n^{1.5}$ & \makecell[r]{\textbf{\cite{RSD24}}\\\textbf{Opt ($k^*$)}} & \makecell[r]{\textbf{\cite{LRR26}}\\\textbf{Opt ($k^*$)}} & \textbf{Gain} & \makecell[r]{\textbf{Prob.~23.2}\\$n$} & $0.45\lambda_1^{\mathrm{GH}}$ & \makecell[r]{$\log_2(\mathrm{Vol}(B_n)$\\/$\det X^*)$} \\
+\midrule
+128 & 1,448.2 & 13,524.0 (8) & 4,941.3 (6) & $2.737\times$ & 8 & 0.3080 & $-11.57$ \\
+1,024 & 32,768.0 & 208,477.5 (11) & 64,991.7 (9) & $3.208\times$ & 16 & 0.4355 & $-21.27$ \\
+4,096 & 262,144.0 & 1,163,384.7 (13) & 335,428.5 (10) & $3.468\times$ & 32 & 0.6160 & $-40.20$ \\
+\textbf{16,384} & \textbf{2,097,152.0} & 6,159,207.3 (14) & \textbf{1,661,597.1} (12) & $3.707\times$ & 64 & 0.8711 & $-77.56$ \\
+$\mathbf{2^{16}}$ & $\mathbf{16{,}777{,}216.0}$ & 31,419,085.0 (16) & $\mathbf{8{,}012{,}239.6}$ (14) & $3.921\times$ & 128 & 1.2319 & $\mathbf{-151.78}$ \\
+$2^{20}$ & $1.07\times 10^9$ & $7.56\times 10^8$ (19) & $1.75\times 10^8$ (17) & $4.315\times$ & & & \\
+$2^{30}$ & $3.52\times 10^{13}$ & $1.63\times 10^{12}$ (27) & $3.17\times 10^{11}$ (24) & $5.141\times$ & & & \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:p04-prob232} also quantifies why Paper~4's exponential modulus $q \ge 2^{n/2}/\alpha$ (random GSO spread $0.0411n$ LLL vs.\ $0.50n$ Lov\'asz, Bead~103) and Paper~2 Problem~23.2 (dequantizing Regev's quantum step~\cite{Reg09}) remain separated. Specifically, we formalize the exponential classical black-box query lower bound unconditionally:
+
+\begin{theorem}[Classical Black-Box Query Lower Bound for Paper~2 Problem~23.2 (\texttt{Bead114})]
+\label{thm:prob232}
+Let $X^* \subset \RR^n$ be any full-rank dual lattice and $r = \alpha\lambda_1(X^*)$ with $\alpha \in (0, \frac{1}{2})$. Consider any classical adaptive algorithm making $Q$ queries to a masked BDD oracle that reveals $(x \bmod X^*)$ only when $\operatorname{dist}(x, X^*) \le r$ and returns $\bot$ elsewhere, initialized outside the known coset. Because $(\lambda_1(X^*)/2)$-balls centered at $X^*$ are pairwise disjoint, $\mathrm{Vol}(B_n(\lambda_1(X^*)/2)) \le \det(X^*)$, and homogeneity yields
+\begin{equation}
+\label{eq:prob232}
+\frac{\mathrm{Vol}(B_n(r))}{\det(X^*)} \;\le\; (2\alpha)^n
+\quad\text{(unconditional)},
+\qquad
+\frac{\mathrm{Vol}(B_n(r))}{\det(X^*)} \;\le\; 2^{-0.599 n + o(n)} (2\alpha)^n
+\quad\text{\cite{KL78}},
+\end{equation}
+forcing cumulative hit probability $\le Q(2\alpha)^n$ (so $Q = \Omega((2\alpha)^{-n})$ unconditionally vs.\ $O(n)$ quantum superposition queries in Paper~2).
+\end{theorem}
+
+\texttt{Bead114\_Prob232\_BlackBox.lean} formalizes Theorem~\ref{thm:prob232} (\texttt{disjoint\_ball\_volume\_scaling}, \texttt{classical\_oracle\_query\_union\_bound}): at $n=128$ and $\alpha = \frac{2}{5}$, even with zero packing tightening, $Q=2^{32}$ classical queries achieve hit probability $< 2^{-8}$ (\texttt{prob232\_disjoint\_ball\_n128\_Q2pow32}); under Kabatiansky--Levenshtein~\cite{KL78}, $Q=2^{64}$ queries remain below $2^{-32}$ (\texttt{prob232\_kl\_packing\_n128\_Q2pow64}). At $\alpha=0.45$ and $n=128$, Table~\ref{tab:p04-prob232} records Gaussian $0.45\lambda_1^{\mathrm{GH}}$ ratio $2^{-151.78}$, while worst-case disjoint-ball and KL~\cite{KL78} bounds give $2^{-19.46}$ and $2^{-96.13}$, respectively. Row decoupling in Paper~4 Remark~6.4 induces exact rank-$\le 2$ Gram updates scaling tightly as $\sqrt{2/n}$ ($0.3412$ at $n=8 \to 0.1448$ at $n=48$, certified in \texttt{Bead107\_Remark64.lean}).
+
+\section{Deconstructing Part~3 Formalization Slack (\texorpdfstring{\texttt{Bead117}, \texttt{P5-B}}{Bead117, P5-B})}
+
+Inspecting Anthropic's complete Lean~4 Part~3 proofs in \texttt{formal-math/\allowbreak lattices/\allowbreak proof/\allowbreak QL/\allowbreak P01/} reveals that the astronomical numeric constants in \texttt{Constants.lean} ($C_M = 27{,}700{,}000$, $C_\Theta = 182$, $C_Q = 4{,}004$), \texttt{Boot/\allowbreak Params.lean}, \texttt{Shape/\allowbreak Alpha.lean}, \texttt{Claims/\allowbreak SharpFirst.lean}, and \texttt{Text/\allowbreak Abstract.lean} stem from five explicit, removable proof-machinery relaxations verified over $\NN$ in \texttt{Bead117\_Part3\_WeylSlack.lean} and numerically in \texttt{P5-B} (Table~\ref{tab:part3-slack}).
+
+\begin{theorem}[Unconditional Part~3 Slack Reductions (\texttt{Bead117})]
+\label{thm:part3-slack}
+Every downstream assertion of Paper~1's bootstrap and Weyl pipeline holds under the following tightened bounds:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Boot Decoupling \& Removing $166$ $\Delta$-Trades (\texttt{boot\_CM\_reduction\_ratios}, \texttt{constants\_theta\_delta8\_coeff}):} In \texttt{Boot/\allowbreak Params.lean} (lines~194,~200), multiplying $(L + c_Q)$ by $B = 32 C_c + 160 = 1{,}376$ blows up $B(1+C_Q) = 5{,}510{,}880$ ($C_M \ge 27{,}579{,}769 \to 27{,}700{,}000$). Yet \texttt{Boot/\allowbreak Slack.lean} (\texttt{two\_mul\_rpow\_le}), \texttt{Rank2/\allowbreak Step.lean}, and \texttt{Counts/\allowbreak Elementary/\allowbreak Numbers.lean} only require $B L \le \log M$ and $8 c_Q + 28 \le \log M$. Decoupling drops $C_M$ at $L_{\min} = 4+\ln 2$ to $\mathbf{122{,}558}$ ($226.02\times$ smaller, keeping $C_Q=4{,}004$); preserving $\Theta \ge 2^{891}\Delta^8$ instead of trading $2^5 \le \Delta$ $166$ times ($899 = 33 + 5\cdot 166 + 1 + 5\cdot 7$ in \texttt{Constants.lean:104}) lowers $C_M$ further to $\mathbf{28{,}112}$ ($985.34\times$) globally, $\mathbf{4{,}395}$ asymptotically on $c_Q$ (below \texttt{params\_of\_le}'s $3C_c+C_m+1024 = 4{,}538$ floor), and $8\cdot 22\cdot 8 = \mathbf{1{,}408}$ ($19{,}673.3\times$) in the large-$L$ limit.
+\item \emph{Exact $M^{1/8}$ and $M^{1/4}$ Crossings (\texttt{root\_le\_eighth\_all\_ge\_168}, \texttt{root\_le\_fourth\_all\_ge\_68}):} \texttt{Boot/\allowbreak Params.lean:95} demands $4096 \le \log M$ for $M^{1/8} \ge (\log M)^4$; the true root is $\mathbf{163.00}$ ($25.13\times$ smaller; $\ge 168$ proved via $\frac{271}{100}<e$ for all $k\ge 21$), and $M^{1/4} \ge (\log M)^4$ holds past $\mathbf{67.36}$ ($60.81\times$; $\ge 68$ proved for all $k\ge 17$).
+\item \emph{Raising Cutoff $m^{1/4} \to m^{1/2}$ (\texttt{Bead117}):} Raising \texttt{Shape/\allowbreak Alpha.lean}'s \texttt{eStar} from $4t+8$ to $8t+16$ yields $(3j)^t \le (2j)^{e/8}$ (\textup{\texttt{shape\_eStar\_eighth\_exp}}) while preserving low-weight safety $1+e \le m^2$ for all $\delta \ge 2$ (\textup{\texttt{shape\_eStar\_low\_weight\_safe}}), lifting the split cutoff in \texttt{sum\_small\_le}/\allowbreak \texttt{sum\_large\_le} from $m^{1/4}$ to $\mathbf{m^{1/2}}$ with identical $m^{-e/8}$ decay.
+\item \emph{\texttt{SharpFirst} Exponent \& Width Compression:} Restoring the omitted $1/2$ in \textup{\texttt{ordersSteps\_le}} halves the leading quadratic exponent to $\lfloor(c^2+7c+12)/2\rfloor\lg m$ for all $c\ge 0$ (certified via \textup{\texttt{sharpFirst\_ordersSteps\_halved}} in \textup{\texttt{Bead117}}). Meanwhile, \textup{\texttt{isWide\_scalar}} demands $\sigma \ge 36\max(m,\ln(1/\varepsilon))$ against \textup{\texttt{widthHalf}}$^2 \sim m/(4\pi)$, inflating variance by $144\pi = \mathbf{452.39\times}$ ($21.27\times$ std-dev).
+\item \emph{Extraneous Log-Rank Factor in \texttt{Abstract.lean}:} Keeping $l^2 \le 4(a^b)^2$ instead of squaring to $4(a^b)^4$ in \textup{\texttt{Text/\allowbreak Abstract.lean}} (lines~125--129) replaces $24 C a^{4b+1}$ by $C((a+1)4a^{2b}+16a^{4b})$ (\textup{\texttt{abstract\_quasiSteps\_tight}}), saving an entire $a=\log_2 n$ factor ($1.5\log_2 n$ speedup; $143.84\times$ at $\log_2 n=8$ to $9{,}216\times$ at $\log_2 n=64$ on $C^2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Part~3 Lean Proof-Slack Deconstruction Across Paper~1 (\texttt{P5-B}, \texttt{Bead117}).}
+\label{tab:part3-slack}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+\textbf{Lean Source Location} & \textbf{Parameter / Bound} & \textbf{Published} & \textbf{Tightened} & \textbf{Gain} & \textbf{Source of Slack} \\
+\midrule
+\texttt{Constants.lean:182} & $C_M$ (decoupled $B \not\perp c_Q$) & 27,700,000 & 122,558 & $226.02\times$ & $B=1376$ multiplies $(L+c_Q)$ \\
+\texttt{Constants.lean:104} & $C_M$ ($\Delta^{182} \to 2^{891}\Delta^8$) & 27,700,000 & 28,112 & $985.34\times$ & $166$ redundant $32\le \Delta$ trades \\
+\texttt{Boot/Params.lean:194} & $C_M$ (large-$L$ $c_Q$ branch) & 27,700,000 & 1,408 & $\mathbf{19{,}673\times}$ & Combined decoupling + $\Delta^8$ \\
+\texttt{Boot/Params.lean:95} & \texttt{root\_le} ($M^{1/8} \ge \log^4 M$) & $\log M \ge 4096$ & 163.00 (168) & $25.13\times$ & Coarse $4096$ sufficient check \\
+\texttt{Shape/Alpha.lean:241} & Small/large cutoff (\texttt{eStar}) & $m^{1/4}$ ($4t+8$) & $m^{1/2}$ ($8t+16$) & $m^{1/4}\!\to\!m^{1/2}$ & Half the available $m^{-e/8}$ headroom \\
+\texttt{Claims/SharpFirst.lean:50} & \texttt{ordersSteps\_le} ($c=1..5$) & $12,\dots,52\,\lg m$ & $10,\dots,36\,\lg m$ & $1.20\text{--}1.44\times$ & Dropped $/2$ in $u(u+1)/2$ \\
+\texttt{Claims/SharpFirst.lean:102} & \texttt{isWide\_scalar} variance & $36\max(m,\ln\frac{1}{\varepsilon})$ & $m/(4\pi)$ & $\mathbf{452.39\times}$ & $144\pi$ ($21.27\times$ std-dev) \\
+\texttt{Text/Abstract.lean:129} & \texttt{steps\_le\_quasiSteps} & $24 C a^{4b+1}$ & $C((a+1)4a^{2b}+16a^{4b})$ & $1.5 a\times$ & $a^b\to a^{2b}$ + extra $a=\log_2 n$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Phase~VI: Frame Conservation, \texorpdfstring{$SO(5)$}{SO(5)} Plethysms, and \texorpdfstring{\texttt{QL/P01}}{QL/P01} Cascade}
+
+Beyond Theorem~\ref{thm:delta5-plucker}'s all-15 HN reduction and Theorem~\ref{thm:part3-slack}, Phase~VI attacks both open frontiers using frame-coupled geometry (\texttt{Bead118}) and traces how tightened Part~3 constants propagate down to Theorem~A, Module-LWE, and NIST parameter checks (\texttt{Bead119}).
+
+\begin{theorem}[Vedic Frame Conservation, $k=4$ $\Sym^3$/$\beta$-Plane Closure, \& $SO(5)$ Plethysm Split (\texttt{Bead118})]
+\label{thm:phase6-delta5-frames}
+Let $U_5$ be any rank-$5$ Euclidean lattice and $W \le \wedge^2 U_5$ a saturated rank-$k$ sublattice:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Vedic Frame Conservation \& Minkowski Block Lifting:} For every unit normal $u \in S^4$, $G_W = A_u + B_u + C_u$ splits $W$ across $H_u = u^\perp$ and normal slice $C_u \succeq 0$. Across any orthonormal frame $(e_1,\dots,e_5)$ of $U_{5,\RR}$, exact bilinear conservation laws (\texttt{vedic\_frame\_axis\_split}, \texttt{vedic\_frame\_conservation}) give
+\[
+\sum_{l=1}^5 (A_{e_l} + B_{e_l}) = 3\,G_W,
+\qquad
+\sum_{l=1}^5 C_{e_l} = 2\,G_W.
+\]
+Consequently, $\det G_W \ge \max_{u\in S^4}\bigl(\det(A_u+B_u)^{1/k} + \det(C_u)^{1/k}\bigr)^k$.
+\item \emph{Isometric $k=4$ $\Sym^3(U_5)\otimes\det$ Projection \& Zero-Error $\beta$-Plane Closure:} For semistable $U_5$ ($\deg U_5 = 0$), the contraction cubic $P_W(\alpha) = \det([\alpha, S_0\alpha,\dots,S_3\alpha])/\|\alpha\|^2 \in \Sym^3(U_{5,\RR})\otimes\det U_5$, equipped with Bombieri norm $\|P_W\|_{\mathrm{Bomb}}^2 = \sum c_{ijk}^2 / \operatorname{mult}(ijk)$, defines an \emph{exact orthogonal projection} $\pi_{\Sym^3}\colon \wedge^4(\wedge^2 \RR^5) \to \Sym^3(\RR^5)\otimes\det$ (all $35$ nonzero singular values equal $1$), with $P_W$ integral in $\Sym^3(U_5)\otimes\det U_5$ and satisfying $\|P_W\|_{\mathrm{Bomb}, U_5}^2 \le \det G_W$. In the canonical lattice $U_5 = \ZZ^5$, $6\|P_W\|_{\mathrm{Bomb}}^2 \in \ZZ_{\ge 0}$ (\texttt{sym3\_bombieri\_six\_mul\_int\_ge\_one}), with $W_{k=4}$ attaining $11/6 = 1.833333 > 1$ (\texttt{wk4\_quartic\_bombieri\_exceeds\_det}). Moreover, whenever $P_W \equiv 0$ and $\wedge^2 V_3 \le W$ ($\beta$-plane containment), all three exterior-filtration subcases ($\pi\colon W/\wedge^2 V_3 \hookrightarrow \wedge^2 Q_2$, rank-$1$, or rank-$2$ inside $V_3\otimes Q_2$) satisfy $\deg(W) \le 0$ with \textbf{zero error} (\texttt{delta5\_k4\_beta\_plane\_zero\_error}).
+\item \emph{$SO(5)$ Casimir Decomposition at $k=3,5$:} Under $SO(5)$ representation theory, $\wedge^3(\wedge^2\RR^5)$ decomposes as $1+5+14+35+35'+30$ ($120$-dimensional, with $SO(5)$ Casimir eigenspaces $\dim 35$ at $C=12$ and $\dim 30$ at $C=18$), while self-dual $\wedge^5(\wedge^2\RR^5)$ decomposes as $20+70+162$ ($252$-dimensional, with unique maximal $SO(5)$-irreducible sector $\dim 162$ at Casimir eigenvalue $C=20$).
+\end{enumerate}
+\end{theorem}
+
+In empirical probe \texttt{P6-A} on $U_5 = \ZZ^5$, evaluating Theorem~\ref{thm:phase6-delta5-frames}(1) on the single-hyperplane obstructions $W_{k=3}$ ($\det=6$) and $W_{k=4}$ ($\det=8$) lifts the Euclidean Minkowski lower bounds from $0.3849 \to \mathbf{5.206204}$ and $0.2500 \to \mathbf{5.711161}$ ($>1$); all $71/71$ sparse integer draws with $P_W \equiv 0$ and $15/15$ continuous BFGS minimizers (within $2.3\times 10^{-5}$) fall cleanly on the $\beta$-plane / hyperplane locus; sparse full-rank $k=3$ draws exhibit $0/290$ simultaneous vanishings on both $\dim 35$ ($C=12$) and $\dim 30$ ($C=18$); and numerical BFGS minimization over $\mathrm{Gr}(5,10)$ finds an empirical floor $\min_{W \in \mathrm{Gr}(5,10)} \|\pi_{\dim 162,\,C=20}(\omega_W)\|^2 = 0.09141762 > 0$.
+
+\begin{theorem}[Downstream \texttt{QL/P01} Cascade \& Orthogonal \texttt{KEM/Family} Barrier (\texttt{Bead119}, \texttt{P6-B})]
+\label{thm:phase6-downstream}
+{\emergencystretch 2em
+Across \texttt{QL/P01} (\texttt{Exact/\allowbreak Numbers}, \texttt{Approx/\allowbreak Output}, \texttt{Square/\allowbreak Root}, \texttt{Abstract}, \texttt{Minimal/\allowbreak Secret}, and \texttt{KEM/\allowbreak Family}):
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Quadratic \texttt{unitsA}$^{33}$ Cascade:} Published constants ($C_M=27{,}700{,}000$, $C_D=40{,}011{,}117$, $C_R=2{,}720{,}769{,}595$, $C_A=43{,}532{,}313{,}520$) yield $\texttt{dimExp}(256,4) = 194{,}023{,}139{,}584$ and \texttt{unitsA} $\log_2$ exponent $4.706\times 10^{21}$. Every factor $r$ drop in $C_M$ shrinks the \texttt{unitsA} exponent (\texttt{units\_dim} $=$ \texttt{unitsA}$^{33}$) by $\ge r^2$ (\texttt{unitsA\_quadratic\_collapse}): Theorem~\ref{thm:part3-slack}'s $226\times$, $985\times$, and $19{,}673\times$ $C_M$ reductions compress $\texttt{dimExp}(256,4)$ to $858.5\mathrm{M}$, $196.9\mathrm{M}$, and $9.89\mathrm{M}$, collapsing the \texttt{unitsA} exponent by $\mathbf{51{,}079.7\times}$, $\mathbf{970{,}627.5\times}$, and $\mathbf{3.847\times 10^8\times}$ (\texttt{dimExp\_cascade\_mlkem1024}).
+\item \emph{Accounting Theorem~25.1(a)'s Share ($C_z\colon 6\to 5$):} Inside \texttt{Square/\allowbreak Root.lean:102,116--160}, $C_z=6$ sums $0.5$ (\texttt{\#Path}) $+$ $0.5$ (\texttt{dimV}) $+$ $1.0$ (\texttt{dimV} in \texttt{epsRoot}) $+$ $1.0$ (\texttt{ddProd\_le}) $+$ $2.0$ ($\log \texttt{mRoot}$ via $\texttt{dimV}^2$) $\le 6$. Eliminating only Theorem~25.1(a)'s \texttt{ddProd\_le} via Theorems~\ref{thm:andre-rank4} and~\ref{thm:delta5-plucker} removes $1.0$ unit ($C_z\colon 6\to 5$), dropping $C_c\colon 38\to 33$, $C_\Theta\colon 182\to 159$, $C_Q\colon 4004\to 3498$, and $C_M\colon 27.7\mathrm{M}\to 21{,}047{,}545$ ($1.73\times$ on \texttt{unitsA} exponent), leaving \texttt{mRoot}/\texttt{dimV} transference untouched.
+\item \emph{Abstract, Secret, \& \texttt{KEM} Bounds:} Replacing $24^2$ by $16^2$ in \texttt{Abstract.lean:46} cuts the leading constant from $576$ to $256$ (\texttt{abstract\_quasiSteps\_576\_to\_256} in \texttt{Bead119}); the bound $(D^2 \lg n + D^4)^2 \le 2 D^4 \lg^2 n + 2 D^8$ (\texttt{Minimal/\allowbreak Secret.lean:87}) removes $D^4$ ($256\times$ at $D=4$) from $\lg^2 n$ in \texttt{Cases.lean:499}; and \texttt{KEM/\allowbreak Family.lean} confirms $a_0 \ge 29$ ($n \ge 2^{29}$) rests on \texttt{LargeModulus} powers $(d+m)^2 \in \{25,36,64\}$ of \texttt{tZero}~\cite{RSD24}.
+\end{enumerate}
+\par}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Downstream Constant Cascade in \texttt{QL/P01/Exact/Numbers.lean} at ML-KEM-1024 ($n=256, k=4$, \texttt{Bead119}).}
+\label{tab:downstream-cascade}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Pipeline Regime} & $C_M$ & $C_D$ & $C_R$ & \texttt{dimExp}$(256,4)$ & $\log_2(\texttt{unitsA})$ & \textbf{\texttt{unitsA} Exp Ratio} \\
+\midrule
+Published ($C_z=6$, coupled) & 27,700,000 & 40,011,117 & 2,720,769,595 & $1.940\times 10^{11}$ & $4.706\times 10^{21}$ & $1.00\times$ \\
+Pure Thm.~25.1(a) ($C_z=5$) & 21,047,545 & 30,402,015 & 2,067,348,614 & $1.474\times 10^{11}$ & $2.717\times 10^{21}$ & $1.73\times$ \\
+Boot Decoupled ($B \not\perp c_Q$) & 122,558 & 177,034 & 12,051,951 & $8.585\times 10^8$ & $9.212\times 10^{16}$ & $51{,}079.66\times$ \\
+Decoupled + $2^{891}\Delta^8$ & 28,112 & 40,612 & 2,775,255 & $1.969\times 10^8$ & $4.848\times 10^{15}$ & $970{,}627.50\times$ \\
+Asymptotic $c_Q$ Branch & 1,408 & 2,040 & 152,359 & $9.892\times 10^6$ & $1.223\times 10^{13}$ & $\mathbf{3.847\times 10^8\times}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Phase~VII: Complete \texorpdfstring{$k=4$}{k=4} Dichotomy, \texorpdfstring{\cite{LRR26}}{[LRR26]}--\texorpdfstring{\texttt{KEM}}{KEM} Bridge, and Upstream Build Audit}
+
+Phase~VII closes the empirical $P_W \equiv 0$ locus of Theorem~\ref{thm:phase6-delta5-frames}(2) with an unconditional algebraic-geometric proof and Galois descent (\texttt{Bead120}), discovers that Anthropic's formal repository already proves \cite{LRR26} internally inside \texttt{RS24.rhoSet\_div\_le} yet leaves \cite{RSD24} wired into \texttt{KEM/\allowbreak Family.lean} (\texttt{Bead121}), and records an objective readiness audit of building a sibling fork of \texttt{formal-math/\allowbreak lattices/}.
+
+\begin{theorem}[Complete Algebraic Dichotomy \& Galois Descent for $P_W \equiv 0$ (\texttt{Bead120})]
+\label{thm:k4-dichotomy}
+Let $U_5$ be any rank-$5$ Euclidean lattice (semistable or not) and let $W \le \wedge^2 U_5$ be a saturated rank-$4$ sublattice. Then the contraction cubic $P_W(\alpha) = \det([\alpha, S_0\alpha,\dots,S_3\alpha])/\|\alpha\|^2$ vanishes identically ($P_W \equiv 0$) if and only if either:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item there exists a saturated rank-$4$ sublattice $H_4 \le U_5$ such that $W \le \wedge^2 H_4$, or
+\item there exists a saturated rank-$3$ sublattice $V_3 \le U_5$ such that $\wedge^2 V_3 \le W$ ($\beta$-plane containment).
+\end{enumerate}
+Consequently, for \emph{every} rank-$5$ Euclidean lattice $U_5$ and every saturated $W \le \wedge^2 U_5$ of rank $k \in \{4,6\}$ obeying $P_W \equiv 0$, Andr\'e's slope inequality $\mu(W) \le p_{U_5}(2)$ holds unconditionally with \textbf{zero additive error term}.
+\end{theorem}
+
+\begin{proof}
+Conversely, whenever $W \le \wedge^2 H_4$ or $\wedge^2 V_3 \le W$, universal polynomial identities over $\ZZ$ (\texttt{hyperplane\_contraction\_vanishes}, \texttt{beta\_plane\_contraction\_vanishes} in \texttt{Bead120}) give $P_W \equiv 0$. For the forward implication, consider the projective incidence variety $\mathcal{I} = \{([S], [\alpha]) \in \PP(W_\CC) \times \PP^4 : i_\alpha(S) = 0\}$ with projections $\pi_1\colon \mathcal{I} \to \PP^3$ and $\pi_2\colon \mathcal{I} \to \PP^4$. Since $i_\alpha(S) \in \alpha^\perp$, $P_W \equiv 0$ implies $\pi_2(\mathcal{I}) = \PP^4$, so an irreducible component $\mathcal{I}_0 \subset \mathcal{I}$ has $\pi_2(\mathcal{I}_0) = \PP^4$ and $\dim \mathcal{I}_0 \ge 4$. Any rank-$4$ skew form $S$ has a $0$-dimensional kernel in $\PP^4$, forcing $\dim \mathcal{I}_0 \le \dim \PP^3 + 0 = 3 < 4$; hence every $[S] \in Z := \pi_1(\mathcal{I}_0)$ has rank $2$ ($\mathbb{P}^2$ kernel fiber) and $Z \subset \PP(W_\CC) \cap \mathrm{Gr}(2,5)$ satisfies $\dim Z \ge 4 - 2 = 2$. If $\dim Z = 3$, Klein's classification forces $W_\CC = v_0 \wedge \CC^5$ ($\alpha$-3-space), whose image $\pi_2(\mathcal{I}) \subset \{v_0 = 0\} \subsetneq \PP^4$ cannot cover $\PP^4$ (explicitly $P_{e_1\wedge\ZZ^5}(\alpha) = \alpha_1^3 \not\equiv 0$, \texttt{det5\_contraction\_alpha3}). Thus $\dim Z = 2$ and at least one quadratic sub-Pfaffian $Q_m|_W \not\equiv 0$ vanishes on the irreducible hypersurface $Z = \{F = 0\} \subset \PP^3$, bounding $\deg F \in \{1,2\}$:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item If $\deg F = 2$, $F \mid Q_m|_W$ gives $Q_m|_W = c_m F$ for all $m \in \{1,\dots,5\}$, so $Q|_W \colon \Sym^2 W_\QQ \to \wedge^4 U_{5,\QQ}$ has rank~$1$ over $\CC$ and hence over $\QQ$. Thus $\operatorname{im}(Q|_{W_\QQ}) = \QQ\eta_0$ defines a unique saturated $H_4 \le U_5$ with $W \le \wedge^2 H_4$ (closed by Theorem~\ref{thm:andre-rank4} with zero error). Moreover, $H_4$ is unique since $H_4 \neq H_4' \implies \dim \wedge^2(H_4\cap H_4') = \binom{3}{2} = 3 < 4 = \dim W$.
+\item If $\deg F = 1$, $Z = \PP^2 \subset \mathrm{Gr}(2,5)$ is either an $\alpha$-plane (excluded since $\dim \pi_2 \le 3 < 4$) or a $\beta$-plane $\PP(\wedge^2 V_3)$. Two distinct $\beta$-planes meet in $\dim(\wedge^2 V_3 \cap \wedge^2 V_3') = \binom{d}{2} \le 1$ for $d = \dim(V_3 \cap V_3') \le 2$, whereas distinct planes in $\PP^3$ meet in dimension $\ge 2$ (\texttt{incidence\_dimension\_and\_galois\_uniqueness}). Thus $\wedge^2 V_3 \le W_\CC$ is unique, fixed by $\Gal(\CC/\QQ)$, and descends to saturated $V_3 \cap U_5 \le U_5$ (closed with zero error by \texttt{Bead118} Theorem~\ref{thm:phase6-delta5-frames}(2) plus duality to $k=6$). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[Sharp $\frac{1}{6}$ Bombieri Floor \& $>5\times$ Gaudron--R\'emond Improvement (\texttt{Bead120})]
+\label{cor:wmin-floor}
+In $U_5 = \ZZ^5$, $W_{\min} = \operatorname{span}_\ZZ(e_{12}, e_{13}, e_{24}, e_{35})$ ($\det G_{W_{\min}} = 1$) satisfies
+\[
+\det([\alpha, S_0\alpha, S_1\alpha, S_2\alpha, S_3\alpha]) = \alpha_1 \alpha_2 \alpha_3 \|\alpha\|^2,
+\qquad
+6\|P_{W_{\min}}\|_{\mathrm{Bomb}}^2 = 1.
+\]
+Hence $\frac{1}{6}$ is the exact sharp nonzero floor of $\|\pi_{\Sym^3}(\omega_W)\|^2$ on $\ZZ^5$ (the orthogonal $175$D $S_{(3,2,2,1)}$ sector holds the remaining $\frac{5}{6}$), and every saturated rank-$4$ (or rank-$6$) sublattice $W \le \wedge^2 \ZZ^5$ obeys either $\mu(W) \le 0$ ($P_W \equiv 0$) or $\det G_W \ge \frac{1}{6}$, yielding $\mu(W) \le \frac{1}{8}\ln 6 \approx 0.22397$---sharper than Gaudron--R\'emond's $\frac{1}{2}\ln 12 \approx 1.24245$ by $5.547\times$ ($6^5 = 7{,}776 < 20{,}736 = 12^4$).
+\end{corollary}
+
+In \texttt{P7-A}, SVD verifies $\pi_{\Sym^3}$ to $6.66\times 10^{-16}$ across all $35$ modes and confirms $W_{\min}$'s $\frac{1}{6} + \frac{5}{6} = 1$ decomposition; non-diagonal upper-triangular extensions across all $15$ Harder--Narasimhan compositions yield $0.0$ max violation over $1{,}575$ sublattices ($k=2..8$); strictly semistable normalized root lattices $A_5^{\mathrm{norm}}$ (probe margin $1.192474$) and $D_5^{\mathrm{norm}}$ ($1.319508$) maintain $\min \det G_W \in [1.8635, 3.4822]$ across $k \in \{3,4,5\}$; and direct Casimir eigenspace construction at $k=5$ confirms $\dim_{C=20} = 162$ with BFGS floor $0.09141763$.
+
+\begin{theorem}[Upstream \cite{LRR26} $\to$ \texttt{KEM/Family.lean} \& Paper~1 Theorem~9.1 Bridge (\texttt{Bead121})]
+\label{thm:kem-lrr26-bridge}
+Within \texttt{formal-math/\allowbreak lattices/\allowbreak proof/}, Anthropic's \texttt{QL/\allowbreak Lattice/\allowbreak ReverseMinkowski/\allowbreak RS24.lean} already derives \cite{RSD24} from the \cite{LRR26} strongly log-concave mass bound \texttt{rhoSet\_div\_le} with $t_{\mathrm{LRR}}(n) = \sqrt{130\ln(n+1)}$, and Paper~4 uses $t_{\mathrm{LRR}}$ under flag \texttt{P.sharp}, whereas \texttt{QLStatement/\allowbreak P01/\allowbreak Data/\allowbreak Modules.lean} hard-codes $t_0(n) = 10(\ln n + 2)$ (\cite{RSD24}). Replacing $t_0(2^a) \le 7a+20$ with $t_{\mathrm{LRR}}(2^a)^2 \le 91(a+1)$ ($\ln(2^a+1) \le 0.7(a+1)$) halves the exponent of $\ln n$ in \texttt{KEM/\allowbreak Family.lean}'s \texttt{LargeModulus}:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Across all nine NIST families (\texttt{ML-KEM-512/768/1024} keys and ciphertexts, \texttt{ML-DSA-44/65/87}), the certified degree threshold drops from $a_0 \in \{29,30\}$ down to $a_0 \in \{17,18,19,20\}$ ($1{,}024\times$--$8{,}192\times$ smaller ring degree $n$, Table~\ref{tab:kem-lrr26}), matching \texttt{KEM/\allowbreak Laws.lean:469}'s pre-existing $a \ge 16$ uniqueness hypothesis and \texttt{lattice\_factor\_le} tail threshold (\texttt{tail\_factor\_already\_cleared\_at\_a16}).
+\item In Paper~1 Theorem~9.1 / \texttt{Minimal.lean:67} ($d=m=1, n=1024$), replacing \cite{RSD24} drops $2t_0^2 = 15{,}954.24 \le 2^{14}$ to $2t_{\mathrm{LRR}}^2 = 1{,}802.44 \le 2^{11}$ ($\le 2{,}002$ rationally), reducing the prime modulus threshold $q$ by \textbf{$64\times$} ($2^{28} \to 2^{22}$).
+\item Conversely, at the deployed standard degree $n = 256$ ($a = 8$), \texttt{LargeModulus} still fails under \cite{LRR26}'s lower bound $t_{\mathrm{LRR}}(2^8)^2 \ge 717$ across all nine parameter sets by $82\times$--$355\times$ per root (\texttt{n256\_standards\_still\_fail\_lrr26}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact \cite{LRR26} $\sqrt{130\ln(n+1)}$ (\texttt{Bead121}), Wallis $C{=}32$ (\texttt{Bead126}), Mehler $C{=}9$ (\texttt{Bead128}), Double-Contour $C{=}8,7$ (\texttt{Bead130}--\texttt{131}), and Uniform-Band $C{=}6, 5.75$ (\texttt{Bead132}) Impact on \texttt{KEM/Family.lean} (All 9 NIST Parameter Sets).}
+\label{tab:kem-lrr26}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccrrrrrrrrrrl@{}}
+\toprule
+\textbf{Family} & $(d,m)$ & $\rho$ & \textbf{Pub.} & \textbf{\cite{RSD24}} & \textbf{$130$} & \textbf{$32$} & \textbf{$9$} & \textbf{$8$} & \textbf{$7$} & \textbf{$6$} & \textbf{$5.75$} & \textbf{Gain in $n$ ($5.75$)} & \textbf{$n=256$ (\texttt{LargeModulus}, $C{=}6$)} \\
+\midrule
+ML-KEM-512 (key) & $(2,2)$ & 13 & 29 & 29 & 19 & 14 & 9 & 9 & 8 & 8 & \textbf{7} & $4{,}194{,}304\times$ & \textbf{Clears $n=256$} (\texttt{Laws} $a{\ge}16$ holds) \\
+ML-KEM-768 (key) & $(3,3)$ & 13 & 29 & 28 & 19 & 14 & 9 & 8 & 8 & \textbf{7} & \textbf{7} & $4{,}194{,}304\times$ & \textbf{Clears $n=128$} (\texttt{Laws} $a{\ge}16$ holds) \\
+ML-KEM-1024 (key) & $(4,4)$ & 13 & 29 & 28 & 19 & 14 & 9 & 8 & 7 & 7 & \textbf{6} & $8{,}388{,}608\times$ & \textbf{Clears $n=128$} ($n=64$ at $5.75$) \\
+ML-KEM-512 (ct) & $(2,2)$ & 13 & 30 & 29 & 20 & 15 & 10 & 9 & 9 & \textbf{8} & \textbf{8} & $4{,}194{,}304\times$ & \textbf{Clears $n=256$} (\texttt{Bead132}: $>6.902231$) \\
+ML-KEM-768 (ct) & $(3,3)$ & 13 & 30 & 29 & 20 & 14 & 10 & 9 & 8 & 8 & 8 & $4{,}194{,}304\times$ & \textbf{Clears $n=256$} (via $e^{5.5491}>257$) \\
+ML-KEM-1024 (ct) & $(4,4)$ & 13 & 30 & 29 & 19 & 14 & 9 & 8 & 8 & \textbf{7} & \textbf{7} & $8{,}388{,}608\times$ & \textbf{Clears $n=128$} (\texttt{Laws} $a{\ge}16$ holds) \\
+ML-DSA-44 (key) & $(4,4)$ & 32,736 & 30 & 28 & 18 & 13 & 8 & 7 & 6 & \textbf{5} & \textbf{5} & $33{,}554{,}432\times$ & \textbf{Clears $n=32$} (\texttt{Laws} $a{\ge}16$ holds) \\
+ML-DSA-65 (key) & $(5,6)$ & 32,736 & 30 & 27 & 17 & 12 & 6 & 5 & 4 & \textbf{1} & \textbf{1} & $536{,}870{,}912\times$ & \textbf{Clears $n=2$} (\texttt{Bead132}: $a_0=1$) \\
+ML-DSA-87 (key) & $(7,8)$ & 32,736 & 30 & 27 & 18 & 13 & 7 & 7 & 6 & \textbf{5} & \textbf{5} & $33{,}554{,}432\times$ & \textbf{Clears $n=32$} (\texttt{Laws} $a{\ge}16$ holds) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{remark}[Upstream \texttt{formal-math-\allowbreak sharp/} Build \& \texttt{Comparator} Audit]
+Read-only local inspection of \texttt{formal-math/\allowbreak lattices/} on macOS shows standalone \texttt{lean v4.34.1} and \texttt{lake} are installed, whereas \texttt{formal-math/\allowbreak lattices/.lake/} is absent (upstream \texttt{README.md} notes that a full Mathlib build requires $\approx 21\,\mathrm{GB}$ and $>1\,\mathrm{h}$) and the trusted-interface verification tool \texttt{comparator} is Linux-only and not present locally. Accordingly, every formal tightening reported here is verified directly via twenty-eight standalone Mathlib-free Lean~\texttt{v4.34.1} certificates while keeping \texttt{formal-math/} bit-exact unmodified.
+\end{remark}
+
+\section{Phase~VIII: Continuous Andr\'e--Bost Bounds and \texorpdfstring{\cite{LRR26} \texttt{130} $\to$ \texttt{33}}{[LRR26] 130 to 33} Collapse}
+
+While Corollary~\ref{cor:wmin-floor} gives a sharp $1/6$ Bombieri bound strictly on $U_5 = \ZZ^5$, an arbitrary continuous semistable lattice $U_\delta$ ($\det U_\delta = 1$) need not have integer Gram determinants in $\wedge^2 U_\delta$. Phase~VIII chains our unconditional $k=1$ (\texttt{Bead115}) and $k=2$ (\texttt{Bead116}) theorems with exact Hermite--Rankin constants to set universal continuous all-lattice record bounds across $\delta \in \{5,6\}$ and the first two open Bost tensor dimensions, and eliminates the proof slack inside Anthropic's own \texttt{RS24.rhoSet\_div\_le} ($130 \to 33$).
+
+\begin{theorem}[Universal Continuous All-$U_5$ and All-$U_6$ Andr\'e Record Bounds (\texttt{Bead122})]
+\label{thm:rankin-universal}
+For every rank-$\delta$ Euclidean lattice $U_\delta$ (semistable or not, continuous or integral) and every saturated sublattice $W \le \wedge^2 U_\delta$ of rank $k$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{All Rank-$5$ Lattices $U_5$:} Normalized to semistable $\det U_5 = 1$, \texttt{Bead116} gives $\det G_{W_2} \ge 1$ for every rank-$2$ $W_2 \le \wedge^2 U_5$. Applying Hermite $\gamma_3 = 2^{1/3}$ on $W^*$, Rankin's exact $\gamma_{4,2} = \frac{3}{2}$, Korkine--Zolotarev $\gamma_5 = 8^{1/5}$ on $W^*$ (chaining $W_4 \le W$ with $\det G_{W_4} \ge \frac{4}{9}$), and duality $(\wedge^2 U_5)^* \cong \wedge^2(U_5^*)$ yields $\mu(W) \le p_{U_5}(2) + \varepsilon_5(k)$ with zero error for $k \in \{1,2,8,9,10\}$ and all $15$ non-semistable shapes (\texttt{Bead118}), $\varepsilon_5(3) = \frac{1}{12}\ln 2 \approx 0.05776$ ($>21.5\times$ vs.\ $\frac{1}{2}\ln 12$), $\varepsilon_5(7) = \frac{1}{28}\ln 2 \approx 0.02476$ ($>50.1\times$), $\varepsilon_5(4) = \frac{1}{4}\ln\frac{3}{2} \approx 0.10137$ ($>12.2\times$, $0$ if $P_W\equiv 0$), $\varepsilon_5(6) = \frac{1}{6}\ln\frac{3}{2} \approx 0.06758$ ($>18.3\times$), and global worst case
+\[
+\mu_{\max}(\wedge^2 U_5) \le p_{U_5}(2) + \frac{1}{4}\ln 3 - \frac{7}{40}\ln 2 \approx p_{U_5}(2) + \mathbf{0.15335}
+\]
+($>8.10\times$ tighter than Gaudron--R\'emond's $1.24245$ via $3^5 < 2^8$, and $>7.50\times$ tighter than $\frac{1}{2}\ln 10$ via $3^{30} < 2^{29}5^8$).
+\item \emph{All Rank-$6$ Lattices $U_6$ (All $32$ HN Compositions):} Across all $31$ non-semistable ordered HN shapes of $U_6$, every cross block satisfies $r_i r_j \le 9$ (zero error by \cite{BC13} Theorem~B); $29$ of $31$ satisfy $\max r_i \le 4$ and close with \textbf{exact zero error} via Theorem~\ref{thm:andre-rank4}, while the sole pair $[5,1], [1,5]$ inherits $\le 0.15335$ (\texttt{delta6\_all\_31\_hn\_compositions\_valid}). On semistable $U_6$, \texttt{Bead115} ($\lambda_1(\wedge^2 U_6) \ge 1$) with Blichfeldt $\gamma_7 = 2^{6/7}$ and duality across $k \in \{1,\dots,14\}$ proves
+\[
+\mu_{\max}(\wedge^2 U_6) \le p_{U_6}(2) + \frac{3}{7}\ln 2 \approx p_{U_6}(2) + \mathbf{0.29706}
+\]
+($>4.18\times$ tighter than $\frac{1}{2}\ln 12$ via $2^{10} < 3^7$, and $>4.55\times$ tighter than $\frac{1}{2}\ln 15$ via $2^{27} < 15^7$). (For $\delta=7$, exact $\gamma_8 = 2$ gives $\le 0.34657$ for $k\le 8$ and duals, and Blichfeldt $\gamma_{10}$ gives $\le 0.43213$ for $k=9..12$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[First Two Open Bost Dimensions: $2\times 5$ and $3\times 4$ Past \cite{BC13} (\texttt{Bead122})]
+\label{thm:bost-2x5-3x4}
+Let $U_m, U'_n$ be arbitrary semistable lattices. Since \cite{BC13} Theorem~B closes all sublattices of rank $k \le 4$ ($\det G_{W_4} \ge 1$) and duality maps $(U_m \otimes U'_n)^* \cong U_m^* \otimes (U'_n)^*$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Bost $2 \times 5$ (rank $10$):} Ranks $k \in \{1,2,3,4,6,7,8,9,10\}$ hold with \textbf{exact zero error}; at self-dual $k=5$, $\gamma_5 = 8^{1/5}$ yields $\det G_W \ge 2^{-3/4}$ and hence globally
+\[
+\mu_{\max}(U_2 \otimes U'_5) \le \mu(U_2) + \mu(U'_5) + \frac{3}{40}\ln 2 \approx \mu(U_2)+\mu(U'_5) + \mathbf{0.05199}
+\]
+(exact $20/3\times = 6.667\times$ tighter than \cite{BC13}'s $\frac{1}{2}\ln 2$, and $>23.9\times$ tighter than $\frac{1}{2}\ln 12$ via $2^{29} < 3^{20}$).
+\item \emph{Bost $3 \times 4$ (rank $12$):} Ranks $k \in \{1,2,3,4,8,9,10,11,12\}$ hold with \textbf{exact zero error}, $k=5$ obeys $\le \frac{3}{40}\ln 2$, $k=7$ obeys $\le \frac{3}{56}\ln 2 \approx 0.03713$, and at self-dual $k=6$, $\gamma_6 = (64/3)^{1/6}$ yields
+\[
+\mu_{\max}(U_3 \otimes U'_4) \le \mu(U_3) + \mu(U'_4) + \frac{7}{40}\ln 2 - \frac{1}{60}\ln 3 \approx \mu(U_3)+\mu(U'_4) + \mathbf{0.10299}
+\]
+($5.334\times$ tighter than \cite{BC13}'s $\frac{1}{2}\ln 3$, $>5.2\times$ proved in \texttt{Bead122} via $2^{273} < 3^{176}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Forensic Collapse of \texttt{RS24.rhoSet\_div\_le} Constant $130 \to 33$ (\texttt{Bead123}, \texttt{P8-B})]
+\label{thm:rs24-130-collapse}
+{\emergencystretch 2em
+Keeping Anthropic's subgaussian lift density \texttt{Density.lean} ($s = \sqrt{e}$) and even-moment bound \texttt{Moments.lean} completely untouched, inspecting \texttt{QL/\allowbreak Lattice/\allowbreak ReverseMinkowski/\allowbreak Approximation\allowbreak .lean} and \texttt{Bound.lean} exposes two purely synthetic constant inflations in $t_{\mathrm{LRR}}(n)^2 = 130\ln(n+1)$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Taylor \& Finer Geometric Shell Optimization:} Since $4e^2\pi \approx 92.8536 < 93$ and $(93/94)^{94} \approx 0.366 \le \frac{1}{2}$ (\texttt{approx\_constant\_94\_valid}), \texttt{Approximation.lean}'s degree parameter drops $100 \to 94$. Replacing \texttt{Bound.lean}'s dyadic shells $[2^i, 2^{i+1}]$ (which pay $4\times$ in $r^2$) by geometric shells $[(51/50)^i, (51/50)^{i+1}]$ with tail series $\frac{3}{40}(17/20)^i$ ($\sum = \frac{1}{2}$, $\delta = 11/2$; proved for $i \le 35$ and all $i = 18q + r \ge 36$ via $q+2 \le 2^q$ in \texttt{Bead123}) obeys $94(51/50)^2 + 11/2 \le 33\pi$, collapsing \texttt{130} unconditionally to \textbf{33} ($3.939\times$ reduction in $t^2$, approaching the $4e^2 \approx 29.556$ shell limit, and cutting Paper~4 \texttt{Par.lean:159}'s \texttt{P.sharp} parameter $T$ by $1.985\times$).
+\item \emph{Downstream \texttt{KEM/Family} \& \texttt{Minimal} Collapse:} Across all $157$ upstream \texttt{tZero} / $10(\ln n+2)$ sites, $C_{\mathrm{LRR}} = 33$ pulls all nine \texttt{ML-KEM}/\texttt{ML-DSA} families' \texttt{LargeModulus} degree threshold down to $a_0 \in \{12..15\}$---strictly below \texttt{KEM/Laws.lean:469}'s $a \ge 16$ uniqueness regime ($8{,}192\times$--$65{,}536\times$ smaller $n$ than published $a_0 \in \{29,30\}$)---and reduces Paper~1 Theorem~9.1 / \texttt{Minimal.lean:67} ($d=m=1, n=1024$) prime modulus $q$ by \textbf{$1{,}024\times$} ($2^{28} \to 2^{18}$, $\le 457.54 \le 2^9$), while deployed $n=256$ standards still fail \texttt{LargeModulus} across all nine parameter sets.
+\end{enumerate}
+\par}
+\end{theorem}
+
+\section{Phase~IX: Forensic Audit of Papers~2--3, Single-Copy Advice Barriers, and Wallis \texorpdfstring{\texttt{130} $\to$ \texttt{32}}{130 to 32} Collapse}
+
+To establish uniform machine-checked coverage across \emph{all four} Anthropic manuscripts, Phase~IX conducts direct read-only source audits of \texttt{QL/P02/}, \texttt{QL/P03/}, \texttt{QL/P04/Prelim/Par.lean}, and \texttt{ReverseMinkowski/\{Potential,Density\}.lean} (\texttt{P9-A}--\texttt{P9-D}), proving three new formal certificates (\texttt{Bead124}--\texttt{Bead126}).
+
+\begin{theorem}[Paper~3 Advice Barrier \& Paper~1 Universal $D^4$-Exponent Separation (\texttt{Bead124}, \texttt{P9-B})]
+\label{thm:phase9-advice-p01rank4}
+Inspecting Anthropic's \texttt{QL/P03/} and \texttt{QL/P01/\allowbreak Minimal/} formalizations establishes two structural separations:
+{\emergencystretch 2em
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Single-Copy Advice Non-Amplification vs.\ Coherent Reflection:} Given one copy of $|\psi_\pm\rangle = \pm\sqrt{p}\,|g\rangle + \sqrt{1-p}\,|b\rangle$ ($p \in (0,\frac{1}{2})$) without reflection oracle $R_\psi$, sign-averaging annihilates off-diagonal coherence (\texttt{phase\_\allowbreak averaged\_\allowbreak off\_\allowbreak diag\_\allowbreak cancels}), capping every $\Pi$-equivariant channel at $p$ and restricting any unrestricted 1-copy measurement to Helstrom distinguishing success $P_{\mathrm{Helstrom}} = \frac{1}{2} + \sqrt{p(1-p)}$ ($<\frac{3}{4}$ at $p=\frac{1}{20}$ via $304 < 400$). Conversely, a single coherent reflection step $G = -R_\psi R_\Pi$ achieves $\sin^2(3\theta) = p(3-4p)^2$, strictly exceeding $p$ by $8p(1-2p)(1-p) > 0$ for every $p \in (0,\frac{1}{2})$ ($7.84\times$ jump at $p=0.05$: $0.05 \to 0.392$).
+\item \emph{Universal Headline Rank-Exponent Separation:} Across Paper~1's \texttt{Minimal/\allowbreak Secret.lean:\allowbreak 87} and \texttt{Cases.lean:\allowbreak 499}, decoupling $(D^2\lg n + D^4)^2 \le 2D^4(\lg n)^2 + 2D^8$ strictly improves upon $D^8(\lg n)^2$ for \emph{all} ranks $D \ge 2$ and $\lg n = a \ge 2$ ($2D^4 a^2 + 2D^8 < D^8 a^2$), yielding $78.05\times$ smaller exponent at $(D,a)=(4,20)$ and $412.84\times$ at $(10,30)$.
+\end{enumerate}
+\par}
+\end{theorem}
+
+\begin{theorem}[Forensic Tightening of Paper~2 \texttt{QL/P02/} (\texttt{Bead125}, \texttt{P9-A})]
+\label{thm:phase9-paper2}
+Inspecting Anthropic's \texttt{QL/P02/} formalization uncovers four quantitative formal slacks:
+{\emergencystretch 2em
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{$8.43$-Million-Digit Constant in \texttt{Theorem~B} (\texttt{Small.lean:\allowbreak 118}, \texttt{222}, \texttt{237}; \texttt{PaperDefs/\allowbreak P02.lean:\allowbreak 197}):} Hard-coding \texttt{dilation}$(n) = 2^{14n}$ exceeds \texttt{Cut/\allowbreak Dilation.lean:\allowbreak 80}'s $6400n^3$ rounding bound for every $n \ge 1$ (\texttt{dilation\_\allowbreak exceeds\_\allowbreak roundBits\_\allowbreak bound}), and setting \texttt{nZero} $= 1000$ in \texttt{cAll} $= c_B + c_{\mathrm{Low}}(\texttt{nZero})^2$ ($c_B = 2^{32}$) inflates \texttt{Theorem B} / \texttt{SivpFromPrimal} at $n_0=2$ above $2^{28{,}000{,}021}$ ($8{,}428{,}847$ decimal digits), whereas small-$n$ fallback restricted to $n=1$ satisfies $c_{\mathrm{Low}}(1)^2 = 2^{30} < c_B = 2^{32}$.
+\item \emph{\texttt{cPair} $4\times$ Reduction (\texttt{Pairs.lean:\allowbreak 620}):} Since $\ln 2 / \pi < \frac{7000}{31415} < \frac{1}{4}$, the discrete smoothing fixed point $512\sqrt{c_{\mathrm{Pair}}\ln 2/\pi} \le c_{\mathrm{Pair}}$ closes already at $c_{\mathrm{Pair}} = 2^{16}$ instead of $2^{18}$.
+\item \emph{Corollary~9.1 Quadratic Modulus Exponent Drop (\texttt{AverageCase/\allowbreak Remarks.lean:\allowbreak 72--120}):} For all $C \ge 1, c \ge 0, k \ge 1$, direct exponent accounting gives $5C(C+2c+6)k \le 2^{(C+c+5)k}$, reducing \texttt{classModulus} $q = 2^{a\lceil\lg n\rceil}$ from $a = 2C+2c+8$ to $C+2c+6$ (and \texttt{classCols} $+6 \to +4$ for $k \ge 2$).
+\item \emph{Remark~3.11 Quadrature \& \cite{LRR26} Compression (\texttt{PaperDetails/\allowbreak P02.lean:\allowbreak 50}):} Replacing linear addition of \cite{RSD24} by Euclidean quadrature with $C_{\mathrm{LRR}}=32$ cuts the canonical--smoothing scale factor from $10(\ln n + 2) + \eta_\varepsilon(\ZZ)$ to $\sqrt{32\ln(n+1) + \eta_\varepsilon(\ZZ)^2}$ ($5.11\times$ at $n=16$, $6.05\times$ at $1024$, $6.92\times$ at $2^{16}$).
+\end{enumerate}
+\par}
+\end{theorem}
+
+\begin{theorem}[Wallis \texttt{130 $\to$ 32} Collapse, Variational Wall, Paper~3 Blaschke/\texttt{cB}, \& Paper~4 \texttt{Par.lean} (\texttt{Bead126}, \texttt{P9-B}, \texttt{P9-C})]
+\label{thm:phase9-paper3-wallis32}
+Combining an elementary Wallis induction with direct audits of \texttt{QL/P03/} and \texttt{QL/P04/} yields:
+{\emergencystretch 2em
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Elementary Wallis $130 \to 32$ \& Variational Calculus Floor $4e^2$:} Proving $(2p+1)((2p)!)^2 \le 16^p (p!)^4$ for all $p \in \NN$ (\texttt{wallis\_\allowbreak fact\_\allowbreak sq\_\allowbreak le\_\allowbreak pow16}) lowers \texttt{Approximation.lean}'s degree from $100 \to 94 \to 91$ ($4(49/48)^{182} < 183$), and geometric shell $b=51/50, \delta=11/2$ obeys $91(51/50)^2 + 11/2 = 100.1764 \le 32\pi \approx 100.5310$, collapsing \texttt{RS24.\allowbreak rhoSet\_\allowbreak div\_\allowbreak le} unconditionally to \textbf{32} ($4.0625\times$ on $t_{\mathrm{LRR}}^2$, dropping \texttt{ML-KEM-768} ciphertext exact threshold to $a_0=14$; Table~\ref{tab:kem-lrr26}). Conversely, \texttt{ReverseMinkowski/\allowbreak Potential.lean:\allowbreak 47} and \texttt{Density.lean:\allowbreak 94} maximize $\Phi(u^2 I) \ge (\ln u)/u^2$ uniquely at $u = \sqrt{e}$, locking $\min_{u>1} 4e \frac{u^2}{2\ln u} = 4e^2 \approx 29.5562$; hence $C_{\mathrm{LRR}}=32$ sits within $8.27\%$ of the variational floor of \cite{LRR26}'s moment method.
+\item \emph{Paper~3 Blaschke, Theorem~5.1, \& \texttt{cB} $1.28\times 10^{15}\times$ Coupling Slack (\texttt{QL/P03/}):} In \texttt{Extrapolate/\allowbreak Decode.lean:\allowbreak 245,\allowbreak 308}, $e^\pi < 23.4$ ($27183^{22}\cdot 10^7 < 234^7\cdot 10000^{22}$) satisfies $e^\pi/(2K\pi) < \frac{1}{8}$ already at $K=30$ vs.\ $70$, cutting \texttt{FineJ} variance by $5.444\times$ ($4900 \to 900$) alongside $\exp(-5000\pi)$ overkill; \texttt{Quotient/\allowbreak Params.lean:\allowbreak 127--150} drops $\bar{m}$ coeff $40 \to 12$ ($8/\ln 2 < 12$) and $J \colon 8\ell \to 2\ell+4$; \texttt{Side/\allowbreak Smoothing.lean:\allowbreak 152} and \texttt{Extrapolate/\allowbreak Dense.lean:\allowbreak 230} collapse $30(1+\ln r) \to \sqrt{32\ln(r+1)}$ ($11.89\times$--$25.35\times$); and decoupling \texttt{ShortDual.lean:\allowbreak 157}'s \texttt{normA} requirement ($78$ suffices) from \texttt{callsA} ($10^{16}$) strips a \textbf{$1.2821\times 10^{15}\times$} inflation from \texttt{cLv} ($10^{17}$) and \texttt{cB} $= 2.2528\times 10^{27} \to 1.7572\times 10^{12}$ (\texttt{Sivp/\allowbreak FromLwe.lean:\allowbreak 41}).
+\item \emph{Paper~4 \texttt{Par.lean} \& \texttt{Side.lean}:} Under $C_{\mathrm{LRR}}=32$, \texttt{PaperDetails/\allowbreak P04/\allowbreak Numbers.lean:\allowbreak 71}'s \texttt{Par.lead} constant drops $200 \to 45$ ($4.44\times$, cutting \texttt{Par.T} by $2.016\times$), \texttt{Side.lean:\allowbreak 95} drops $31(\ln n)^{a+1} \to 7(\ln n)^{(a+1)/2}$, and \texttt{Ok.\allowbreak pow\_\allowbreak le\_\allowbreak n} ($2^{35} = 34.36\mathrm{B}$, forced by $C_1 = 2^{30}$) closes $P.T \le \sqrt{n}$ already at $n = 2^{14}$ ($2{,}097{,}152\times$ smaller minimum rank).
+\end{enumerate}
+\par}
+\end{theorem}
+
+\section{Phase~X: Bost \texorpdfstring{$2 \times 5$}{2x5} Singular-Pencil Zero-Error Closure via Double-Abel Matroid--HN Summation}
+
+In Theorem~\ref{thm:bost-2x5-3x4}(1), Bost's conjecture on $U_2 \otimes U_5'$ reduced unconditionally with zero error across every rank $k \neq 5$, leaving the self-dual rank-$5$ locus ($\rk \wedge^5(U_2 \otimes U_5') = 252$) as the first genuinely open tensor dimension past \cite{BC13} Theorem~B ($d e \le 9$). Associating to any saturated $W \le U_2 \otimes U_5'$ of rank $5$ ($\alpha = (M_1,\dots,M_5) \in W$, $M_i \in M_{2\times 5}(\ZZ)$) the binary quintic determinant pencil $P_W(x_1, x_2) = \det([M_1^\top x,\dots,M_5^\top x])$ ($x = (x_1, x_2)^\top$), Phase~X closes every singular-pencil ($P_W \equiv 0$) and every non-semistable configuration with \textbf{exact zero additive error} (\texttt{Bead127}, \texttt{P10-A}--\texttt{P10-C}).
+
+\begin{theorem}[Bost $2 \times 5$ Zero-Error Closure \& Bost $2 \times n$ Double-Abel Theorem (\texttt{Bead127})]
+\label{thm:bost-2x5-phase10}
+{\emergencystretch 2em
+Let $U_2, U_5'$ be Euclidean lattices of ranks $2$ and $5$, and let $W \le U_2 \otimes U_5'$ be any saturated sublattice of rank $k=5$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Zero-Error Singular-Pencil Closure ($P_W \equiv 0$, $U_2, U_5'$ Semistable):} Whenever $P_W \equiv 0$, Kronecker's canonical pencil decomposition for the $5\times 5$ matrix pencil $L_W(x_1, x_2) = x_1 A + x_2 B$ yields either a constant left null vector $u_0 \in \QQ^5 \setminus \{0\}$ (putting $W \le U_2 \otimes u_0^\perp$ inside a rank-$4$ sublattice $H_4 = u_0^\perp \cap U_5'$, closed directly with zero error by \cite{BC13} since $2\cdot 4 = 8 \le 9$), or a minimal-degree right null polynomial $v(x_1,x_2)$ of degree $\varepsilon \in \{1..4\}$ (a Kronecker $L_\varepsilon$ column block, \texttt{kronecker\_\allowbreak square\_\allowbreak pencil\_\allowbreak col\_\allowbreak block\_\allowbreak exists}; $\varepsilon=0$ is excluded since $\rk W = 5$). Writing $A v_0 = 0$, $B v_j = -A v_{j+1}$, and $B v_\varepsilon = 0$, all $\varepsilon+1$ independent combinations $w_j' = \sum_i v_{j,i} M_i \in W$ lie in $W_0 \le W \cap (U_2 \otimes V_\varepsilon)$ for the subspace $V_\varepsilon = \operatorname{span}_{\QQ}(B v_0, \dots, B v_{\varepsilon-1}) \cap U_5'$ of rank $r \le \varepsilon$, giving dimension $d_0 \ge \varepsilon + 1$ and density
+\[
+f(V_\varepsilon)/\rk(V_\varepsilon) \;\ge\; (\varepsilon+1)/\varepsilon \;>\; 1 \;=\; f(U_5')/5,
+\]
+with $5(\varepsilon+1) - 5\varepsilon = 5 > 0$ and $(\varepsilon+1)(5-\varepsilon) - \varepsilon(4-\varepsilon) = 5$ (\texttt{bost\_2x5\_density\_strictly\_gt\_one}). If $d_0 = 5$ with $r \le 4$, \cite{BC13} closes $2r \le 8 \le 9$ directly; otherwise, because $f(V) := \rk(W \cap (U_2 \otimes V))$ is supermodular on subspaces of $U_5'$, $f(V_\varepsilon)/\rk(V_\varepsilon) > 1$ forces a nontrivial canonical $f$-density filtration $0 = F_0 < F_1 < \dots < F_s = U_5'$ ($s \ge 2$, every step rank $d_i \le 4$). Even though $\widehat{\deg}(U_5'/V_\varepsilon) = -\widehat{\deg}(V_\varepsilon) \ge 0$ prevents naive quotient bounding in isolation, the weighted \textbf{Double-Abel Matroid--HN summation} of Item~2 cancels all positive quotient slopes against the semistability prefix bounds $\widehat{\deg}(F_i) \le 0$ within \cite{BC13} blocks $2 d_i \le 8 \le 9$, closing the entire $P_W \equiv 0$ locus with zero additive error.
+\item \emph{Universal Double-Abel Matroid--HN Non-Semistable Closure (All $U_2, U_5'$):} Let $0 = F_0 < F_1 < \dots < F_s = U_5'$ be the Harder--Narasimhan filtration of $U_5'$ ($\mu(F_1) > \dots > \mu(F_s/F_{s-1})$) and $0 < L_1 < U_2$ that of $U_2$. Via arbitrary-length discrete Abel summation by parts (\texttt{double\_abel\_summation\_nonpos} in \texttt{Bead127}), non-increasing slope blocks combined with \cite{BC13} block safety $2 d_i \le 8 \le 9$ ($d_i \le 4$) yield $\mu(W) \le \mu_{\max}(U_2) + \mu_{\max}(U_5')$ with \textbf{zero additive error} across:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item all $SL_5$-unstable ($f(V)/\rk V > 1$) subspaces $V \le U_5'$ whenever $U_2$ is semistable,
+\item all $SL_2$-unstable lines ($a = \rk(W \cap (L_1 \otimes U_5')) \ge 3$), giving $(2a-5)\deg L_1 \le 0$ (\texttt{bost\_2x5\_u2\_line\_closure}), and
+\item infinite-family \textbf{Bost $2 \times n$ ($n \ge 2$)} Double-Abel blocks whenever every canonical HN step has rank $d_i \le 4$ ($m d_i \le 9$, \texttt{bost\_2xn\_block\_safety}).
+\end{itemize}
+\item \emph{Cauchy Plethysm \& Sharp $\Sym^5$ Bombieri Floor $\frac{1}{10}$:} Under $SL_2(\RR) \times SL_5(\RR)$, $\wedge^5(\RR^2 \otimes \RR^5)$ decomposes multiplicity-freely as
+\[
+S_{(5,0)} \otimes S_{(1,1,1,1,1)} \;\oplus\; S_{(4,1)} \otimes S_{(2,1,1,1,0)} \;\oplus\; S_{(3,2)} \otimes S_{(2,2,1,0,0)}
+\;=\; 6 \;\oplus\; 96 \;\oplus\; 150 \;=\; 252,
+\]
+where the $6$-dimensional $\Sym^5(\RR^2)$ scalar block is spanned by $P_W$ with sharp $\ZZ^2 \otimes \ZZ^5$ Bombieri floor $10\|P_{W_{\min}}\|_{\mathrm{Bomb}}^2 = 1$ at $W_{\min} = \operatorname{span}(e_1\otimes f_1, e_1\otimes f_2, e_1\otimes f_3, e_2\otimes f_4, e_2\otimes f_5)$ ($\det G_{W_{\min}} = 1$).
+\end{enumerate}
+\par}
+\end{theorem}
+
+\begin{remark}[Counterexample to Naive Supermodularity on $\wedge^2 U_5$ \& $P_{10}$ Empirical Sweep]
+\label{rem:nindaka-supermod}
+During audit refinement, a concrete counterexample ruled out naive lattice supermodularity of the filter weight $w(V) := \rk(W \cap \wedge^2 V) + \rk(W \cap (V \wedge U_5))$ on $\wedge^2 U_5$: taking $V = \langle e_1, e_2\rangle$, $V' = \langle e_1, e_3\rangle$ ($V \cap V' = \langle e_1\rangle$, $V + V' = \langle e_1, e_2, e_3\rangle$), and $W = \langle e_2 \wedge e_3 + e_1 \wedge e_4\rangle$ yields $w(V) = 0 + 1 = 1$, $w(V') = 0 + 1 = 1$, $w(V\cap V') = 0 + 0 = 0$, and $w(V+V') = 0 + 1 = 1$, giving $w(V) + w(V') = 2 > 1 = w(V\cap V') + w(V+V')$ and violating supermodularity directly---which is why Theorem~\ref{thm:bost-2x5-phase10} employs \emph{Double-Abel Matroid--HN summation} on canonical filtrations rather than submodular convexity! In \texttt{phase10\_bost2x5\_git.py}, SVD confirms all $6$ nonzero singular values of $\pi_{\Sym^5}$ equal $1.0$ within $1.11\times 10^{-15}$; $3{,}616$ singular pencils ($\max\|P_W\|=0.0$, $\min\det G_W = 151.0$), $1{,}584$ $SL_2$-unstable instances ($\min\det = 32.0$), and $1{,}180$ Bost $2\times 6$ Double-Abel checks ($\min\det = 520.0$) pass with zero violations; and $2{,}032$ dense nonsingular $P_W \not\equiv 0$ searches plus $SL_2$ semistable grid sweeps over $W_{\min}$ verify $\min \det G_W = 1.00000000$ throughout.
+\end{remark}
+
+\section{Phase~XI: Breaking \texorpdfstring{\cite{LRR26}}{[LRR26]}'s \texorpdfstring{$4e^2$}{4e\^{}2} Wall via Mehler--Hermite Economization to \texorpdfstring{$C_{\mathrm{LRR}} = 9..10$}{C\_LRR = 9..10}}
+
+Phase~IX showed that any Taylor-series truncation (\texttt{Approximation.lean}'s \texttt{eeTaylor}) is fundamentally trapped above $4e^2 \approx 29.5562$ by the variational saddle at $u = \sqrt{e}$. Phase~XI bypasses this ceiling completely by replacing unweighted Taylor approximation of $e^{2\pi i \langle w, x\rangle}$ with a \textbf{rescaled probabilists' Hermite orthogonal expansion bounded via Mehler's kernel} ($1866$), paired with an elementary universal symmetric-monomial bound that eliminates \texttt{Count.lean}'s ordered-tuple blowup and \texttt{Bound.lean}'s $+5.5$ additive penalty.
+
+\begin{theorem}[Breaking $4e^2$ via Mehler--Chernoff ($C_{\mathrm{LRR}}=10$), Poisson--Mehler ($C_{\mathrm{LRR}}=9$), \& Freud $2e$ Shift (\texttt{Bead128}, \texttt{Bead129}, \texttt{P11-A}, \texttt{P11-B})]
+\label{thm:mehler-sub10}
+{\emergencystretch 2em
+Let $\mu$ be any $\sqrt{e}$-subgaussian lift probability measure on $V$ (\texttt{Density.lean:94}), so $\mathbb{E}_\mu[\exp(2\pi \langle a, X\rangle)] \le \exp(\pi e \|a\|^2)$ for all $a \in V$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Universal Symmetric Binomial Bound Across All $n \ge 1, d \in \NN$ (\texttt{sym\_binom\_universal\_bound}):} Replacing ordered monomial tuples \texttt{Fin d $\to$ Option $\iota$} in \texttt{Count.lean} by unordered symmetric polynomials of total degree $\le d$ cuts the subspace dimension $(n+1)^d$ down to $\binom{n+d}{d}$. Using Pascal's absorption identity $(d+1)\binom{n+d+1}{d+1} = (n+d+1)\binom{n+d}{d}$ (\texttt{absorption\_succ} in \texttt{Bead128}), induction proves
+\[
+\binom{n+d}{d} \cdot 2^d \;\le\; (d + 1)(n + 1)^d \qquad \forall n \ge 1,\;\forall d \in \NN,
+\]
+yielding a $2^{-d}$ exponential damping across every shell $d \ge 28$ ($4\cdot 29 \cdot 2^{20} \le 2^{28}$ and $4\cdot 32\cdot 2^{24} \le 2^{31}$, \texttt{shell\_tail\_decay\_d28}) that eliminates \texttt{Bound.lean}'s $+\delta$ ($\approx +5.5$) shell-sum term completely and shrinks the total worst-case $n=1$ ($N=2$) tail across all shells $i \ge 0$ below $5 \times 10^{-6} \ll \frac{1}{2}$.
+\item \emph{Mehler Kernel Hermite Expansion \& Sub-$4e^2$ Collapse:} Writing $u = \langle w, x\rangle / \sigma$ with $\sigma^2 = \frac{\rho}{(1+\rho)(1-\eta)}\frac{e\|w\|^2}{\pi}$ and $\tau = 2\pi \sigma$, the generating identity $e^{i\tau u} = e^{-\tau^2/2}\sum_{m=0}^\infty \frac{(i\tau)^m}{m!}\mathrm{He}_m(u)$ admits degree-$d$ $L^2(\mu)$ truncation error $R_d(u)$ bounded by Cauchy--Schwarz and Mehler's formula $\sum_{m=0}^\infty \frac{\rho^m}{m!}\mathrm{He}_m(u)^2 = (1-\rho^2)^{-1/2}\exp\!\bigl(\frac{\rho}{1+\rho}u^2\bigr)$ together with the Tonelli--Gaussian quadratic subgaussian lift $\mathbb{E}_\mu[\exp(\frac{\rho}{1+\rho}u^2)] \le \eta^{-1/2}$:
+\[
+\mathbb{E}_\mu\!\left[|R_d(u)|^2\right] \;\le\; \frac{1}{\sqrt{\eta(1-\rho^2)}} \, e^{-\tau^2} \sum_{m=d+1}^\infty \frac{(\tau^2/\rho)^m}{m!}
+\;\le\; \mathrm{pref}\cdot \left(\frac{e \cdot c_M \cdot \|w\|^2/D}{\exp(c_\lambda \|w\|^2/D)}\right)^D,
+\]
+where $D = d+1 \ge C' \|w\|^2$, $c_\lambda = \frac{4\rho}{(1+\rho)(1-\eta)}\pi e$, $c_M = c_\lambda/\rho$, and $\mathrm{pref} = (\eta(1-\rho^2))^{-1/2}$. Fixing the explicit rationals $(\eta, \rho) = (\frac{1}{32}, \frac{63}{64})$ ($\mathrm{pref} = \sqrt{131072/127} < 33$, $c_\lambda \approx 17.4916$, $c_M \approx 17.7692$) and $d = \lfloor C' r^2 \rfloor$ certifies in \texttt{Bead128}:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Closed-Form Mehler--Chernoff $C_{\mathrm{LRR}} = 10$ ($13.0\times$ vs.\ $130$):} At $C'=31$, $\beta_0(31) \le 0.886244 < \frac{887}{1000}$ and $\mathrm{pref}\cdot \beta_0^{32} \le 0.67384 \le \frac{3}{4}$ ($\mathrm{mult}=4$, geometric shell $b=\frac{251}{250}$, $31 b^2 < 10\pi$, worst $n=1$ shell sum $3.77\times 10^{-7} < \frac{1}{2}$). (For $\mathrm{mult}=2$, $C'=32$ gives $\beta_0 \le \frac{7}{8}$, $\mathrm{err}^2 \le 0.3748 \le \frac{1}{2}$, $C_{\mathrm{LRR}}=11$.)
+\item \textbf{Exact Poisson--Mehler $C_{\mathrm{LRR}} = 9$ ($14.44\times$ vs.\ $130$):} Avoiding Stirling/Chernoff relaxation via $\frac{d}{dx}(e^{-ax}\sum_{m\ge D}\frac{(bx)^m}{m!}) > 0$ ($\rho < 1 \implies b > a$) reduces the all-$r \ge 1$ continuous supremum to integer jumps $D \ge C'$. At $C'=29$, $(\eta,\rho)=(\frac{1}{32},\frac{63}{64})$ gives $\le 0.3724 \le \frac{1}{2}$ (optimized $(0.038, 0.98)$ gives $0.3632$, $\mathrm{mult}=2$, $b=1.02 \implies C_{\mathrm{LRR}}=10$); at $C'=28$, $(\eta,\rho)=(\frac{1}{32},\frac{63}{64})$ gives $\le 0.6336 \le \frac{2}{3}$ (optimized $(0.04, 0.98)$ gives $0.6119$), yielding $\mathrm{mult}=3$ and $28(\frac{501}{500})^2 < 9\pi$ (\textbf{$C_{\mathrm{LRR}} = 9$}, worst $n=1$ shell sum $4.89\times 10^{-6} < \frac{1}{2}$).
+\end{itemize}
+\item \emph{Freud $4e^2 \to 2e$ Asymptotic Floor Shift \& Downstream 4-Paper Cascade:} Asymptotically as $\rho \to 1^-$ and $\eta \to 0^+$, Hermite--Mehler removes an entire $2e$ Taylor factor, collapsing the theoretical Reverse Minkowski floor from $4e^2 \approx 29.5562$ down to \textbf{$2e \approx 5.4366$} ($2e = 5.4366\times$ reduction; verified via deg-8 rational Taylor bounds in \texttt{Bead129}), placing $C_{\mathrm{LRR}} = 9$ within $1.66\times$ of $2e$ (while empirical $\ZZ^n, D_n^{\mathrm{norm}}, E_8^m$ theta series saturate at $C_{\mathrm{emp}} \in [0.30, 0.63]$ for $n=2..128$). Downstream at $C_{\mathrm{LRR}} = 10$ ($9$):
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \texttt{KEM/Family}: All six \texttt{ML-KEM} families drop to $a_0 \in \{9,10\}$ (still failing \texttt{LargeModulus} at $n=256$ since $t_{\mathrm{LRR}}(256)^2 \ge 55$, \texttt{Bead128}), whereas \textbf{all three} \texttt{ML-DSA} \textbf{key families cross $n = 256$} on the isolated \texttt{LargeModulus} test ($a_0 = 8, 7, 8$ at $C=10$ and $8, 6, 7$ at $C=9$, $4.2\times 10^6$--$8.4\times 10^6\times$ below published $a_0=30$; Table~\ref{tab:kem-lrr26}), while \texttt{Laws.lean} ($a \ge 16$), Prop.~12.7 ($n > 558.9$), and Thm.~D leave ML-DSA unbroken.
+\item \texttt{Minimal} ($d=m=1, n=1024$): Prime modulus $q$ collapses \textbf{$4{,}096\times$} at $C=10$ ($2^{28}\to 2^{16}$) and \textbf{$16{,}384\times$} at $C=9$ ($2^{28}\to 2^{14}=16{,}384$; \texttt{Bead128}).
+\item \emph{Papers~2--4:} Paper~2 Rem.~3.11 and Paper~3 Thm.~5.1 radicals compress $13.0\times$ ($C=10$) and $14.44\times$ ($C=9$); Paper~4 \texttt{Par.lead} drops $200 \to 14$ ($C=10$) and $13$ ($C=9$), \texttt{Side.lean:95} drops $31\to 4$, \texttt{Par.T} drops $3.922\times$, and approximation factor \texttt{Par.}$\gamma \propto T^{1+1/k}$ improves $15.38\times$ ($k=1$), $7.77\times$ ($k=2$), $5.52\times$ ($k=4$), and $4.93\times$ ($k=6$).
+\end{itemize}
+\end{enumerate}
+\par}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Evolution of Unconditional \cite{LRR26} Reverse Minkowski Constants: Taylor (\texttt{RS24}), Mehler--Hermite (\texttt{P11-A}), Double-Contour Cauchy Saddle (\texttt{P12-A}), \& Uniform Shell-Band (\texttt{P13-A}).}
+\label{tab:mehler-hierarchy}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+\textbf{Method / Lean Certificate} & \textbf{Degree $C'$} & \textbf{Approx.\ $\mathrm{err}^2$} & \textbf{Shell $b$} & \textbf{Shell $+\delta$} & \textbf{Cert.\ $C_{\mathrm{LRR}}$} & \textbf{Gain vs.\ $130$} & \textbf{Asymptotic / Cert.\ Wall} \\
+\midrule
+Published \texttt{RS24.lean} (\cite{LRR26}) & $100$ & $\le 0.5000$ & $2.000$ & $\approx +5.5$ & $130$ & $1.00\times$ & Taylor $4e^2 \approx 29.556$ \\
+Stirling + Geo.\ Shell (\texttt{Bead123}) & $94$ & $\le 0.3660$ & $1.020$ & $+5.5$ & $33$ & $3.94\times$ & Taylor $4e^2 \approx 29.556$ \\
+All-$p$ Wallis (\texttt{Bead126}) & $91$ & $\le 0.4586$ & $1.020$ & $+5.5$ & $32$ & $4.06\times$ & Taylor $4e^2 \approx 29.556$ \\
+\midrule
+Mehler--Chernoff (\texttt{Bead128}, $\mathrm{mult}{=}2$) & $32$ & $\le 0.3748$ & $1.020$ & $0$ ($\le 10^{-8}$) & $11$ & $11.82\times$ & Parseval--Pois.\ $2e \approx 5.437$ \\
+Mehler--Chernoff (\texttt{Bead128}, $\mathrm{mult}{=}4$) & $31$ & $\le 0.6738$ & $1.004$ & $0$ ($3.77\cdot 10^{-7}$) & $10$ & $13.00\times$ & Parseval--Pois.\ $2e \approx 5.437$ \\
+Poisson--Mehler (\texttt{P11-A}, $\mathrm{mult}{=}2$) & $29$ & $\le 0.3724$ & $1.020$ & $0$ ($4.69\cdot 10^{-8}$) & $10$ & $13.00\times$ & Parseval--Pois.\ $2e \approx 5.437$ \\
+Poisson--Mehler (\texttt{Bead128}/\texttt{P11-A}, $\mathrm{mult}{=}3$) & $28$ & $\le 0.6119$ & $1.002$ & $0$ ($4.89\cdot 10^{-6}$) & $9$ & $14.44\times$ & Parseval--Pois.\ $2e \approx 5.437$ \\
+\midrule
+Parseval--CS Contour (\texttt{Bead130}, $\mathrm{mult}{=}3$) & $25$ & $\le 0.6345$ & $1.002$ & $0$ ($4.32\cdot 10^{-5}$) & $8$ & $16.25\times$ & $1.472\times$ above $2e$ \\
+Double-Contour Env.\ $M{=}32$ (\texttt{Bead130}, $\mathrm{mult}{=}4$) & $21$ & $\le 0.6856$ & $1.020$ & $0$ ($7.90\cdot 10^{-5}$) & $7$ & $18.57\times$ & $1.288\times$ above $2e$ \\
+Double-Contour Env.\ $M{=}64$ (\texttt{Bead130}, $\mathrm{mult}{=}2$) & $21$ & $\le 0.4870$ & $1.020$ & $0$ ($3.95\cdot 10^{-5}$) & $7$ & $18.57\times$ & $1.288\times$ above $2e$ \\
+\midrule
+Uniform-Band $K{=}48$ (\texttt{Bead132}, $\mathrm{mult}{=}67$) & $18$ & $\le 0.9835$ & $1.020$ & $0$ ($< 1/48$) & \textbf{6} & $21.67\times$ & $1.104\times$ above $2e$ (\textbf{9/9} NIST) \\
+Uniform-Band $K{=}48$ (\texttt{Bead132}, $\mathrm{mult}{=}67$) & $18$ & $\le 0.9835$ & $1.001$ & $0$ ($0.2555$) & \textbf{5.75 ($\frac{23}{4}$)} & \textbf{22.61$\times$} & \textbf{$1.058\times$ above $2e$ ($+5.77\%$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{theorem}[All-$k$ Bernoulli Advice Barrier, Bost $3 \times 4$ Double-Abel, \& $\delta=7,8$ Universal Bounds (\texttt{Bead129})]
+\label{thm:phase11-triad}
+{\emergencystretch 2em
+Completing the remaining structural frontiers verified in \texttt{Bead129} and \texttt{P11-C}:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{All-$k \ge 1$ Static Advice Non-Amplification vs.\ Coherent Grover (Paper~3):} By integer Bernoulli induction $(d-m)^k d \ge (d-k m)d^k$ for all $k \ge 1$ and $0 \le m \le d$ (\texttt{bernoulli\_int\_ineq}), arbitrary $k$-copy static advice without reflection oracles obeys $1 - (1-p)^k \le k p$, and even unrestricted $k$-copy Helstrom state discrimination is bounded by $\sqrt{1 - (1-2p)^{2k}}$ ($\le 2\sqrt{k p}$), whereas $k$ steps of coherent Grover reflection achieve $\sin^2((2k+1)\theta)$ ($\theta = \arcsin\sqrt{p}$), giving an exact $8.76\times$ ($k=1$), $11.59\times$ ($k=2$), $14.01\times$ ($k=3$), and $16.24\times$ ($k=5$) coherent amplification at $p=0.01$ (and $38.17\times$ at $k=10, p=0.001$; \texttt{k\_copy\_advice\_vs\_grover\_witnesses}).
+\item \emph{Bost $3 \times 4$ Double-Abel GIT Block Safety:} Every canonical HN sub-block $(d, e)$ with $d \le 3, e \le 2$ inside $U_3 \otimes U_4'$ satisfies $3d \le 9$ and $4e \le 8 \le 9$ (\texttt{bost\_3x4\_and\_all2xn\_double\_abel\_safety}), automatically satisfying \cite{BC13} Theorem~B across $297$ continuous $Z_3/D_3/A_3 \otimes Z_4/D_4/A_4$ sub-blocks tested ($\min\det G_W = 1.000000$).
+\item \emph{Continuous $\delta=7$ and $\delta=8$ Universal Rankin--Blichfeldt Records:} Chaining \texttt{Bead115} ($\lambda_1 \ge 1$) with exact $\gamma_8 = 2$ ($\varepsilon_7 \le \frac{1}{2}\ln 2 \approx 0.34657$ for $k\le 8$) and Blichfeldt's upper bound $\gamma_{10} \le \frac{2}{\pi}720^{1/5} \approx 2.37327 < 2.374$ (\texttt{delta7\_blichfeldt\_margins}) proves globally $\mu_{\max}(\wedge^2 U_7) \le p_{U_7}(2) + 0.43213$ ($2.875\times$ tighter than Gaudron--R\'emond's $1.24245$), while at $\delta=8$ Blichfeldt's $\gamma_{14} \le \frac{2}{\pi}40320^{1/7} \approx 2.89609$ sets $\mu_{\max}(\wedge^2 U_8) \le p_{U_8}(2) + 0.53168$ ($2.337\times$ tighter than Gaudron--R\'emond).
+\end{enumerate}
+\par}
+\end{theorem}
+
+\section{Phase~XII: Double-Contour Cauchy Saddle Collapse to \texorpdfstring{$C_{\mathrm{LRR}} = 7$}{C\_LRR = 7}, Exact \texorpdfstring{$2e$}{2e} Lower Bound, Bost \texorpdfstring{$2 \times 5$}{2x5} Quintic Discriminant, \& Cyclic \texttt{Prop~7.4} Trace Wall}
+
+Phase~XI shifted the \cite{LRR26} asymptotic barrier to $2e$ and broke Taylor's $4e^2$ ceiling to $C_{\mathrm{LRR}} = 9$ via Mehler's kernel, yet Mehler's $\eta,\rho$-prefactor $(\eta(1-\rho^2))^{-1/2} \approx 33\times$ blocked further tightening; meanwhile, a ruthless \emph{Nindaka} check of naive even-only $\sqrt{2}\cos$ Mehler truncation (\texttt{P12-A}) shows its $L^2$-normalized squared error still exceeds $1$ for all $C' \le 28$ ($4.756$ at $C'=25$, $3.135$ at $C'=26$, $1.224$ at $C'=28$). Phase~XII eliminates that $\sim 33\times$ prefactor completely via direct Cauchy contour integration in the Hermite generating parameter, matches the universal Gaussian $2e$ floor within $1.288\times$, lifts integral Bost $2\times 5$ nonsingular pencils to an exact $SL_2$-invariant discriminant bound, and establishes the exact matrix-trace obstruction blocking any \cite{LRR26} collapse of Paper~1 Propositions~7.3--7.5 below $\Theta(m^2)$.
+
+\begin{theorem}[Double-Contour Cauchy Saddle to $C_{\mathrm{LRR}} = 8, 7$, Exact $2e$ Floor, \& Bost $2\times 5$ Discriminant (\texttt{Bead130}, \texttt{P12-A}, \texttt{P12-B})]
+\label{thm:double-contour-c7}
+{\emergencystretch 2em
+Let $\mu$ be any $\sqrt{e}$-subgaussian lift probability measure on $V$ (\texttt{Density.lean:94}), so $Y := 2\pi\langle w, X\rangle$ satisfies $\mathbb{E}_\mu[\exp(\lambda Y)] \le \exp(\frac{\tau_w^2}{2}\lambda^2)$ with $\tau_w^2 = 2\pi e \|w\|^2 \le \tau_0^2 := 2\pi e r^2$ for all $\|w\| \le r$ ($r \ge 1$). Define the holomorphic generating family $G_Y(z) := e^{-\tau_0^2/2}\exp\!\bigl(i \frac{Y}{\tau_0} z + \frac{z^2}{2}\bigr) = e^{-\tau_0^2/2}\sum_{k=0}^\infty \frac{i^k\mathrm{He}_k(Y/\tau_0)}{k!} z^k$, so the degree-$(D-1)$ Hermite remainder $R_D^{\mathrm{He}}(Y) = e^{iY} - Q_{D-1}(Y)$ obeys Cauchy's residue formula on any circle $|z| = R > \tau_0$:
+\[
+R_D^{\mathrm{He}}(Y) \;=\; \frac{1}{2\pi i}\oint_{|z|=R} \frac{G_Y(z)}{z - \tau_0}\left(\frac{\tau_0}{z}\right)^D dz.
+\]
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Elementary Closed-Form Parseval--CS Bound ($C_{\mathrm{LRR}} = 8$, all $r \ge 1$):} By Cauchy--Schwarz on $\sum_{k\ge D} c_k \tau_0^k$ and Parseval on $|z| = R$ with $R^2 = D$ and $q := \tau_0^2 / D \le \frac{2\pi e}{25} \approx 0.683179$, the $\cos(2\theta)$ terms in $|G_Y(Re^{i\theta})|^2$ and $\mathbb{E}_\mu[\exp(-2\frac{R\sin\theta}{\tau_0}Y)] \le \exp(R^2(1-\cos 2\theta))$ \textbf{cancel identically for all $\theta \in [0,2\pi]$}:
+\[
+\mathbb{E}_\mu\!\left[|R_D^{\mathrm{He}}(Y)|^2\right] \;\le\; \frac{1}{1-q}\left(q\,e^{1-q}\right)^D \;\le\; 0.634435 \;<\; \frac{2}{3} \qquad (C'=25,\; D \ge 25).
+\]
+Certified strictly over $\NN$ in \texttt{parseval\_cs\_c25\_lt\_two\_thirds} ($\mathrm{mult}=3$, geometric shell $b=\frac{501}{500}$, $25 b^2 = 25.1001 < 8\pi$, worst $n=1$ shell sum $4.3246\times 10^{-5} < \frac{1}{2}$), giving \textbf{$C_{\mathrm{LRR}} = 8$} ($16.25\times$ below $130$).
+
+\item \emph{Scale-Invariant Double-Contour Interval Envelope ($C_{\mathrm{LRR}} = 7$, all $r \ge 1$):} Setting $R^2 = \alpha D$ with $\alpha = \frac{28}{25}$, taking $R_D^{\mathrm{He}}(Y)\overline{R_D^{\mathrm{He}}(Y)}$ over $(Re^{i\theta}, Re^{-i\phi})$, applying Tonelli and the exact trigonometric identity $\frac{1}{2}(\cos 2\theta + \cos 2\phi) + \frac{1}{2}(\sin\theta + \sin\phi)^2 = 1 - \frac{1}{2}(\sin\theta - \sin\phi)^2$, and bounding $x = \|w\|^2/r^2 \le 1$ pointwise yields for every $D = \lfloor 21 r^2\rfloor + 1 \ge 22$ (and $q_0 = \frac{2\pi e r^2}{D} \le \frac{2\pi e}{21} \approx 0.81331$):
+\[
+\mathbb{E}_\mu\!\left[|R_D^{\mathrm{He}}(Y)|^2\right] \;\le\; \frac{\kappa^D}{4\pi^2}\iint_{[-\pi,\pi]^2} \frac{\exp\!\bigl(-\frac{\alpha}{2}D(\sin\theta-\sin\phi)^2\bigr)}{\bigl|e^{i\theta}-\sqrt{q_0/\alpha}\bigr|\,\bigl|e^{-i\phi}-\sqrt{q_0/\alpha}\bigr|}\,d\theta\,d\phi,
+\]
+where $\kappa := \frac{q_0}{\alpha}e^{\alpha-q_0} \le 0.98687 < 1$.
+Using machine-checked degree-8/9 alternating Taylor brackets for $\sin/\cos$ ($S=10^4$) and degree-5 reciprocal $\exp(-y)$ envelopes, \texttt{Bead130} proves over all partition boxes (decreasing monotonically in $D \ge 22$): $\mathrm{err}^2 \le 0.685596 < \frac{3}{4}$ at $M=32$ ($\mathrm{mult}=4$, shell sum $7.9006\times 10^{-5}$) and \textbf{$\mathrm{err}^2 \le 0.486915 < \frac{1}{2}$} at $M=64$ (\texttt{double\_contour\_M64\_lt\_half}, restoring \texttt{Count.lean}'s original multiplier $\mathrm{mult}=2$ at $C'=21$, continuous integral $0.31915$). Induction in \texttt{shell\_degree\_ge\_add\_21} proves $d_i = \lfloor 21(51/50)^{2(i+1)}\rfloor \ge i+21$ for \emph{all} $i \in \NN$, closing $21(\frac{51}{50})^2 = 21.8484 < 7\pi$ (worst $n=1$ shell sum $3.9503\times 10^{-5} < \frac{1}{2}$) and certifying \textbf{$C_{\mathrm{LRR}} = 7$} ($18.57\times$ below $130$).
+
+\item \emph{Exact Model-Independent Parseval--Poisson $2e$ Lower Bound:} On $Y \sim \mathcal{N}(0, 2\pi e r^2)$ (which saturates \texttt{Density.lean:94} with equality), Hermite orthogonality in $L^2(\mathcal{N}(0,\tau_0^2))$ yields for \emph{every} polynomial $Q$ of degree $\le d$:
+\[
+\inf_{\deg Q \le d}\mathbb{E}_{\mathcal{N}(0,\tau_0^2)}\!\left[|e^{iY} - Q(Y)|^2\right] \;=\; e^{-\tau_0^2}\sum_{k=d+1}^\infty \frac{\tau_0^{2k}}{k!} \;=\; \mathbb{P}\!\left[\mathrm{Pois}(2\pi e r^2) \ge d+1\right].
+\]
+For any degree budget $d = \lfloor C' r^2\rfloor$ with $C_{\mathrm{LRR}} = C'/\pi < 2e \approx 5.43656$, the Poisson tail converges to $1$ as $r \to \infty$ ($\mathbb{P}=0.99962$ at $r=10, C=5$). Thus \textbf{$C_{\mathrm{LRR}} = 7$ sits within $1.2876\times$} of the universal Gaussian-polynomial ceiling (\texttt{parseval\_poisson\_2e\_lower\_bound\_and\_gap}).
+
+\item \emph{Bost $2\times 5$ $SL_2$-Invariant Quintic Discriminant:} Under any $(g_2,g_5) \in SL_2(\RR)\times SL_5(\RR)$, any primitive integral rank-5 sublattice $Z \subset \ZZ^2\otimes\ZZ^5$ maps to $W = (g_2\otimes g_5)Z$ with $\Delta(P_W) = \Delta(P_Z) = \frac{1}{125}\operatorname{Res}(P_x, P_y) \in \ZZ$, forcing $|\Delta(P_W)| \ge 1$ for every squarefree pencil across continuous $(U_2,U_5)$. Normalized $|\Delta(P)|/\|P\|_{\mathrm{Bomb}}^8$ evaluates to $3125/16 = 195.3125$ on the regular pentagon $x_1^5 - x_2^5$ and achieves $16875/16 = 1054.6875$ on the trigonal bipyramid $x_1 x_2(x_1^3 - x_2^3)$ (\texttt{bost\_2x5\_quintic\_discriminant\_extremizers}), keeping $\det G_W \ge \|P_W\|_{\mathrm{Bomb}}^2 > 0$ bounded away from degeneration across all $100$ sampled squarefree integer sublattices.
+\end{enumerate}
+\par}
+\end{theorem}
+
+\begin{theorem}[Cyclic \cite{LRR26} $\times$ \texttt{Prop~7.3--7.5} Trace Wall \& Full $C=8, 7$ Cascade (\texttt{Bead131}, \texttt{P12-C})]
+\label{thm:prop74-trace-wall}
+{\emergencystretch 2em
+Direct code-level auditing of \texttt{QL/P01/\allowbreak Sampler/\allowbreak \{Dual,\allowbreak Shape,\allowbreak Width\}.lean} and \texttt{Claims/\allowbreak Classical.lean} separates an unbreakable quadratic trace wall from the genuine $C_{\mathrm{LRR}} = 8, 7$ downstream collapses:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Structural Obstruction Inside \texttt{Prop~7.3--7.5} ($R(m) = \Theta(m^2)$ Cannot Drop to $m\ln m$):} Unlike \texttt{RS24.lean} on unit-determinant sublattices, Propositions~7.3--7.5 draw on arbitrary non-unimodular scaled lattices \texttt{(factorBy : $\ZZ$) $\cdot$ G} with scalar-multiple covariance $H = s^2 G$ (\texttt{Shape.lean}), giving $A = H^{-1}G = s^{-2} I_m$ and $\operatorname{Tr}(A) = m/s^2$ identically---independent of $\eta_\varepsilon$ and \cite{LRR26}. Hence Condition~(7.1) (\texttt{Width.lean:272,332}) forces $s^2 \ge (\sqrt{m}+\sqrt{17})^2/(2\pi) = \Omega(m)$ and single-draw norm ceiling $2 m s^2 \ge \frac{1}{\pi} m^2$ for \emph{every} $m \ge 1$ (\texttt{prop74\_matrix\_trace\_quadratic\_wall}). At $m=1024$, Condition~(7.1) forces $s^2 \ge 208$ ($2ms^2 \ge 0.406 m^2$), placing \texttt{Bead112}'s unconditional quantum bound $R_{\mathrm{uncond}}(1024) = 0.2858 m^2$ at $507.3\times$ below Prop.~7.4 ($145 m^2$) and \textbf{$1{,}223\times$} below Klein's classical \texttt{Classical.lean:125--128} requirement ($144 m^2\ln(2m+4)/\pi = 349.58 m^2$, \texttt{m1024\_\allowbreak klein\_\allowbreak classical\_\allowbreak vs\_\allowbreak prop74\_\allowbreak vs\_\allowbreak uncond}).
+\item \emph{Downstream 4-Paper Collapse at $C_{\mathrm{LRR}} = 8$ and $7$ (Tables~\ref{tab:kem-lrr26}--\ref{tab:mehler-hierarchy}):} Under $C_{\mathrm{LRR}}=8$, \textbf{$6/9$} \texttt{KEM/Family} sets clear $n \le 256$ on \texttt{LargeModulus}; under $C_{\mathrm{LRR}}=7$, \textbf{$8/9$} clear $n \le 256$ (\texttt{ML-KEM-512} key and \texttt{ML-KEM-768} ct via $e^{5.5491} > 257$ at $a_0=8$, \texttt{ML-KEM-1024} key at $a_0=7$, \texttt{ML-DSA-44/87} at $a_0=6$, and \texttt{ML-DSA-65} at \textbf{$a_0 = 4$}, a $67{,}108{,}864\times$ drop from $a_0=30$!), while only \texttt{ML-KEM-512} (ct) still fails $n=256$ ($a_0=9$) and \texttt{KEM/Laws.lean} ($a \ge 16$) remains intact. On \texttt{Minimal} ($d=m=1, n=1024$), non-dyadic $q$ collapses $344.9\times$ ($3{,}248{,}778 \to 9{,}420$), while dyadic $q = 2^{14} = 16{,}384$ is proved optimal even down to the $2e$ floor ($2\cdot 2e\cdot\ln 1025 > 64$). Paper~4 \texttt{Par.lead} drops \textbf{$200 \to 12$} ($C=8$) and \textbf{$200 \to 10$} ($C=7$, $20\times$ cut), \texttt{Side.lean:95} drops $31 \to 4$ (all $n \ge 3$) and \textbf{$31 \to 3$} (all $n \ge 8$), and \texttt{Ok.pow\_le\_n} (\texttt{Par.lean:186}) drops \textbf{$2^{35} \to 2^{12} = 4{,}096$} (\textbf{$8{,}388{,}608\times$} rank cut; \texttt{minimal\_\allowbreak and\_\allowbreak paper4\_\allowbreak c7\_\allowbreak cascade}).
+\end{enumerate}
+\par}
+\end{theorem}
+
+\section{Phase~XIII: Uniform-Band Double-Contour Collapse to \texorpdfstring{$C_{\mathrm{LRR}} = 6$ \& $5.75$}{C\_LRR = 6 \& 5.75}, All \texorpdfstring{$9/9$}{9/9} NIST Crossover, \& Bost \texorpdfstring{$2\times 5$}{2x5} Arithmetic Classification}
+
+Because $2\pi e = 17.079468\dots$, $C' = \lceil 2\pi e \rceil = 18$ is the \emph{unique} smallest integer degree coefficient permitting uniform geometric-series convergence $q_0 = 2\pi e / C' = 0.948859 < 1$ in the Double-Contour Cauchy integral (at $C'=17.5$ even optimal elliptic contours exceed $1.3015 > 1$, \texttt{P13-A}). Phase~XIII closes this exact critical integer threshold $C'=18$ uniformly across all shell radii via 4-fold contour symmetry, proves the arithmetic minimum quintic discriminant $\min_{\Delta\neq 0}|\Delta(P_W)| = 3$ for Bost $2\times 5$, and decomposes Paper~1's \texttt{Shape.lean} inflation step by step.
+
+\begin{theorem}[Uniform-Band Double-Contour Collapse to $C_{\mathrm{LRR}}=6$ \& $23/4=5.75$ and All $9/9$ NIST Crossover (\texttt{Bead132}, \texttt{P13-A})]
+\label{thm:phase13-c6-575}
+{\emergencystretch 2em
+Let $C' = 18$ and $\alpha = 1051/1000$. Across \emph{every} geometric shell $r \in [b^i, b^{i+1}]$ with $D = \lfloor 18 b^{2(i+1)}\rfloor + 1 \ge 19$ ($b = 51/50$), $q = 2\pi e r^2 / D$ spans $[q_{\min}, q_0] = [0.865781, 0.948865] \subset (0, 1)$, so $\kappa(q) = \frac{q}{\alpha}e^{\alpha-q} \le 0.999914 < 1$ ($\kappa^{19} \le 0.998368$) and completing the square yields explicit rational lower bounds on $|e^{i\theta} - \sqrt{q/\alpha}|$ valid simultaneously for all $q \in [q_{\min}, q_0]$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Four-Fold Symmetric Greedy Envelope (\texttt{double\_contour\_C18\_lt\_66\_67}):} Partitioning $[0,\pi/2]$ into $K=48$ dyadic intervals ($4{,}656$ symmetric pairs) with $S = 10^5$, degree-8/9 alternating trig brackets, and degree-5 reciprocal $\exp(-y)$ certificates proves over all $(q, D)$ with $D \ge 19$:
+\[
+\mathbb{E}_\mu\!\left[|R_D^{\mathrm{He}}(Y)|^2\right] \;\le\; 0.983449 \;<\; \frac{66}{67} \qquad (\text{valid Bessel } \mathrm{mult}=67,\;\text{continuous } 0.86093).
+\]
+\item \emph{Integer $C_{\mathrm{LRR}} = 6$ \& Rational $C_{\mathrm{LRR}} = 23/4 = 5.75$ (Within $5.77\%$ of $2e$):} Two-step induction in \texttt{shell\_\allowbreak degree\_\allowbreak ge\_\allowbreak add\_\allowbreak 18} proves $d_i = \lfloor 18(51/50)^{2(i+1)}\rfloor \ge \lfloor i/2\rfloor + 18$ for \emph{all} $i \in \NN$, closing $18(51/50)^2 = 18.7272 < 6\pi$ with gap-free shell sum $0.010922 < \frac{1}{48} \ll \frac{1}{2}$ (convergent $0.009985$) to certify \textbf{$C_{\mathrm{LRR}} = 6$} ($21.67\times$ below $130$). Shrinking shells to $b = 1001/1000$ gives $18 b^2 = 18.036018 < \frac{23}{4}\pi = 18.064158$ with convergent shell sum $0.25549 < \frac{1}{2}$, certifying \textbf{$C_{\mathrm{LRR}} = 5.75$} ($22.61\times$ below $130$, \textbf{$1.05765\times$} of the $2e \approx 5.4366$ floor).
+\item \emph{All $9/9$ NIST Parameter Sets Cross \texttt{LargeModulus} below $n=256$ \& Paper~4 Wall:} Under $C_{\mathrm{LRR}}=6$, \texttt{ML-KEM-512} (ct) crosses its exact ceiling $6.902231$ to hit $a_0 = 8$ ($n=256$), bringing all $9/9$ NIST families into $a_0 \le 8$: \texttt{ML-KEM-512} (key/ct) $=8$, \texttt{ML-KEM-768} (key/ct) $=7/8$, \texttt{ML-KEM-1024} (key/ct) $=7/7$, \texttt{ML-DSA-44/87} $=5$, and \texttt{ML-DSA-65} \textbf{$=1$} ($2^1=2$; $2^{29}\times$ drop from $a_0=30$!), while \texttt{Laws.lean} ($a\ge 16$) still protects deployed cryptography. On \texttt{Minimal}, continuous $q$ drops $469\times$ to $6{,}921$ ($6{,}356$ at $C=5.75$) on the unbeatable $2^{14}$ dyadic floor. On Paper~4, \texttt{Par.lead} drops $200\to 9$ ($C=6$) and \textbf{$200 \to 8$} ($C=5.75$, \textbf{$25\times$}), \texttt{Side.lean:95} drops $31\to 3.58 / 2.44$ ($3.52 / 2.40$ at $C=5.75$), and \texttt{Ok.pow\_le\_n} stops at $2^{12}=4{,}096$ because the secondary radical inequality $2(k+15) \le 2^{\lfloor k/2 \rfloor}$ fails for $k=11$ ($52 > 32$) and holds for $k \ge 12$ ($54 < 64$).
+\end{enumerate}
+\par}
+\end{theorem}
+
+\begin{theorem}[Bost $2\times 5$ $|\Delta|\ge 3$ Dichotomy \& \texttt{Shape.lean} Audit (\texttt{Bead133}, \texttt{P13-B})]
+\label{thm:phase13-bost-shape}
+{\emergencystretch 2.5em
+Combining Stickelberger--Minkowski discriminant bounds, Bareiss resultants, and upstream \texttt{Sampler/\allowbreak Shape.lean} extraction establishes three exact structural results:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Exact Integral Quintic Minimum Discriminant $\min_{\Delta \neq 0}|\Delta(P)| = 3$:} Every primitive squarefree integral binary quintic $P \in \ZZ[x_1,x_2]_5$ obeys $\Delta(P) \equiv 0, 1 \pmod 4$ by Stickelberger (ruling out $|\Delta|=2$ and $\Delta=-1$), while $\PP^1(\FF_2)$'s three points force $2 \mid \mathrm{Res}$ ($4 \mid \Delta$) whenever $\ge 4$ linear factors appear; irreducible factors of degrees $2, 3, 4, 5$ satisfy $|\Delta_2| \ge 3$, $|\Delta_3| \ge 23$, $|\Delta_4| \ge 117$, and $|\Delta_5| \ge 1609$ (Minkowski). Hence $|\Delta(P)| \ge 3$ universally, achieved by $P_3(x_1,x_2) = x_1 x_2(x_1+x_2)\cdot(x_1^2+x_1 x_2+x_2^2)$ ($\Delta = -3$ via exact Bareiss $8\times 8$ Sylvester resultant, realized by rank-5 block pencil $W_3$).
+\item \emph{Semistability-Free Squarefree Floor vs.\ Repeated-Root Collapse:} Across the open squarefree locus $\Delta(P_W)\neq 0$, $(SL_2\times SL_5)$-invariance forces
+\[
+\det G_S \;\ge\; \|P_S\|_{\mathrm{Bomb}}^2 \;\ge\; \Bigl(\frac{16\cdot 3}{16875}\Bigr)^{1/4} \;=\; \frac{2}{5\sqrt{3}} \;\approx\; \mathbf{0.23094}
+\]
+($1.316\times$ over $|\Delta|\ge 1$) with \emph{zero semistability assumption on $U_2$ or $U_5$}. Conversely, on the codimension-1 repeated-root locus $P_1 = x_1^4 x_2$ ($\Delta=0, P_1 \neq 0$), taking $B_2 = \operatorname{diag}(s, s^{-1})$ collapses $\det G_S = s^6 \to 0$ as $s\to 0$, proving semistability of $U_2$ is strictly required on $\{\Delta = 0\} \cap \{P_W \neq 0\}$.
+\item \emph{Step-by-Step \texttt{Sampler/\allowbreak Shape.lean:62--75} Decomposition at $m=1024$:} Separating the quadratic bloat layers inside Paper~1 gives the exact chain: Condition~(7.1) trace floor ($s^2 \ge 208 \implies 2ms^2 = 425{,}984 = 0.40625\,m^2$) $\longrightarrow$ \texttt{Shape.lean:68} $(\sqrt{m}+\sqrt{17})^2 \le 26.248\,m$ ($20.60\times$ vs.\ exact $1.2743\,m$) $\longrightarrow$ \texttt{Shape.lean:75} $2ms^2 \le 36m^2$ ($88.62\times$ vs.\ Cond.~7.1) $\longrightarrow$ \texttt{Trials.lean:49} $R = 145\,m^2$ ($356.92\times$ vs.\ Cond.~7.1, $507.34\times$ vs.\ \texttt{Bead112}'s $R_{\mathrm{uncond}}(1024) = 299{,}688$).
+\end{enumerate}
+\par}
+\end{theorem}
+
+\section{Standardized Post-Quantum Standards and Lean~4 Artifacts}
+
+Deployed post-quantum parameters \cite{Nat24b,Nat24a,FHK+20} sit strictly behind non-asymptotic walls (Table~\ref{tab:nist}), while all twenty-eight standalone Mathlib-free Lean~\texttt{v4.34.1} certificates compile with \texttt{0} \texttt{sorry} and zero warnings (Table~\ref{tab:lean}).
+
+\begin{table}[htbp]
+\centering
+\caption{Quantitative Barrier Audit for Deployed Lattice Standards (Phase~I Ch.~5--6).}
+\label{tab:nist}
+\small
+\begin{tabularx}{\textwidth}{@{}llY@{}}
+\toprule
+\textbf{Scheme / Family} & \textbf{Paper~1 Target} & \textbf{Observed Barrier / Measured Margin} \\
+\midrule
+ML-KEM (\cite{Nat24b}) & Thm.~9.1, Thm.~C & Fixed $n=256$; on toy $n=16$ ($d=m=2,q=257$), Thm.~C halts at $\sigma/q=0.0078\ll n^{-1/2}=0.25$; Kannan recovers tiny secrets ($n=16,32$) past Thm.~9.1's $3\times$ slack and $t_0 \le 1.24$ (vs.\ $54.7$) only while $\|(s,e)\| < \sqrt{q}$. \\
+ML-DSA (\cite{Nat24a}) & Prop.~12.7, Thm.~D & Prop.~12.7 union bound explodes to $2.97$--$476.548 \gg 1$ (needs $n>558.9$ for ML-DSA-87); Thm.~D's $\Phi_{kn}q^{d/k} \in [7.90\times 10^6, 2.34\times 10^7]$ exceeds trivial $q=8{,}380{,}417$ for ML-DSA-65/87 and forgery $\beta_\infty$ by $47.2\times$--$61.9\times$. \\
+Falcon (\cite{FHK+20}) & Cor.~13.8 & Mean $\|(f,g)\|^2/q \approx 1.37 > 1$ ($0\%$ Euclidean pass); geometric-mean norm averages $1.058>1$ ($\sim 5.5\%$ Falcon-1024 keys satisfy Cor.~13.8). \\
+NTRU Prime / Hawk & Thm.~23.1, Thm.~31.1 & Primes $p\in\{7,11,13\}$ break 2-power tower (norm-2 prime jumps to $8,32,64$) and CM structure; Hawk-style $2\ZZ^8\perp 3\ZZ^8$ splits in $1.5\,\mathrm{ms}$ (Bead~69) only for orthogonal direct sums. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Twenty-Eight Verified Standalone Mathlib-Free Lean~\texttt{v4.34.1} Certificates (\texttt{0} \texttt{sorry}, \texttt{0} warnings, \texttt{exit=0}, $25.31\,\mathrm{s}$ total).}
+\label{tab:lean}
+\fontsize{6.0}{6.85}\selectfont
+\renewcommand{\arraystretch}{0.71}
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.15cm}Yrrr@{}}
+\toprule
+\textbf{Certificate Module} & \textbf{Headline Formalized Theorems} & \textbf{Lines} & \textbf{Time (s)} & \textbf{RSS (MB)} \\
+\midrule
+\texttt{Bead105\_Minkowski4.lean} & \texttt{PosDefLattice.minkowski\_level4}, \texttt{norm\_sq\_diff\_smul4} & 130 & 1.71 & 418.2 \\
+\texttt{Bead106\_Parallelogram.lean} & \texttt{parallelogram\_rule}, \texttt{lagrange\_z3}, \texttt{covol\_contraction\_z3} & 95 & 0.22 & 416.6 \\
+\texttt{Bead107\_Remark64.lean} & \texttt{gram\_row\_replace}, \texttt{frobSq\_rank2}, \texttt{remark64\_row\_decoupling\_bound} & 177 & 0.22 & 422.7 \\
+\texttt{Bead109\_LRR26\_GapSVP.lean} & \texttt{cor14a\_lrr\_savings\_factor}, \texttt{k4\_lrr\_crossover\_at\_128}, \texttt{k3\_lrr\_crossover\_at\_2pow20} & 70 & 0.16 & 398.3 \\
+\texttt{Bead110\_Prop38\_TightKappa.lean} & \texttt{subgauss\_linear\_threshold\_lt\_two\_thirds}, \texttt{copy\_count\_savings\_exact} & 57 & 0.17 & 401.7 \\
+\texttt{Bead111\_AndreRank4.lean} & \texttt{hodge\_norm\_pf\_split}, \texttt{psd\_2x2\_det\_add\_ge\_abs\_sub}, \texttt{bost\_2x2\_norm\_det\_bound} & 215 & 0.35 & 434.3 \\
+\texttt{Bead112\_Prop74\_TightR.lean} & \texttt{prop74\_cond71\_subsumed\_by\_lemma72}, \texttt{m1024\_uncond\_R\_500x\_savings\_and\_kap22} & 59 & 0.17 & 402.2 \\
+\texttt{Bead113\_P04\_FullSharp.lean} & \texttt{cor14b\_lrr26\_k14\_beats\_regev\_at\_2pow16}, \texttt{rsd24\_fails\_all\_k\_at\_2pow16} & 52 & 0.16 & 403.2 \\
+\texttt{Bead114\_Prob232\_BlackBox.lean} & \texttt{disjoint\_ball\_volume\_scaling}, \texttt{prob232\_disjoint\_ball\_n128\_Q2pow32}, \texttt{prob232\_kl\_packing\_n128\_Q2pow64} & 48 & 0.14 & 396.9 \\
+\texttt{Bead115\_AndreAllDimK1.lean} & \texttt{polygon\_concavity\_all\_dims}, \texttt{delta5\_k9\_duality\_concavity}, \texttt{am\_gm\_2}, \texttt{am\_gm\_3}, \mbox{\texttt{am\_gm\_4}} & 234 & 0.32 & 446.7 \\
+\texttt{Bead116\_Delta5\_Plucker.lean} & \texttt{qsym\_3d\_core\_det\_eq\_four\_sq}, \texttt{delta5\_klein\_isotropic\_k2\_k3\_k4}, \texttt{delta5\_k8\_from\_k2\_duality}, \texttt{cubic\_obstruction\_bound} & 357 & 1.24 & 555.1 \\
+\texttt{Bead117\_Part3\_WeylSlack.lean} & \texttt{constants\_theta\_delta8\_coeff}, \texttt{boot\_CM\_reduction\_ratios}, \texttt{root\_le\_eighth\_all\_ge\_168}, \texttt{shape\_eStar\_low\_weight\_safe} & 390 & 0.33 & 434.8 \\
+\texttt{Bead118\_Delta5\_All15HN\_Frames.lean} & \texttt{delta5\_all\_15\_hn\_compositions\_valid}, \texttt{vedic\_frame\_conservation}, \texttt{delta5\_k4\_beta\_plane\_zero\_error}, \texttt{wk4\_quartic\_bombieri\_exceeds\_det} & 184 & 0.32 & 430.3 \\
+\texttt{Bead119\_Downstream\_TheoremA.lean} & \texttt{anthropic\_exact\_published\_constants}, \texttt{cz5\_pure\_ddProd\_removal\_cascade}, \texttt{dimExp\_cascade\_mlkem1024}, \texttt{unitsA\_quadratic\_collapse} & 153 & 0.24 & 412.6 \\
+\texttt{Bead120\_Delta5\_K4\_Dichotomy.lean} & \texttt{det5\_contraction\_Wmin}, \texttt{wmin\_bombieri\_and\_gaudron\_remond\_gap}, \texttt{det5\_contraction\_alpha3}, \texttt{incidence\_dimension\_and\_galois\_uniqueness} & 182 & 2.16 & 956.2 \\
+\texttt{Bead121\_KEM\_LRR26\_Bridge.lean} & \texttt{rs24\_key512\_fails\_at\_28\_passes\_at\_29}, \texttt{lrr26\_key\_families\_pass\_at\_19}, \texttt{tail\_factor\_already\_cleared\_at\_a16}, \texttt{n256\_standards\_still\_fail\_lrr26} & 114 & 0.66 & 402.1 \\
+\texttt{Bead122\_Rankin\_Universal\_AndreBost.lean} & \texttt{delta5\_rankin\_universal\_margins}, \texttt{delta6\_all\_31\_hn\_compositions\_valid}, \texttt{delta6\_hermite\_global\_margins}, \texttt{bost\_2x5\_and\_3x4\_margins} & 79 & 0.23 & 421.4 \\
+\texttt{Bead123\_RS24\_LRR26\_130Collapse.lean} & \texttt{approx\_constant\_94\_valid}, \texttt{bound\_shell\_pi\_threshold\_33}, \texttt{shell\_bound\_i\_le\_35}, \texttt{shell\_bound\_all\_i\_ge\_36}, \texttt{c33\_kem\_dsa\_all\_below\_a16} & 110 & 0.55 & 414.9 \\
+\texttt{Bead124\_P03\_AdviceBarrier\_And\_P01Rank4.lean} & \texttt{phase\_averaged\_off\_diag\_cancels}, \texttt{helstrom\_trace\_dist\_sq\_identity}, \texttt{grover\_strictly\_beats\_one\_copy\_all\_p}, \texttt{secret\_rank4\_beats\_rank8\_universal} & 136 & 0.21 & 415.7 \\
+\texttt{Bead125\_P02\_TheoremAB\_Remark311\_Slack.lean} & \texttt{dilation\_exceeds\_roundBits\_bound}, \texttt{cLow\_sq\_gt\_two\_pow\_generic}, \texttt{cPair\_fixed\_point\_4x\_reduction}, \texttt{cor91\_universal\_exponent\_drop} & 206 & 0.30 & 419.0 \\
+\texttt{Bead126\_P03\_Blaschke\_P04\_Wallis32.lean} & \texttt{wallis\_fact\_sq\_le\_pow16}, \texttt{wallis\_approx\_91\_and\_c32}, \texttt{p03\_blaschke\_fineJ\_K30\_gain}, \texttt{p03\_cB\_coupling\_10e14\_bloat} & 148 & 0.38 & 424.0 \\
+\texttt{Bead127\_Bost2x5\_SingularPencil\_DoubleAbel.lean} & \texttt{double\_abel\_summation\_nonpos}, \texttt{bost\_2x5\_kronecker\_cancellation}, \texttt{bost\_2xn\_block\_safety}, \texttt{cauchy\_plethysm\_2x5\_and\_bc13\_safety} & 129 & 0.42 & 418.8 \\
+\texttt{Bead128\_MehlerHermite\_LRR26\_Sub10Collapse.lean} & \texttt{sym\_binom\_universal\_bound}, \texttt{mehler\_chernoff\_geometric\_collapse}, \texttt{kem\_dsa\_sub10\_phase\_transition}, \texttt{minimal\_16384x\_and\_par\_lead\_collapse} & 198 & 1.46 & 435.7 \\
+\texttt{Bead129\_FreudFloor2e\_AdviceKCopy\_RankinDelta78.lean} & \texttt{freud\_floor\_2e\_vs\_4e2}, \texttt{bernoulli\_int\_ineq}, \texttt{bost\_3x4\_and\_all2xn\_double\_abel\_safety}, \texttt{delta7\_blichfeldt\_margins} & 102 & 0.24 & 406.5 \\
+\texttt{Bead130\_DoubleContour\_Sub7\_2eLowerBound.lean} & \texttt{parseval\_cs\_c25\_lt\_two\_thirds}, \texttt{double\_contour\_M64\_lt\_half}, \texttt{shell\_degree\_ge\_add\_21}, \texttt{parseval\_poisson\_2e\_lower\_bound\_and\_gap}, \texttt{bost\_2x5\_quintic\_discriminant\_extremizers} & 208 & 1.35 & 535.2 \\
+\texttt{Bead131\_Cyclic\_Prop74\_TraceWall\_And\_C7Cascade.lean} & \texttt{prop74\_matrix\_trace\_quadratic\_wall}, \texttt{m1024\_klein\_classical\_vs\_prop74\_vs\_uncond}, \texttt{c7\_kem\_dsa\_8of9\_pass\_n256}, \texttt{minimal\_and\_paper4\_c7\_cascade} & 128 & 0.88 & 407.5 \\
+\texttt{Bead132\_DoubleContour\_C6\_And\_575\_All9NIST.lean} & \texttt{double\_contour\_c18\_band\_bounds}, \texttt{double\_contour\_C18\_lt\_66\_67}, \texttt{shell\_degree\_ge\_add\_18}, \texttt{shell\_tail\_converges\_c6\_and\_575\_floor\_ratio}, \texttt{c6\_all\_9\_nist\_pass\_n256}, \texttt{paper4\_c6\_and\_575\_lead\_vs\_secondary\_wall} & 398 & 10.37 & 1302.6 \\
+\texttt{Bead133\_Bost2x5\_MinDisc3\_And\_Prop74Breakdown.lean} & \texttt{stickelberger\_mod4\_and\_quad\_disc\_min}, \texttt{minkowski\_irreducible\_degree\_bounds}, \texttt{exact\_quintic\_discriminants\_verified}, \texttt{w3\_pencil\_realizes\_P3\_and\_repeated\_root\_wall}, \texttt{paper1\_shape\_lean\_bloat\_breakdown\_m1024} & 133 & 0.35 & 433.3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\appendix
+\section{Reproducibility}
+
+All code and machine-checked certificates reside in \texttt{mala-research/} (\url{https://github.com/div197/BOB-Lattice-Audit}) while leaving \texttt{formal-math/} unmodified:
+{\emergencystretch 2em
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \texttt{python3.13 run\_mala.py -{}-all}: executes the 108-bead suite ($108/108$ PASS in $108.944\,\mathrm{s}$).
+\item \texttt{python3.13 phase2\_deep\_probes.py} ($6.79\,\mathrm{s}$): executes Phase~II deep probes (\texttt{P2-A}--\texttt{P2-E}).
+\item \texttt{python3.13 phase3\_breakthroughs.py} ($33.4\,\mathrm{s}$): executes Phase~III theorems (\texttt{P3-A}--\texttt{P3-D}).
+\item \texttt{python3.13 phase5\_frontiers.py} ($8.33\,\mathrm{s}$): executes Phase~V (\texttt{P5-A}--\texttt{P5-C}).
+\item \texttt{python3.13 phase6\_breakthroughs.py} ($43.68\,\mathrm{s}$): executes Phase~VI (\texttt{P6-A}--\texttt{P6-C}).
+\item \texttt{python3.13 phase7\_frontiers.py} ($18.90\,\mathrm{s}$): executes Phase~VII (\texttt{P7-A}--\texttt{P7-C}).
+\item \texttt{python3.13 phase8\_frontiers.py} ($8.31\,\mathrm{s}$ Lean suite): executes Phase~VIII (\texttt{P8-A}--\texttt{P8-C}).
+\item \texttt{python3.13 phase9\_\allowbreak p02\_\allowbreak p03\_\allowbreak p04\_\allowbreak audit.py} ($8.52\,\mathrm{s}$): audits Paper~2, Paper~3, \texttt{Par.lean}, and \texttt{Density.lean} against upstream \texttt{formal-math} bounds.
+\item \texttt{python3.13 phase9\_frontiers.py} ($10.16\,\mathrm{s}$ Lean suite): computes Phase~IX exact frontiers (\texttt{P9-A}--\texttt{P9-C}) and verifies twenty-one Lean certificates.
+\item \texttt{python3.13 phase10\_bost2x5\_git.py}: executes Phase~X Bost $2\times 5$ singular-pencil, Double-Abel, $\Sym^5$, and nonsingular $P_W \not\equiv 0$ verification (\texttt{P10-A}--\texttt{P10-D}).
+\item \texttt{python3.13 phase11\_frontiers.py}: executes Phase~XI Mehler--Hermite collapse ($C_{\mathrm{LRR}}=9..10$), Freud $2e$ shift, 4-paper cascade, all-$k$ advice vs.\ Grover, Bost $3\times 4$, $\delta=7,8$ bounds, and compiles twenty-four Lean certificates.
+\item \texttt{python3.13 phase12\_frontiers.py}: executes Phase~XII Double-Contour Cauchy Saddle collapse ($C_{\mathrm{LRR}}=8,7$), Parseval--Poisson $2e$ lower bound, Bost $2\times 5$ $SL_2$ quintic discriminant, \texttt{Prop~7.4} trace wall, $C=8/7$ 4-paper cascade, and benchmarks twenty-six Lean certificates ($15.74\,\mathrm{s}$ Lean suite).
+\item \texttt{python3.13 phase13\_frontiers.py}: executes Phase~XIII Uniform-Band $C_{\mathrm{LRR}}=6$ and $5.75$ collapse, $9/9$ All-NIST \texttt{KEM/\allowbreak Family.lean} $n=256$ crossover, Bost $2\times 5$ $\min_{\Delta\neq 0}|\Delta(P)|=3$ proof, \texttt{Sampler/\allowbreak Shape.lean} bloat breakdown, and benchmarks all twenty-eight Lean certificates ($25.31\,\mathrm{s}$ Lean suite).
+\item \texttt{lean lean/Bead*.lean}: independently verifies all twenty-eight Mathlib-free Lean~\texttt{v4.34.1} certificates ($25.31\,\mathrm{s}$ total, $\le 1{,}302.6\,\mathrm{MB}$ peak RSS).
+\end{itemize}
+\par}
+
+\clearpage
+\bibliographystyle{alpha}
+\bibliography{references}
+
+\end{document}

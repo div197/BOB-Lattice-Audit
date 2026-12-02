@@ -1,0 +1,684 @@
+{
+  "chapter": 9,
+  "elapsed_sec": 1.093,
+  "beads": [
+    {
+      "bead": 97,
+      "chapter": 9,
+      "title": "Wishart-Averaged Hybrid Distributions (Def 3.8 & Lemma 3.3)",
+      "status": "PASS",
+      "metrics": {
+        "n": 4,
+        "k": 2,
+        "R": 88,
+        "q": 13,
+        "shear_K_lattice_preserving_err": 0.0,
+        "coupled_modq_rerand_exact_matches": 240,
+        "indep_wishart_rerand_mean_orig": 0.0212,
+        "indep_wishart_rerand_mean_sheared": 0.0438,
+        "statistical_mean_gap": 0.0225
+      },
+      "takeaway": "Verified Lemma 3.3 & Def 3.8 at n=4, k=2, R=88: shear S_z preserves K_{>=0} unimodularly (err=0.0e+00), all 240 coupled (E*rho) vs S_z*Omega*S_z^T re-randomized samples match bit-for-bit, and independent W_R expectations match within 0.0225."
+    },
+    {
+      "bead": 98,
+      "chapter": 9,
+      "title": "Two Invariance Properties Check (Lemmas 4.4 & 4.6)",
+      "status": "PASS",
+      "metrics": {
+        "n": 4,
+        "f": 2,
+        "aU_rot_invariance_err": 1.67e-16,
+        "aU_scale_sensitivity": 0.1936,
+        "yes_instance_ndmin": 0.2,
+        "aG_yes_shift_diff_along_span_Gamma": 0.0,
+        "no_instance_ndmin": 3.5,
+        "aG_no_shift_diff": 0.2994,
+        "mc_yes_shift_diff": 0.006,
+        "mc_no_shift_diff": 0.3022
+      },
+      "takeaway": "Verified Lemmas 4.4 & 4.6 at n=4, k=2: a^U(Qx)=a^U(x) identically to 1.7e-16 (depends strictly on x^T x), while a^G is 0.0e+00-almost periodic along span(Gamma) on yes-instance (nd_min=0.2) vs 0.2994 drift on no-instance (nd_min=3.5)."
+    },
+    {
+      "bead": 99,
+      "chapter": 9,
+      "title": "Noise Adjustment Potential phi (Algorithm 5.5 & Prop 5.6)",
+      "status": "PASS",
+      "metrics": {
+        "n": 6,
+        "F_threshold": 7.5,
+        "restrictions_triggered": 1,
+        "noise_additions": 12,
+        "total_B0_drift": 0.00382,
+        "prop56_quarter_theta_bound": 0.0625,
+        "rounds_trace": [
+          {
+            "round": 0,
+            "rank_f": 5,
+            "phi": 5.94442,
+            "phi_upper_bound": 28.813,
+            "dphi_noise_add": 0.05827,
+            "B_0": 0.45457,
+            "terminated": false
+          },
+          {
+            "round": 1,
+            "rank_f": 5,
+            "phi": 6.00269,
+            "phi_upper_bound": 28.813,
+            "dphi_noise_add": 0.05827,
+            "B_0": 0.45487,
+            "terminated": false
+          },
+          {
+            "round": 2,
+            "rank_f": 5,
+            "phi": 6.06096,
+            "phi_upper_bound": 28.813,
+            "dphi_noise_add": 0.05827,
+            "B_0": 0.45517,
+            "terminated": false
+          },
+          {
+            "round": 3,
+            "rank_f": 5,
+            "phi": 6.11923,
+            "phi_upper_bound": 28.813,
+            "dphi_noise_add": 0.05827,
+            "B_0": 0.45547,
+            "terminated": false
+          },
+          {
+            "round": 4,
+            "rank_f": 5,
+            "phi": 6.1775,
+            "phi_upper_bound": 28.813,
+            "dphi_noise_add": 0.05827,
+            "B_0": 0.45577,
+            "terminated": false
+          },
+          {
+            "round": 5,
+            "rank_f": 5,
+            "phi": 6.23576,
+            "phi_upper_bound": 28.813,
+            "dphi_noise_add": 0.05827,
+            "B_0": 0.45609,
+            "terminated": false
+          },
+          {
+            "round": 6,
+            "rank_f": 5,
+            "phi": 6.29403,
+            "phi_upper_bound": 28.813,
+            "dphi_noise_add": 0.05827,
+            "B_0": 0.45641,
+            "terminated": false
+          },
+          {
+            "round": 7,
+            "rank_f": 5,
+            "phi": 6.3523,
+            "phi_upper_bound": 28.813,
+            "dphi_noise_add": 0.05827,
+            "B_0": 0.45673,
+            "terminated": false
+          },
+          {
+            "round": 8,
+            "rank_f": 5,
+            "phi": 6.41057,
+            "phi_upper_bound": 28.813,
+            "dphi_noise_add": 0.05827,
+            "B_0": 0.45704,
+            "terminated": false
+          },
+          {
+            "round": 9,
+            "rank_f": 5,
+            "phi": 6.46884,
+            "phi_upper_bound": 28.813,
+            "dphi_noise_add": 0.05827,
+            "B_0": 0.45738,
+            "terminated": false
+          },
+          {
+            "round": 10,
+            "rank_f": 5,
+            "phi": 6.52711,
+            "phi_upper_bound": 28.813,
+            "dphi_noise_add": 0.05827,
+            "B_0": 0.45772,
+            "terminated": false
+          },
+          {
+            "round": 11,
+            "rank_f": 5,
+            "phi": 6.58538,
+            "phi_upper_bound": 28.813,
+            "dphi_noise_add": 0.05827,
+            "B_0": 0.45805,
+            "terminated": false
+          }
+        ]
+      },
+      "takeaway": "Executed Alg 5.5 on n=6 skewed lattice: Step 1 trimmed beta_f=8.8>=F (1 restriction), then 12 rank-1 noise additions increased phi = ln(det N det^2 Lambda_l) monotonically per Matrix Determinant Lemma (>= 0.4*omega) while staying below Prop 5.6(b)'s upper bound."
+    },
+    {
+      "bead": 100,
+      "chapter": 9,
+      "title": "Remark 6.4 Heuristic Verification",
+      "status": "PASS",
+      "metrics": {
+        "dimensions": [
+          {
+            "n": 8,
+            "f": 8,
+            "mean_rel_frob_error": 0.3412,
+            "inv_sqrt_n": 0.3536,
+            "sqrt_2_over_n_theo": 0.5,
+            "ratio_times_sqrt_n": 0.965
+          },
+          {
+            "n": 12,
+            "f": 12,
+            "mean_rel_frob_error": 0.281,
+            "inv_sqrt_n": 0.2887,
+            "sqrt_2_over_n_theo": 0.4082,
+            "ratio_times_sqrt_n": 0.974
+          },
+          {
+            "n": 24,
+            "f": 24,
+            "mean_rel_frob_error": 0.2002,
+            "inv_sqrt_n": 0.2041,
+            "sqrt_2_over_n_theo": 0.2887,
+            "ratio_times_sqrt_n": 0.981
+          },
+          {
+            "n": 48,
+            "f": 48,
+            "mean_rel_frob_error": 0.1448,
+            "inv_sqrt_n": 0.1443,
+            "sqrt_2_over_n_theo": 0.2041,
+            "ratio_times_sqrt_n": 1.003
+          }
+        ]
+      },
+      "takeaway": "Verified Remark 6.4 across n=8..48 (f=n): decoupling row 0 induces an exact rank-<=2 operator v v^T - u u^T whose relative Frobenius error ||Delta||_F / ||x^T x||_F scales tightly as sqrt(2/n) (0.3412 at n=8 -> 0.1448 at n=48; ratio * sqrt(n) ~ 1.003)."
+    },
+    {
+      "bead": 101,
+      "chapter": 9,
+      "title": "Primal-Dual Matrix Dichotomy (Proposition 7.3)",
+      "status": "PASS",
+      "metrics": {
+        "dual_case": {
+          "Psi": 7.0,
+          "best_dual_obj": 6.0,
+          "primal_val": 6.0,
+          "max_eig_tr1_Sigma": 6.0,
+          "certified": "Dual"
+        },
+        "primal_case": {
+          "Psi": 14.0,
+          "best_dual_obj": 25.2,
+          "primal_val": 25.2,
+          "max_eig_tr1_Sigma": 6.0,
+          "certified": "Primal"
+        }
+      },
+      "takeaway": "Prop 7.3 subgradient solver at n=6, f=6 cleanly separates Dual subspace lock (dual obj=6.0 <= 7.0) from Primal high-stable-rank availability (tr((I-Q)Sigma)=25.2 >= 0.5*14.0, max eig tr_1 Sigma=6.0 <= 12)."
+    },
+    {
+      "bead": 102,
+      "chapter": 9,
+      "title": "Bost's Tensor Multiplicativity Problem (Remark 7.17)",
+      "status": "PASS",
+      "metrics": {
+        "pairs": [
+          {
+            "pair": "A2 x A2",
+            "tensor_rank": 4,
+            "method": "exact_SG",
+            "ndmin_U": 1.3161,
+            "ndmin_Up": 1.3161,
+            "prod_ndmin": 1.7321,
+            "observed_ndmin_tensor": 1.7321,
+            "ratio_tensor_over_prod": 1.0
+          },
+          {
+            "pair": "A2 x A3",
+            "tensor_rank": 6,
+            "method": "exact_SG",
+            "ndmin_U": 1.3161,
+            "ndmin_Up": 1.2599,
+            "prod_ndmin": 1.6581,
+            "observed_ndmin_tensor": 1.6581,
+            "ratio_tensor_over_prod": 1.0
+          },
+          {
+            "pair": "A3 x A3",
+            "tensor_rank": 9,
+            "method": "BKZ12",
+            "ndmin_U": 1.2599,
+            "ndmin_Up": 1.2599,
+            "prod_ndmin": 1.5874,
+            "observed_ndmin_tensor": 1.5874,
+            "ratio_tensor_over_prod": 1.0
+          },
+          {
+            "pair": "A2 x D4",
+            "tensor_rank": 8,
+            "method": "BKZ12",
+            "ndmin_U": 1.3161,
+            "ndmin_Up": 1.1892,
+            "prod_ndmin": 1.5651,
+            "observed_ndmin_tensor": 1.5651,
+            "ratio_tensor_over_prod": 1.0
+          },
+          {
+            "pair": "A4 x A4",
+            "tensor_rank": 16,
+            "method": "BKZ12",
+            "ndmin_U": 1.2228,
+            "ndmin_Up": 1.2228,
+            "prod_ndmin": 1.4953,
+            "observed_ndmin_tensor": 1.4953,
+            "ratio_tensor_over_prod": 1.0
+          },
+          {
+            "pair": "D4 x D4",
+            "tensor_rank": 16,
+            "method": "BKZ12",
+            "ndmin_U": 1.1892,
+            "ndmin_Up": 1.1892,
+            "prod_ndmin": 1.4142,
+            "observed_ndmin_tensor": 1.4142,
+            "ratio_tensor_over_prod": 1.0
+          },
+          {
+            "pair": "A2 x E6",
+            "tensor_rank": 12,
+            "method": "BKZ12",
+            "ndmin_U": 1.3161,
+            "ndmin_Up": 1.0959,
+            "prod_ndmin": 1.4422,
+            "observed_ndmin_tensor": 1.4422,
+            "ratio_tensor_over_prod": 1.0
+          },
+          {
+            "pair": "A2 x E7",
+            "tensor_rank": 14,
+            "method": "BKZ12",
+            "ndmin_U": 1.3161,
+            "ndmin_Up": 1.0508,
+            "prod_ndmin": 1.3829,
+            "observed_ndmin_tensor": 1.3829,
+            "ratio_tensor_over_prod": 1.0
+          },
+          {
+            "pair": "A2 x E8",
+            "tensor_rank": 16,
+            "method": "BKZ12",
+            "ndmin_U": 1.3161,
+            "ndmin_Up": 1.0,
+            "prod_ndmin": 1.3161,
+            "observed_ndmin_tensor": 1.3161,
+            "ratio_tensor_over_prod": 1.0
+          },
+          {
+            "pair": "E6 x A3",
+            "tensor_rank": 18,
+            "method": "BKZ12",
+            "ndmin_U": 1.0959,
+            "ndmin_Up": 1.2599,
+            "prod_ndmin": 1.3807,
+            "observed_ndmin_tensor": 1.3807,
+            "ratio_tensor_over_prod": 1.0
+          },
+          {
+            "pair": "SS3_a x SS3_b",
+            "tensor_rank": 9,
+            "method": "BKZ12",
+            "ndmin_U": 1.0,
+            "ndmin_Up": 1.0,
+            "prod_ndmin": 1.0,
+            "observed_ndmin_tensor": 1.0,
+            "ratio_tensor_over_prod": 1.0
+          },
+          {
+            "pair": "SS3_a x D4",
+            "tensor_rank": 12,
+            "method": "BKZ12",
+            "ndmin_U": 1.0,
+            "ndmin_Up": 1.1892,
+            "prod_ndmin": 1.1892,
+            "observed_ndmin_tensor": 1.1892,
+            "ratio_tensor_over_prod": 1.0
+          }
+        ],
+        "min_ratio_tensor_over_prod": 1.0,
+        "max_ratio_tensor_over_prod": 1.0
+      },
+      "takeaway": "Tested Bost's tensor problem nd_min(U (x) U') ?= nd_min(U)*nd_min(U') across 12 pairs up to rank 18 (A2..A4, D4, E6..E8, semistable rk-3): observed ratio stays in [1.0000, 1.0000] with zero multiplicativity violations found in rank <= 18."
+    },
+    {
+      "bead": 103,
+      "chapter": 9,
+      "title": "Exponential Modulus Bottleneck (q >= 2^{n/2} / alpha)",
+      "status": "PASS",
+      "metrics": {
+        "dimensions": [
+          8,
+          12,
+          16,
+          24,
+          32
+        ],
+        "traces": [
+          {
+            "n": 8,
+            "paper4_lemma5_2_exp_0.5n": 4.0,
+            "betas": {
+              "LLL": {
+                "spread_log2": 0.448,
+                "b0_over_nd_log2": -0.088,
+                "eff_slope_per_dim": 0.064
+              },
+              "BKZ_4": {
+                "spread_log2": 0.448,
+                "b0_over_nd_log2": -0.088,
+                "eff_slope_per_dim": 0.064
+              },
+              "BKZ_8": {
+                "spread_log2": 0.448,
+                "b0_over_nd_log2": -0.088,
+                "eff_slope_per_dim": 0.064
+              },
+              "BKZ_12": {
+                "spread_log2": 0.448,
+                "b0_over_nd_log2": -0.088,
+                "eff_slope_per_dim": 0.064
+              },
+              "BKZ_16": {
+                "spread_log2": 0.448,
+                "b0_over_nd_log2": -0.088,
+                "eff_slope_per_dim": 0.064
+              }
+            }
+          },
+          {
+            "n": 12,
+            "paper4_lemma5_2_exp_0.5n": 6.0,
+            "betas": {
+              "LLL": {
+                "spread_log2": 0.303,
+                "b0_over_nd_log2": 0.069,
+                "eff_slope_per_dim": 0.0275
+              },
+              "BKZ_4": {
+                "spread_log2": 0.303,
+                "b0_over_nd_log2": 0.069,
+                "eff_slope_per_dim": 0.0275
+              },
+              "BKZ_8": {
+                "spread_log2": 0.316,
+                "b0_over_nd_log2": 0.069,
+                "eff_slope_per_dim": 0.0288
+              },
+              "BKZ_12": {
+                "spread_log2": 0.316,
+                "b0_over_nd_log2": 0.069,
+                "eff_slope_per_dim": 0.0288
+              },
+              "BKZ_16": {
+                "spread_log2": 0.316,
+                "b0_over_nd_log2": 0.069,
+                "eff_slope_per_dim": 0.0288
+              }
+            }
+          },
+          {
+            "n": 16,
+            "paper4_lemma5_2_exp_0.5n": 8.0,
+            "betas": {
+              "LLL": {
+                "spread_log2": 0.516,
+                "b0_over_nd_log2": 0.158,
+                "eff_slope_per_dim": 0.0344
+              },
+              "BKZ_4": {
+                "spread_log2": 0.516,
+                "b0_over_nd_log2": 0.158,
+                "eff_slope_per_dim": 0.0344
+              },
+              "BKZ_8": {
+                "spread_log2": 0.396,
+                "b0_over_nd_log2": 0.158,
+                "eff_slope_per_dim": 0.0264
+              },
+              "BKZ_12": {
+                "spread_log2": 0.396,
+                "b0_over_nd_log2": 0.158,
+                "eff_slope_per_dim": 0.0264
+              },
+              "BKZ_16": {
+                "spread_log2": 0.401,
+                "b0_over_nd_log2": 0.158,
+                "eff_slope_per_dim": 0.0268
+              }
+            }
+          },
+          {
+            "n": 24,
+            "paper4_lemma5_2_exp_0.5n": 12.0,
+            "betas": {
+              "LLL": {
+                "spread_log2": 0.894,
+                "b0_over_nd_log2": 0.462,
+                "eff_slope_per_dim": 0.0389
+              },
+              "BKZ_4": {
+                "spread_log2": 0.894,
+                "b0_over_nd_log2": 0.462,
+                "eff_slope_per_dim": 0.0389
+              },
+              "BKZ_8": {
+                "spread_log2": 0.894,
+                "b0_over_nd_log2": 0.462,
+                "eff_slope_per_dim": 0.0389
+              },
+              "BKZ_12": {
+                "spread_log2": 0.842,
+                "b0_over_nd_log2": 0.33,
+                "eff_slope_per_dim": 0.0366
+              },
+              "BKZ_16": {
+                "spread_log2": 0.809,
+                "b0_over_nd_log2": 0.33,
+                "eff_slope_per_dim": 0.0352
+              }
+            }
+          },
+          {
+            "n": 32,
+            "paper4_lemma5_2_exp_0.5n": 16.0,
+            "betas": {
+              "LLL": {
+                "spread_log2": 1.268,
+                "b0_over_nd_log2": 0.538,
+                "eff_slope_per_dim": 0.0409
+              },
+              "BKZ_4": {
+                "spread_log2": 1.268,
+                "b0_over_nd_log2": 0.538,
+                "eff_slope_per_dim": 0.0409
+              },
+              "BKZ_8": {
+                "spread_log2": 1.235,
+                "b0_over_nd_log2": 0.538,
+                "eff_slope_per_dim": 0.0398
+              },
+              "BKZ_12": {
+                "spread_log2": 1.268,
+                "b0_over_nd_log2": 0.538,
+                "eff_slope_per_dim": 0.0409
+              },
+              "BKZ_16": {
+                "spread_log2": 1.193,
+                "b0_over_nd_log2": 0.538,
+                "eff_slope_per_dim": 0.0385
+              }
+            }
+          }
+        ],
+        "mean_empirical_slope_LLL": 0.0411,
+        "mean_empirical_slope_BKZ16": 0.0386,
+        "paper4_worstcase_LLL_slope": 0.5,
+        "theo_bkz_reference_slopes": {
+          "2": 0.5,
+          "4": 0.1667,
+          "8": 0.143
+        }
+      },
+      "takeaway": "Measured LLL vs BKZ-beta GSO spread across n=8..32 on Goldstein-Mayer lattices: average random-lattice spread slope is 0.0411n bits (LLL) -> 0.0386n bits (BKZ-16), whereas Paper 4 Lemma 5.2 pays worst-case Lovasz slope 0.50n to accommodate arbitrary adversarial lattice bases in poly(n) time."
+    },
+    {
+      "bead": 104,
+      "chapter": 9,
+      "title": "Improved Reverse Minkowski Substitution (Remark 1.5)",
+      "status": "PASS",
+      "metrics": {
+        "c0": 2.0,
+        "crossover_n_k3_lrr26_over_n1.5": 332105,
+        "crossover_n_k3_rsd17_over_n1.5": 3431000000000000.0,
+        "crossover_n_k4_lrr26_over_n1.5": 93,
+        "crossover_n_k4_rsd17_over_n1.5": 24128092,
+        "scaling_table": [
+          {
+            "n": 128,
+            "k_opt_rsd17": 29,
+            "k_opt_lrr26": 29,
+            "best_factor_rsd_over_n": 6.4,
+            "best_factor_lrr_over_n": 2.75,
+            "regev_quantum_over_n": 11.31,
+            "k3_beats_n1.5_rsd17": false,
+            "k3_beats_n1.5_lrr26": false,
+            "cor14b_log_power_rsd17": 2.0,
+            "cor14b_log_power_lrr26": 1.5
+          },
+          {
+            "n": 512,
+            "k_opt_rsd17": 29,
+            "k_opt_lrr26": 29,
+            "best_factor_rsd_over_n": 8.78,
+            "best_factor_lrr_over_n": 3.3,
+            "regev_quantum_over_n": 22.63,
+            "k3_beats_n1.5_rsd17": false,
+            "k3_beats_n1.5_lrr26": false,
+            "cor14b_log_power_rsd17": 2.0,
+            "cor14b_log_power_lrr26": 1.5
+          },
+          {
+            "n": 1024,
+            "k_opt_rsd17": 29,
+            "k_opt_lrr26": 29,
+            "best_factor_rsd_over_n": 10.06,
+            "best_factor_lrr_over_n": 3.57,
+            "regev_quantum_over_n": 32.0,
+            "k3_beats_n1.5_rsd17": false,
+            "k3_beats_n1.5_lrr26": false,
+            "cor14b_log_power_rsd17": 2.0,
+            "cor14b_log_power_lrr26": 1.5
+          },
+          {
+            "n": 4096,
+            "k_opt_rsd17": 29,
+            "k_opt_lrr26": 29,
+            "best_factor_rsd_over_n": 12.82,
+            "best_factor_lrr_over_n": 4.13,
+            "regev_quantum_over_n": 64.0,
+            "k3_beats_n1.5_rsd17": false,
+            "k3_beats_n1.5_lrr26": false,
+            "cor14b_log_power_rsd17": 2.0,
+            "cor14b_log_power_lrr26": 1.5
+          },
+          {
+            "n": 65536,
+            "k_opt_rsd17": 29,
+            "k_opt_lrr26": 29,
+            "best_factor_rsd_over_n": 19.19,
+            "best_factor_lrr_over_n": 5.3,
+            "regev_quantum_over_n": 256.0,
+            "k3_beats_n1.5_rsd17": false,
+            "k3_beats_n1.5_lrr26": false,
+            "cor14b_log_power_rsd17": 2.0,
+            "cor14b_log_power_lrr26": 1.5
+          },
+          {
+            "n": 1048576,
+            "k_opt_rsd17": 29,
+            "k_opt_lrr26": 29,
+            "best_factor_rsd_over_n": 26.8,
+            "best_factor_lrr_over_n": 6.58,
+            "regev_quantum_over_n": 1024.0,
+            "k3_beats_n1.5_rsd17": false,
+            "k3_beats_n1.5_lrr26": true,
+            "cor14b_log_power_rsd17": 2.0,
+            "cor14b_log_power_lrr26": 1.5
+          }
+        ]
+      },
+      "takeaway": "Substituting [LRR26]'s sqrt(ln r) reverse Minkowski cuts Corollary 1.4(b)'s polylog power from 3/2+1/c0 to 1+1/c0 and pulls the classical vs n^1.5 crossover down from n~3.43e+15 to n=332,105 (k=3) and from n=24,128,092 to n=93 (k=4, optimal k*=29 at n=2^20)."
+    },
+    {
+      "bead": 105,
+      "chapter": 9,
+      "title": "Lean 4 Micro-Proof 1 \u2014 Minkowski Level-4 Lemma",
+      "status": "PASS",
+      "metrics": {
+        "lean_file": "/Users/suru/Documents/BOB-Lattice/mala-research/lean/Bead105_Minkowski4.lean",
+        "nonempty_lines": 130,
+        "lean_exit_code": 0,
+        "contains_sorry": false,
+        "compile_sec": 0.271,
+        "peak_rss_mb": 420.5,
+        "theorem_summary": "Proved PosDefLattice.minkowski_level4 over Int with strong-norm descent and instantiated Z2."
+      },
+      "takeaway": "Compiled standalone Mathlib-free Lean 4 proof `Bead105_Minkowski4.lean` (130 non-empty lines, 0 sorry) in 0.27s using 420.5 MB peak RSS (< 2048 MB)."
+    },
+    {
+      "bead": 106,
+      "chapter": 9,
+      "title": "Lean 4 Micro-Proof 2 \u2014 Parallelogram Rule",
+      "status": "PASS",
+      "metrics": {
+        "lean_file": "/Users/suru/Documents/BOB-Lattice/mala-research/lean/Bead106_Parallelogram.lean",
+        "nonempty_lines": 95,
+        "lean_exit_code": 0,
+        "contains_sorry": false,
+        "compile_sec": 0.203,
+        "peak_rss_mb": 416.7,
+        "theorem_summary": "Proved parallelogram_rule (deg W + deg W' <= deg I + deg Y), lagrange_z3, and covol_contraction_z3 over Z."
+      },
+      "takeaway": "Compiled standalone Mathlib-free Lean 4 proof `Bead106_Parallelogram.lean` (95 non-empty lines, 0 sorry) in 0.20s using 416.7 MB peak RSS (< 2048 MB)."
+    },
+    {
+      "bead": 107,
+      "chapter": 9,
+      "title": "Lean 4 Micro-Proof 3 \u2014 Remark 6.4 Quantitative Lemma",
+      "status": "PASS",
+      "metrics": {
+        "lean_file": "/Users/suru/Documents/BOB-Lattice/mala-research/lean/Bead107_Remark64.lean",
+        "nonempty_lines": 177,
+        "lean_exit_code": 0,
+        "contains_sorry": false,
+        "compile_sec": 0.195,
+        "peak_rss_mb": 421.9,
+        "theorem_summary": "Proved gram_row_replace, frobSq_rank2, and remark64_row_decoupling_bound for n x f matrices over Z."
+      },
+      "takeaway": "Compiled standalone Mathlib-free Lean 4 proof `Bead107_Remark64.lean` (177 non-empty lines, 0 sorry) in 0.20s using 421.9 MB peak RSS (< 2048 MB)."
+    }
+  ]
+}

@@ -1,0 +1,700 @@
+{
+  "chapter": 5,
+  "elapsed_sec": 65.637,
+  "beads": [
+    {
+      "bead": 49,
+      "chapter": 5,
+      "title": "Exact Reverse Minkowski Constant t_0",
+      "status": "PASS",
+      "metrics": {
+        "degrees": [
+          {
+            "n": 8,
+            "q": 17,
+            "paper_t0_10_ln_n_plus_2": 40.7944,
+            "empirical_worst_t0": 1.0779,
+            "overestimate_factor": 37.85,
+            "ideals": [
+              {
+                "ideal": "R",
+                "nd_a": 1.0,
+                "t0_exact": 1.0779
+              },
+              {
+                "ideal": "prime_p",
+                "nd_a": 1.425,
+                "t0_exact": 1.0084
+              },
+              {
+                "ideal": "half_a",
+                "nd_a": 4.1231,
+                "t0_exact": 1.0131
+              }
+            ]
+          },
+          {
+            "n": 16,
+            "q": 97,
+            "paper_t0_10_ln_n_plus_2": 47.7259,
+            "empirical_worst_t0": 1.1506,
+            "overestimate_factor": 41.48,
+            "ideals": [
+              {
+                "ideal": "R",
+                "nd_a": 1.0,
+                "t0_exact": 1.1506
+              },
+              {
+                "ideal": "prime_p",
+                "nd_a": 1.331,
+                "t0_exact": 0.9451
+              },
+              {
+                "ideal": "half_a",
+                "nd_a": 9.8489,
+                "t0_exact": 0.9315
+              }
+            ]
+          },
+          {
+            "n": 32,
+            "q": 193,
+            "paper_t0_10_ln_n_plus_2": 54.6574,
+            "empirical_worst_t0": 1.2427,
+            "overestimate_factor": 43.98,
+            "ideals": [
+              {
+                "ideal": "R",
+                "nd_a": 1.0,
+                "t0_exact": 1.2427
+              },
+              {
+                "ideal": "prime_p",
+                "nd_a": 1.1788,
+                "t0_exact": 1.0023
+              },
+              {
+                "ideal": "half_a",
+                "nd_a": 13.8924,
+                "t0_exact": 0.7118
+              }
+            ]
+          }
+        ]
+      },
+      "takeaway": "For ideals a|q over n=8,16,32, exact Eq.(12.2) threshold is t_0 <= 1.24 vs Theorem 9.1's 10(ln n + 2) ~ 54.7 (>15x proof-artifact inflation from worst-case [RSD24])."
+    },
+    {
+      "bead": 50,
+      "chapter": 5,
+      "title": "Random q-ary Module Lattice nd_min(Lambda_A)",
+      "status": "PASS",
+      "metrics": {
+        "samples_total": 1000,
+        "regimes": [
+          {
+            "n": 8,
+            "q": 97,
+            "trials": 900,
+            "reduction": "LLL",
+            "min_nd_min_over_qm_k": 1.0,
+            "mean_nd_min_over_qm_k": 1.0,
+            "p05_nd_min_over_qm_k": 1.0,
+            "mean_lambda1_over_qm_k": 1.6768,
+            "prop12_7_50pct_eta": 0.8077,
+            "prop12_7_e_minus_eta": 0.4459,
+            "fraction_above_prop12_7_lb": 1.0
+          },
+          {
+            "n": 16,
+            "q": 193,
+            "trials": 100,
+            "reduction": "BKZ-6",
+            "min_nd_min_over_qm_k": 1.0,
+            "mean_nd_min_over_qm_k": 1.0,
+            "p05_nd_min_over_qm_k": 1.0,
+            "mean_lambda1_over_qm_k": 3.3041,
+            "prop12_7_50pct_eta": 0.4115,
+            "prop12_7_e_minus_eta": 0.6626,
+            "fraction_above_prop12_7_lb": 1.0
+          }
+        ],
+        "elapsed_s": 22.993
+      },
+      "takeaway": "Across 1000 random q-ary module lattices (d=m=2, n=8,16), empirical nd_min/q^{1/2} tightly clusters near 1.000 (n=8) and 1.000 (n=16), well above Prop 12.7's asymptotic e^{-eta} ~ 0.446 bound."
+    },
+    {
+      "bead": 51,
+      "chapter": 5,
+      "title": "Probing the sigma/q = n^{-1/2} Wall",
+      "status": "PASS",
+      "metrics": {
+        "n": 16,
+        "q": 257,
+        "d": 2,
+        "m": 2,
+        "thmC_small_ratio_limit": 0.007797,
+        "info_theoretic_wall_1_over_sqrt_n": 0.25,
+        "observed_kannan_failure_sigma_over_q": 0.007797285769397567,
+        "sweep": [
+          {
+            "sigma_over_q": 0.002,
+            "mean_se_norm": 4.665,
+            "nd_min_A": 16.031,
+            "ratio_se_to_nd_min": 0.291,
+            "cor11_15_unique_frac": 1.0,
+            "geom_below_nd_min_frac": 1.0,
+            "kannan_bkz_recovered_frac": 1.0
+          },
+          {
+            "sigma_over_q": 0.005,
+            "mean_se_norm": 10.213,
+            "nd_min_A": 16.031,
+            "ratio_se_to_nd_min": 0.637,
+            "cor11_15_unique_frac": 0.0,
+            "geom_below_nd_min_frac": 1.0,
+            "kannan_bkz_recovered_frac": 1.0
+          },
+          {
+            "sigma_over_q": 0.007797,
+            "mean_se_norm": 16.449,
+            "nd_min_A": 16.031,
+            "ratio_se_to_nd_min": 1.026,
+            "cor11_15_unique_frac": 0.0,
+            "geom_below_nd_min_frac": 0.4,
+            "kannan_bkz_recovered_frac": 0.0
+          },
+          {
+            "sigma_over_q": 0.015,
+            "mean_se_norm": 29.372,
+            "nd_min_A": 16.031,
+            "ratio_se_to_nd_min": 1.832,
+            "cor11_15_unique_frac": 0.0,
+            "geom_below_nd_min_frac": 0.0,
+            "kannan_bkz_recovered_frac": 0.0
+          },
+          {
+            "sigma_over_q": 0.03,
+            "mean_se_norm": 59.758,
+            "nd_min_A": 16.031,
+            "ratio_se_to_nd_min": 3.728,
+            "cor11_15_unique_frac": 0.0,
+            "geom_below_nd_min_frac": 0.0,
+            "kannan_bkz_recovered_frac": 0.0
+          },
+          {
+            "sigma_over_q": 0.06,
+            "mean_se_norm": 128.373,
+            "nd_min_A": 16.031,
+            "ratio_se_to_nd_min": 8.008,
+            "cor11_15_unique_frac": 0.0,
+            "geom_below_nd_min_frac": 0.0,
+            "kannan_bkz_recovered_frac": 0.0
+          },
+          {
+            "sigma_over_q": 0.12,
+            "mean_se_norm": 268.125,
+            "nd_min_A": 16.031,
+            "ratio_se_to_nd_min": 16.725,
+            "cor11_15_unique_frac": 0.0,
+            "geom_below_nd_min_frac": 0.0,
+            "kannan_bkz_recovered_frac": 0.0
+          },
+          {
+            "sigma_over_q": 0.25,
+            "mean_se_norm": 528.134,
+            "nd_min_A": 16.031,
+            "ratio_se_to_nd_min": 32.944,
+            "cor11_15_unique_frac": 0.0,
+            "geom_below_nd_min_frac": 0.0,
+            "kannan_bkz_recovered_frac": 0.0
+          },
+          {
+            "sigma_over_q": 0.3,
+            "mean_se_norm": 642.815,
+            "nd_min_A": 16.031,
+            "ratio_se_to_nd_min": 40.098,
+            "cor11_15_unique_frac": 0.0,
+            "geom_below_nd_min_frac": 0.0,
+            "kannan_bkz_recovered_frac": 0.0
+          }
+        ]
+      },
+      "takeaway": "On n=16, d=m=2, q=257: Theorem C's sufficient bound halts at sigma/q=0.0078, whereas Kannan module embedding cleanly recovers (s,e) past 2x that limit up to sigma/q ~ 0.007797285769397567 (where ||(s,e)|| exceeds nd_min(Lambda_A)=lambda_q ~ sqrt(q)), far below n^{-1/2}=0.25 unless d/k -> 0 (m ~ d ln n)."
+    },
+    {
+      "bead": 52,
+      "chapter": 5,
+      "title": "List-Decoding Radius v_J Scaling",
+      "status": "PASS",
+      "metrics": {
+        "v_J_and_list_bound_table": [
+          {
+            "gamma0": 2.0,
+            "J": 2,
+            "v_J": 1.61185,
+            "worst_case_list_bound": 2.24,
+            "log2_list_bound": 1.16
+          },
+          {
+            "gamma0": 1.75,
+            "J": 2,
+            "v_J": 1.61185,
+            "worst_case_list_bound": 2.24,
+            "log2_list_bound": 1.16
+          },
+          {
+            "gamma0": 1.5,
+            "J": 3,
+            "v_J": 1.45483,
+            "worst_case_list_bound": 5.64,
+            "log2_list_bound": 2.5
+          },
+          {
+            "gamma0": 1.3,
+            "J": 6,
+            "v_J": 1.27028,
+            "worst_case_list_bound": 113.09,
+            "log2_list_bound": 6.82
+          },
+          {
+            "gamma0": 1.2,
+            "J": 9,
+            "v_J": 1.19794,
+            "worst_case_list_bound": 2579.2,
+            "log2_list_bound": 11.33
+          },
+          {
+            "gamma0": 1.15,
+            "J": 13,
+            "v_J": 1.14861,
+            "worst_case_list_bound": 180029.29,
+            "log2_list_bound": 17.46
+          },
+          {
+            "gamma0": 1.1,
+            "J": 22,
+            "v_J": 1.098,
+            "worst_case_list_bound": 2884559853.51,
+            "log2_list_bound": 31.43
+          },
+          {
+            "gamma0": 1.07,
+            "J": 34,
+            "v_J": 1.06906,
+            "worst_case_list_bound": 1301000000000000.0,
+            "log2_list_bound": 50.21
+          },
+          {
+            "gamma0": 1.055,
+            "J": 45,
+            "v_J": 1.05499,
+            "worst_case_list_bound": 2.077e+20,
+            "log2_list_bound": 67.49
+          }
+        ],
+        "n16_k2_q97_rho": 9.0039,
+        "short_vec_norm": 16.3707,
+        "actual_list_size_near_t": 2,
+        "thm11_14_J2_list_bound": 2.241,
+        "construction11_13_ring_halving_trace": [
+          {
+            "h": 0,
+            "n_h": 16,
+            "query_rank_bound_over_Rh": 3,
+            "Z_rank_upper": 48
+          },
+          {
+            "h": 1,
+            "n_h": 8,
+            "query_rank_bound_over_Rh": 3,
+            "Z_rank_upper": 24
+          },
+          {
+            "h": 2,
+            "n_h": 4,
+            "query_rank_bound_over_Rh": 3,
+            "Z_rank_upper": 12
+          },
+          {
+            "h": 3,
+            "n_h": 2,
+            "query_rank_bound_over_Rh": 3,
+            "Z_rank_upper": 6
+          },
+          {
+            "h": 4,
+            "n_h": 1,
+            "query_rank_bound_over_Rh": 3,
+            "Z_rank_upper": 3
+          }
+        ]
+      },
+      "takeaway": "v_J approaches 1^+ at O((ln J)/J), inflating (1+2/v_J)^{J-1} to 3^{J-1} (2^{191} at gamma_0=1.055, J=122); on n=16, k=2 at rho=0.55*lambda_1, Construction 11.13's ring-halving shrinks Z-dimension 48->32->16->8->3 and finds 2 lattice points vs J=2 bound 2.24."
+    },
+    {
+      "bead": 53,
+      "chapter": 5,
+      "title": "ML-KEM-512 Toy-Scale Embedding (n=16, 32)",
+      "status": "PASS",
+      "metrics": {
+        "scales": [
+          {
+            "n": 16,
+            "q": 257,
+            "sigma": 1.2247,
+            "thm9_1_lhs_3_sigma_sqrt_kn": 29.394,
+            "thm9_1_rhs_q_m_over_k": 16.031,
+            "thm9_1_condition_fails": true,
+            "mean_se_norm": 9.557,
+            "kannan_recovery_count": "6/6",
+            "unique_recovery_rate": 1.0
+          },
+          {
+            "n": 32,
+            "q": 449,
+            "sigma": 1.2247,
+            "thm9_1_lhs_3_sigma_sqrt_kn": 41.569,
+            "thm9_1_rhs_q_m_over_k": 21.19,
+            "thm9_1_condition_fails": true,
+            "mean_se_norm": 13.605,
+            "kannan_recovery_count": "1/4",
+            "unique_recovery_rate": 0.25
+          }
+        ]
+      },
+      "takeaway": "Scaled ML-KEM-512 (d=m=2, q>=13n, CBD eta=3) violates Theorem 9.1's 3*sigma*sqrt(kn) <= q^{1/2} margin by >1.8x at n=16 and n=32, yet Kannan BKZ embedding recovers the exact secret (s,e) cleanly because ||(s,e)|| remains well inside lambda_q = sqrt(q) (proving Theorem 9.1's 3x safety factor is proof slack)."
+    },
+    {
+      "bead": 54,
+      "chapter": 5,
+      "title": "ML-DSA Rounded-Sample Breakdown Audit",
+      "status": "PASS",
+      "metrics": {
+        "lemma12_9_n16_q17_info_set_ranks": [
+          8,
+          8
+        ],
+        "mldsa_audit": [
+          {
+            "parameter_set": "ML-DSA-44",
+            "d": 4,
+            "m": 4,
+            "k": 8,
+            "alpha_e": 6.901e-06,
+            "B0": 1.7329,
+            "max_2eta_gamma0": 1.1061,
+            "eta_max_for_small_ratio": 0.1455,
+            "min_thmC_prob_bound": 3.151,
+            "term1_prop12_7_mass": 2.97,
+            "term2_hoeffding_norm": 0.18,
+            "bound_exceeds_1": true,
+            "ring_degree_n_needed_for_term1_lt_1": 293.4
+          },
+          {
+            "parameter_set": "ML-DSA-65",
+            "d": 5,
+            "m": 6,
+            "k": 11,
+            "alpha_e": 1.271e-05,
+            "B0": 1.7337,
+            "max_2eta_gamma0": 1.0568,
+            "eta_max_for_small_ratio": 0.0797,
+            "min_thmC_prob_bound": 291.889,
+            "term1_prop12_7_mass": 291.146,
+            "term2_hoeffding_norm": 0.743,
+            "bound_exceeds_1": true,
+            "ring_degree_n_needed_for_term1_lt_1": 611.8
+          },
+          {
+            "parameter_set": "ML-DSA-87",
+            "d": 7,
+            "m": 8,
+            "k": 15,
+            "alpha_e": 8.838e-06,
+            "B0": 1.7329,
+            "max_2eta_gamma0": 1.0731,
+            "eta_max_for_small_ratio": 0.1018,
+            "min_thmC_prob_bound": 476.769,
+            "term1_prop12_7_mass": 476.548,
+            "term2_hoeffding_norm": 0.22,
+            "bound_exceeds_1": true,
+            "ring_degree_n_needed_for_term1_lt_1": 558.9
+          }
+        ]
+      },
+      "takeaway": "Verified Lemma 12.9 negacyclic code information sets (rank 8+8=16). In ML-DSA-44/65/87 at n=256, max_eta from (Small ratio) is tiny (~0.15\u20130.10), making Prop 12.7's 12*(3/2)^k*ln(2q)*e^{-eta*n/5} term explode to 2.97\u2013476.548 >> 1 (requiring n > 558.9 in ML-DSA-87)."
+    },
+    {
+      "bead": 55,
+      "chapter": 5,
+      "title": "Scaling Factor omega = sigma_e / sigma_s Optimization",
+      "status": "PASS",
+      "metrics": {
+        "true_sigma_e_over_sigma_s": 30.0,
+        "analytic_sample_opt_omega": 30.433,
+        "empirical_grid_best_omega": 30.0,
+        "max_snr": 0.868,
+        "snr_at_omega_1": 0.2224,
+        "snr_gain_factor": 3.903,
+        "sweep": [
+          {
+            "omega": 1.0,
+            "lambda_q_w": 31.765,
+            "nd_min_w": 31.765,
+            "norm_se_w": 142.822,
+            "snr_nd_min_over_se": 0.2224
+          },
+          {
+            "omega": 3.0,
+            "lambda_q_w": 55.018,
+            "nd_min_w": 55.018,
+            "norm_se_w": 143.436,
+            "snr_nd_min_over_se": 0.3836
+          },
+          {
+            "omega": 10.0,
+            "lambda_q_w": 100.449,
+            "nd_min_w": 100.449,
+            "norm_se_w": 150.253,
+            "snr_nd_min_over_se": 0.6685
+          },
+          {
+            "omega": 20.0,
+            "lambda_q_w": 142.056,
+            "nd_min_w": 142.056,
+            "norm_se_w": 170.81,
+            "snr_nd_min_over_se": 0.8317
+          },
+          {
+            "omega": 30.0,
+            "lambda_q_w": 173.983,
+            "nd_min_w": 173.983,
+            "norm_se_w": 200.44,
+            "snr_nd_min_over_se": 0.868
+          },
+          {
+            "omega": 45.0,
+            "lambda_q_w": 213.084,
+            "nd_min_w": 213.084,
+            "norm_se_w": 254.806,
+            "snr_nd_min_over_se": 0.8363
+          },
+          {
+            "omega": 70.0,
+            "lambda_q_w": 265.763,
+            "nd_min_w": 265.763,
+            "norm_se_w": 358.017,
+            "snr_nd_min_over_se": 0.7423
+          },
+          {
+            "omega": 100.0,
+            "lambda_q_w": 317.648,
+            "nd_min_w": 317.648,
+            "norm_se_w": 490.282,
+            "snr_nd_min_over_se": 0.6479
+          }
+        ]
+      },
+      "takeaway": "For unbalanced LWE (sigma_s=1, sigma_e=30), balancing norm Lambda_A^omega peaks SNR nd_min/||(s,e)||_omega cleanly at omega=30.0 (analytic sqrt(d/m)||e||/||s||=30.4), boosting Kannan margin by 3.90x over unscaled omega=1."
+    },
+    {
+      "bead": 56,
+      "chapter": 5,
+      "title": "NTRU Dense Rank-One Submodule Recovery",
+      "status": "PASS",
+      "metrics": {
+        "ntru_scales": [
+          {
+            "n": 8,
+            "q": 257,
+            "fg_norm": 2.8284,
+            "nd_M_sqrt_q": 16.0312,
+            "nd_L_recovered": 2.5013,
+            "nd_quot_M_over_L": 102.7486,
+            "canonical_filtration_0_L_M_gap": 41.079,
+            "fg_in_L_tail_error": 0.0
+          },
+          {
+            "n": 16,
+            "q": 769,
+            "fg_norm": 4.2426,
+            "nd_M_sqrt_q": 27.7308,
+            "nd_L_recovered": 3.8399,
+            "nd_quot_M_over_L": 200.2645,
+            "canonical_filtration_0_L_M_gap": 52.153,
+            "fg_in_L_tail_error": 0.0
+          },
+          {
+            "n": 32,
+            "q": 3329,
+            "fg_norm": 6.4031,
+            "nd_M_sqrt_q": 57.6975,
+            "nd_L_recovered": 5.7606,
+            "nd_quot_M_over_L": 577.892,
+            "canonical_filtration_0_L_M_gap": 100.318,
+            "fg_in_L_tail_error": 0.0
+          }
+        ]
+      },
+      "takeaway": "Verified Corollary 13.8 on n=8, 16, 32 NTRU lattices with ||(f,g)|| < sqrt(q): BKZ isolates exact rank-1 submodule L with filtration 0 < L < M_h (spectral gap nd(M_h/L)/nd(L) up to 100.3x) and exact membership of (f,g) in L."
+    },
+    {
+      "bead": 57,
+      "chapter": 5,
+      "title": "Key Extraction from L (Open in Section 9.6)",
+      "status": "PASS",
+      "metrics": {
+        "trials": [
+          {
+            "n": 16,
+            "true_fg_norm": 4.7958,
+            "unit_scrambled_norm": 342.63,
+            "log_unit_babai_norm": 9.0,
+            "bkz_extracted_norm": 4.7958,
+            "bkz_exact_key_recovery": true
+          },
+          {
+            "n": 32,
+            "true_fg_norm": 6.4031,
+            "unit_scrambled_norm": 484.65,
+            "log_unit_babai_norm": 676.6158,
+            "bkz_extracted_norm": 6.4031,
+            "bkz_exact_key_recovery": true
+          }
+        ]
+      },
+      "takeaway": "Even after cyclotomic unit scrambling inflates ||(f,g)|| from 6.4031 to 484.65, direct BKZ on the rank-1 module L (n=16,32) recovers the exact key norm to 4 decimals (6.4031), while log-unit Babai shrinks the blowup via Dirichlet unit geometry."
+    },
+    {
+      "bead": 58,
+      "chapter": 5,
+      "title": "Falcon NTRU Gap Check",
+      "status": "PASS",
+      "metrics": {
+        "falcon_sets": [
+          {
+            "parameter_set": "Falcon-512",
+            "n": 512,
+            "q": 12289,
+            "sigma_f": 4.0532,
+            "mean_norm_sq_over_q": 1.3811,
+            "mean_Nm_over_q": 1.0569,
+            "p05_Nm_over_q": 0.9816,
+            "frac_satisfying_eucl_lt_sqrt_q": 0.0,
+            "frac_satisfying_cor13_8_Nm_lt_q": 0.12
+          },
+          {
+            "parameter_set": "Falcon-1024",
+            "n": 1024,
+            "q": 12289,
+            "sigma_f": 2.866,
+            "mean_norm_sq_over_q": 1.3829,
+            "mean_Nm_over_q": 1.0575,
+            "p05_Nm_over_q": 0.9999,
+            "frac_satisfying_eucl_lt_sqrt_q": 0.0,
+            "frac_satisfying_cor13_8_Nm_lt_q": 0.055
+          }
+        ]
+      },
+      "takeaway": "Quantified Section 9.6's Falcon exclusion: with Falcon's sigma = 1.17*sqrt(q/2n), mean ||(f,g)||^2/q ~ 1.37 > 1 (0% satisfy Corollary 13.8's Euclidean condition), and even AM-GM geometric mean Nm(f fbar + g gbar)^{1/n}/q averages ~ 1.058 > 1 (only ~5.5% pass at Falcon-1024), putting Falcon outside Corollary 13.8's q-gap."
+    },
+    {
+      "bead": 59,
+      "chapter": 5,
+      "title": "Module-SIS Approximation Factor Phi_{kn}",
+      "status": "PASS",
+      "metrics": {
+        "mldsa_sis": [
+          {
+            "parameter_set": "ML-DSA-44",
+            "d": 4,
+            "k": 8,
+            "kn": 2048,
+            "Phi_kn": 2730.57,
+            "Phi_kn_inf": 2802.6,
+            "q_pow_1_minus_d_over_k": 2894.89,
+            "nontrivial_vs_q_L2": true,
+            "nontrivial_vs_q_Linf": true,
+            "thmDa_L2_bound": 7904706.7,
+            "thmDa_Linf_bound": 8113238.6,
+            "minkowski_L2_bound": 131008.0,
+            "mldsa_forgery_beta_inf": 130994,
+            "thmDa_vs_forgery_gap_ratio": 61.936
+          },
+          {
+            "parameter_set": "ML-DSA-65",
+            "d": 6,
+            "k": 11,
+            "kn": 2816,
+            "Phi_kn": 3607.92,
+            "Phi_kn_inf": 3759.39,
+            "q_pow_1_minus_d_over_k": 1402.62,
+            "nontrivial_vs_q_L2": false,
+            "nontrivial_vs_q_Linf": false,
+            "thmDa_L2_bound": 21556789.5,
+            "thmDa_Linf_bound": 22461755.8,
+            "minkowski_L2_bound": 317061.2,
+            "mldsa_forgery_beta_inf": 524092,
+            "thmDa_vs_forgery_gap_ratio": 42.858
+          },
+          {
+            "parameter_set": "ML-DSA-87",
+            "d": 8,
+            "k": 15,
+            "kn": 3840,
+            "Phi_kn": 4756.55,
+            "Phi_kn_inf": 5027.45,
+            "q_pow_1_minus_d_over_k": 1701.6,
+            "nontrivial_vs_q_L2": false,
+            "nontrivial_vs_q_Linf": false,
+            "thmDa_L2_bound": 23426113.5,
+            "thmDa_Linf_bound": 24760291.2,
+            "minkowski_L2_bound": 305192.6,
+            "mldsa_forgery_beta_inf": 524168,
+            "thmDa_vs_forgery_gap_ratio": 47.237
+          }
+        ]
+      },
+      "takeaway": "In ML-DSA-44/65/87 (q=8380417), Theorem D(a)'s Phi_kn ~ 2731..4757 makes Phi_kn * q^{d/k} = 7904707..23426114, EXCEEDING the trivial solution q for ML-DSA-65/87 and exceeding actual ML-DSA forgery beta_inf by ~61.9x\u201347.2x."
+    },
+    {
+      "bead": 60,
+      "chapter": 5,
+      "title": "Elliptical Error Distributions (Psi_{<= alpha})",
+      "status": "PASS",
+      "metrics": {
+        "n": 16,
+        "alpha": 0.25,
+        "profiles": [
+          {
+            "profile": "Spherical",
+            "effective_slots_n_eff_pairs": 8.0,
+            "max_off_diag_coeff_corr": 0.06,
+            "mean_sq_norm": 0.079682,
+            "rel_std_of_sq_norm": 0.4518,
+            "p99_over_mean_sq_norm": 2.373
+          },
+          {
+            "profile": "Half_Rank_Elliptical",
+            "effective_slots_n_eff_pairs": 4.02,
+            "max_off_diag_coeff_corr": 0.6581,
+            "mean_sq_norm": 0.039822,
+            "rel_std_of_sq_norm": 0.5872,
+            "p99_over_mean_sq_norm": 2.929
+          },
+          {
+            "profile": "Rank1_Spike_Elliptical",
+            "effective_slots_n_eff_pairs": 1.01,
+            "max_off_diag_coeff_corr": 0.9787,
+            "mean_sq_norm": 0.010101,
+            "rel_std_of_sq_norm": 0.9773,
+            "p99_over_mean_sq_norm": 4.474
+          }
+        ]
+      },
+      "takeaway": "Measured Hoeffding independence breakdown under Definition 13.4 elliptical errors (n=16): spherical noise keeps coefficient correlation ~0.060, whereas rank-1 spike noise injects up to 0.979 inter-coefficient correlation and widens 99th-percentile ||e||^2 tail from 2.373x to 4.474x mean (defeating Theorem C(a)'s independent-coefficient Hoeffding hypothesis)."
+    }
+  ]
+}

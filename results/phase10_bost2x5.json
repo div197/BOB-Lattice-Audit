@@ -1,0 +1,43 @@
+{
+  "P10_A_sym5_projector": {
+    "sym5_rank": 6,
+    "sval_min": 1.0,
+    "sval_max": 1.0,
+    "sval_max_err_from_1": 1.11e-15,
+    "W_min_coeffs": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "W_min_bombieri_sq": 0.1,
+    "W_min_10x_int": 1
+  },
+  "P10_B_singular_sl2_2x6": {
+    "singular_pencil_checks": 3616,
+    "max_PW_norm_err": 0.0,
+    "min_det_GW_singular_pencil": 151.0,
+    "sl2_unstable_checks": 1584,
+    "min_det_GW_sl2_unstable": 32.0,
+    "bost_2x6_double_abel_checks": 1180,
+    "min_det_GW_2x6_blocks_le_4": 520.0,
+    "all_zero_error_satisfied": true
+  },
+  "P10_C_adversarial_nonsingular": {
+    "nonsingular_checked": 2032,
+    "min_bombieri_sym5_Z2": 0.1,
+    "min_det_GW_discrete_semistable": 1.0,
+    "semistable_SL2_grid_Wmin_det_GW": 1.0,
+    "conjecture_held_everywhere": true
+  },
+  "P10_D_bead127": {
+    "file": "Bead127_Bost2x5_SingularPencil_DoubleAbel.lean",
+    "exit": 0,
+    "warn": 0,
+    "sec": 1.66,
+    "rss_mb": 421.1,
+    "stdout": ""
+  }
+}

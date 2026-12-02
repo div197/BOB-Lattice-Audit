@@ -1,0 +1,4 @@
+numpy>=1.24
+scipy>=1.11
+# Optional (used for BKZ enumeration verification in mala/ch1..ch9 and phase2_deep_probes.py):
+# fpylll>=0.6

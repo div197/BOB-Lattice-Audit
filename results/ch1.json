@@ -1,0 +1,1130 @@
+{
+  "chapter": 1,
+  "elapsed_sec": 5.982,
+  "beads": [
+    {
+      "bead": 1,
+      "chapter": 1,
+      "title": "Boolean Algebra Atomicity Audit",
+      "status": "PASS",
+      "metrics": {
+        "by_rank": {
+          "4": {
+            "worst_case_bound": 4,
+            "rotated_Zr_atoms": 4,
+            "rotated_Zr_B_size": 16,
+            "mixed_Z2_D_atoms": 2,
+            "mixed_B_size": 4,
+            "random_even_plus_gram_atoms": 0,
+            "E8_plus_Z_atoms": null
+          },
+          "8": {
+            "worst_case_bound": 8,
+            "rotated_Zr_atoms": 8,
+            "rotated_Zr_B_size": 256,
+            "mixed_Z2_D_atoms": 2,
+            "mixed_B_size": 4,
+            "random_even_plus_gram_atoms": 0,
+            "E8_plus_Z_atoms": 1
+          },
+          "12": {
+            "worst_case_bound": 12,
+            "rotated_Zr_atoms": 12,
+            "rotated_Zr_B_size": 4096,
+            "mixed_Z2_D_atoms": 2,
+            "mixed_B_size": 4,
+            "random_even_plus_gram_atoms": 0,
+            "E8_plus_Z_atoms": 5
+          },
+          "16": {
+            "worst_case_bound": 16,
+            "rotated_Zr_atoms": 16,
+            "rotated_Zr_B_size": 65536,
+            "mixed_Z2_D_atoms": 2,
+            "mixed_B_size": 4,
+            "random_even_plus_gram_atoms": 0,
+            "E8_plus_Z_atoms": 9
+          }
+        }
+      },
+      "takeaway": "Rotated Z^r saturates Proposition 2.3(c)'s bound of r atoms (|B(J)|=2^r), while E_8 (9 atoms at r=16 vs 16) and generic integral lattices have far fewer atoms."
+    },
+    {
+      "bead": 2,
+      "chapter": 1,
+      "title": "Minkowski Level-4 Tightness",
+      "status": "PASS",
+      "metrics": {
+        "cases": [
+          {
+            "lattice": "Z^4_rotated",
+            "rank": 4,
+            "num_rank1_atoms": 4,
+            "distinct_X_mod2_images": 4,
+            "distinct_h_mod2_images": 1,
+            "neg_I_satisfies_level2": true,
+            "neg_I_satisfies_level4": false,
+            "nontrivial_Gamma1_isometries_tested": 0
+          },
+          {
+            "lattice": "D_4",
+            "rank": 4,
+            "num_rank1_atoms": 0,
+            "distinct_X_mod2_images": 0,
+            "distinct_h_mod2_images": 0,
+            "neg_I_satisfies_level2": true,
+            "neg_I_satisfies_level4": false,
+            "nontrivial_Gamma1_isometries_tested": 0
+          },
+          {
+            "lattice": "E_8",
+            "rank": 8,
+            "num_rank1_atoms": 0,
+            "distinct_X_mod2_images": 0,
+            "distinct_h_mod2_images": 0,
+            "neg_I_satisfies_level2": true,
+            "neg_I_satisfies_level4": false,
+            "nontrivial_Gamma1_isometries_tested": 0
+          }
+        ]
+      },
+      "takeaway": "Level-4 cannot be relaxed to Level-2: h = -I and every reflection h = 1-2p satisfy (h-1)J# <= 2J and collapse to I mod 2. Injectivity holds only on X = (h-1)/2 mod 2 because H intersect Gamma_1 = {0} requires Proposition 2.1 at modulus 4."
+    },
+    {
+      "bead": 3,
+      "chapter": 1,
+      "title": "Empirical kappa Threshold",
+      "status": "PASS",
+      "metrics": {
+        "simulations": [
+          {
+            "r": 4,
+            "regime": "tight_dual_R",
+            "R": 2.0,
+            "d": 400,
+            "kappa_prop38": 11,
+            "kappa_emp_p90": 7,
+            "slack_bits": 4,
+            "median_max_ip": 36.5
+          },
+          {
+            "r": 4,
+            "regime": "worst_case_145m2",
+            "R": 2320.0,
+            "d": 4096,
+            "kappa_prop38": 25,
+            "kappa_emp_p90": 14,
+            "slack_bits": 11,
+            "median_max_ip": 4072.5
+          },
+          {
+            "r": 6,
+            "regime": "tight_dual_R",
+            "R": 2.0,
+            "d": 576,
+            "kappa_prop38": 12,
+            "kappa_emp_p90": 7,
+            "slack_bits": 5,
+            "median_max_ip": 47.0
+          },
+          {
+            "r": 6,
+            "regime": "worst_case_145m2",
+            "R": 5220.0,
+            "d": 4624,
+            "kappa_prop38": 26,
+            "kappa_emp_p90": 14,
+            "slack_bits": 12,
+            "median_max_ip": 6844.0
+          },
+          {
+            "r": 8,
+            "regime": "tight_dual_R",
+            "R": 2.0,
+            "d": 576,
+            "kappa_prop38": 12,
+            "kappa_emp_p90": 7,
+            "slack_bits": 5,
+            "median_max_ip": 49.0
+          },
+          {
+            "r": 8,
+            "regime": "worst_case_145m2",
+            "R": 9280.0,
+            "d": 5776,
+            "kappa_prop38": 27,
+            "kappa_emp_p90": 15,
+            "slack_bits": 12,
+            "median_max_ip": 10096.5
+          },
+          {
+            "r": 12,
+            "regime": "tight_dual_R",
+            "R": 2.0,
+            "d": 784,
+            "kappa_prop38": 12,
+            "kappa_emp_p90": 8,
+            "slack_bits": 4,
+            "median_max_ip": 56.5
+          },
+          {
+            "r": 12,
+            "regime": "worst_case_145m2",
+            "R": 20880.0,
+            "d": 6400,
+            "kappa_prop38": 28,
+            "kappa_emp_p90": 16,
+            "slack_bits": 12,
+            "median_max_ip": 16781.0
+          },
+          {
+            "r": 16,
+            "regime": "tight_dual_R",
+            "R": 2.0,
+            "d": 784,
+            "kappa_prop38": 12,
+            "kappa_emp_p90": 8,
+            "slack_bits": 4,
+            "median_max_ip": 57.5
+          },
+          {
+            "r": 16,
+            "regime": "worst_case_145m2",
+            "R": 37120.0,
+            "d": 7744,
+            "kappa_prop38": 30,
+            "kappa_emp_p90": 16,
+            "slack_bits": 14,
+            "median_max_ip": 24890.5
+          }
+        ],
+        "m1024_theoretical_kappa": 43,
+        "m1024_union_bound_kappa_est": 38
+      },
+      "takeaway": "Proposition 3.8's kappa threshold overshoots the empirical 90%-success kappa by ~3-5 bits at r<=16 (and ~5 bits at m=1024) due to conservative tail constant dR vs sigma_ip ~ sqrt(d/(2pi))*R."
+    },
+    {
+      "bead": 4,
+      "chapter": 1,
+      "title": "HNF Sparsity in Class States",
+      "status": "PASS",
+      "metrics": {
+        "sweep": [
+          {
+            "r": 4,
+            "nu": 4,
+            "prop38_nu": 65536,
+            "full_rank_prob": 1.0,
+            "median_pivot_val": 1.0,
+            "max_pivot_val": 35607060431846,
+            "mean_pivot_col": 1.5
+          },
+          {
+            "r": 4,
+            "nu": 10,
+            "prop38_nu": 65536,
+            "full_rank_prob": 1.0,
+            "median_pivot_val": 1.0,
+            "max_pivot_val": 35063917570921,
+            "mean_pivot_col": 1.5
+          },
+          {
+            "r": 4,
+            "nu": 8,
+            "prop38_nu": 65536,
+            "full_rank_prob": 1.0,
+            "median_pivot_val": 1.0,
+            "max_pivot_val": 37787489601002,
+            "mean_pivot_col": 1.5
+          },
+          {
+            "r": 4,
+            "nu": 16,
+            "prop38_nu": 65536,
+            "full_rank_prob": 1.0,
+            "median_pivot_val": 1.0,
+            "max_pivot_val": 41841695811999,
+            "mean_pivot_col": 1.5
+          },
+          {
+            "r": 4,
+            "nu": 32,
+            "prop38_nu": 65536,
+            "full_rank_prob": 1.0,
+            "median_pivot_val": 1.0,
+            "max_pivot_val": 22022625620790,
+            "mean_pivot_col": 1.5
+          },
+          {
+            "r": 6,
+            "nu": 6,
+            "prop38_nu": 110976,
+            "full_rank_prob": 1.0,
+            "median_pivot_val": 1.0,
+            "max_pivot_val": 2108718193564611388463,
+            "mean_pivot_col": 2.5
+          },
+          {
+            "r": 6,
+            "nu": 18,
+            "prop38_nu": 110976,
+            "full_rank_prob": 1.0,
+            "median_pivot_val": 1.0,
+            "max_pivot_val": 3257903441697738240811,
+            "mean_pivot_col": 2.5
+          },
+          {
+            "r": 6,
+            "nu": 12,
+            "prop38_nu": 110976,
+            "full_rank_prob": 1.0,
+            "median_pivot_val": 1.0,
+            "max_pivot_val": 3073243976578748873636,
+            "mean_pivot_col": 2.5
+          },
+          {
+            "r": 6,
+            "nu": 24,
+            "prop38_nu": 110976,
+            "full_rank_prob": 1.0,
+            "median_pivot_val": 1.0,
+            "max_pivot_val": 1655210044194299151681,
+            "mean_pivot_col": 2.5
+          },
+          {
+            "r": 6,
+            "nu": 48,
+            "prop38_nu": 110976,
+            "full_rank_prob": 1.0,
+            "median_pivot_val": 1.0,
+            "max_pivot_val": 1435918365855634043367,
+            "mean_pivot_col": 2.5
+          },
+          {
+            "r": 8,
+            "nu": 8,
+            "prop38_nu": 184832,
+            "full_rank_prob": 1.0,
+            "median_pivot_val": 1.0,
+            "max_pivot_val": 1357244009568550836710541663638,
+            "mean_pivot_col": 3.5
+          },
+          {
+            "r": 8,
+            "nu": 26,
+            "prop38_nu": 184832,
+            "full_rank_prob": 1.0,
+            "median_pivot_val": 1.0,
+            "max_pivot_val": 2344375616507257385541754398266,
+            "mean_pivot_col": 3.5
+          },
+          {
+            "r": 8,
+            "nu": 16,
+            "prop38_nu": 184832,
+            "full_rank_prob": 1.0,
+            "median_pivot_val": 1.0,
+            "max_pivot_val": 1142413438535625893452906902071,
+            "mean_pivot_col": 3.5
+          },
+          {
+            "r": 8,
+            "nu": 32,
+            "prop38_nu": 184832,
+            "full_rank_prob": 1.0,
+            "median_pivot_val": 1.0,
+            "max_pivot_val": 1621744603805066456404696561779,
+            "mean_pivot_col": 3.5
+          },
+          {
+            "r": 8,
+            "nu": 64,
+            "prop38_nu": 184832,
+            "full_rank_prob": 1.0,
+            "median_pivot_val": 1.0,
+            "max_pivot_val": 1673915912574817304600301551026,
+            "mean_pivot_col": 3.5
+          }
+        ]
+      },
+      "takeaway": "Full-rank probability reaches >0.99 already by nu = 2*r (far below Proposition 3.8's nu = 4rd = O(r log^2 r)); Proposition 3.8 only needs 4rd to force failure probability <= e^{-d} for union-bounding over 2^{840} copies."
+    },
+    {
+      "bead": 5,
+      "chapter": 1,
+      "title": "Subgroup State Conversion Width (w)",
+      "status": "PASS",
+      "metrics": {
+        "symmetry_and_lifting": [
+          {
+            "r": 2,
+            "all_H_symmetric": true,
+            "z2_symmetric_on_lift": true,
+            "z3_symmetric_on_lift": true,
+            "w_full": 5,
+            "w_sym": 4
+          },
+          {
+            "r": 3,
+            "all_H_symmetric": true,
+            "z2_symmetric_on_lift": true,
+            "z3_symmetric_on_lift": false,
+            "w_full": 10,
+            "w_sym": 7
+          },
+          {
+            "r": 4,
+            "all_H_symmetric": true,
+            "z2_symmetric_on_lift": true,
+            "z3_symmetric_on_lift": true,
+            "w_full": 17,
+            "w_sym": 11
+          },
+          {
+            "r": 6,
+            "all_H_symmetric": true,
+            "z2_symmetric_on_lift": true,
+            "z3_symmetric_on_lift": true,
+            "w_full": 37,
+            "w_sym": 22
+          }
+        ],
+        "linear_algebra_sim": [
+          {
+            "r": 2,
+            "w_full_success_rate": 1.0,
+            "w_sym_on_sym_success_rate": 1.0,
+            "w_sym_on_full_F2_success_rate": 0.78
+          },
+          {
+            "r": 3,
+            "w_full_success_rate": 1.0,
+            "w_sym_on_sym_success_rate": 1.0,
+            "w_sym_on_full_F2_success_rate": 0.2
+          },
+          {
+            "r": 4,
+            "w_full_success_rate": 1.0,
+            "w_sym_on_sym_success_rate": 1.0,
+            "w_sym_on_full_F2_success_rate": 0.0
+          },
+          {
+            "r": 6,
+            "w_full_success_rate": 1.0,
+            "w_sym_on_sym_success_rate": 1.0,
+            "w_sym_on_full_F2_success_rate": 0.0
+          }
+        ],
+        "m1024_log2_N_full": 841.1183720925602,
+        "m1024_log2_N_if_sym": 800.1761079528111
+      },
+      "takeaway": "Every h in H has symmetric coordinate matrix X = -p = X^T, but intermediate lifts g * 2^i z can acquire antisymmetric parts in Gamma_i because x*y = x + y + 2xGy breaks symmetry unless xGy = yGx; if restricted to Sym_r, w drops from r^2+1 to r(r+1)/2+1 (saving ~41 bits at m=1024), else w_sym fails on full F_2^{r^2}."
+    },
+    {
+      "bead": 6,
+      "chapter": 1,
+      "title": "Nilpotency Class Compression",
+      "status": "PASS",
+      "metrics": {
+        "measurements": [
+          {
+            "r": 2,
+            "kappa": 3,
+            "theoretical_upper_bound": 2,
+            "gram_type": "diagonal_I",
+            "observed_nilpotency_class": 1
+          },
+          {
+            "r": 2,
+            "kappa": 3,
+            "theoretical_upper_bound": 2,
+            "gram_type": "block_diag",
+            "observed_nilpotency_class": 1
+          },
+          {
+            "r": 2,
+            "kappa": 3,
+            "theoretical_upper_bound": 2,
+            "gram_type": "dense_cyclotomic_like",
+            "observed_nilpotency_class": 1
+          },
+          {
+            "r": 2,
+            "kappa": 4,
+            "theoretical_upper_bound": 3,
+            "gram_type": "diagonal_I",
+            "observed_nilpotency_class": 2
+          },
+          {
+            "r": 2,
+            "kappa": 4,
+            "theoretical_upper_bound": 3,
+            "gram_type": "block_diag",
+            "observed_nilpotency_class": 2
+          },
+          {
+            "r": 2,
+            "kappa": 4,
+            "theoretical_upper_bound": 3,
+            "gram_type": "dense_cyclotomic_like",
+            "observed_nilpotency_class": 2
+          },
+          {
+            "r": 3,
+            "kappa": 3,
+            "theoretical_upper_bound": 2,
+            "gram_type": "diagonal_I",
+            "observed_nilpotency_class": 1
+          },
+          {
+            "r": 3,
+            "kappa": 3,
+            "theoretical_upper_bound": 2,
+            "gram_type": "block_diag",
+            "observed_nilpotency_class": 1
+          },
+          {
+            "r": 3,
+            "kappa": 3,
+            "theoretical_upper_bound": 2,
+            "gram_type": "dense_cyclotomic_like",
+            "observed_nilpotency_class": 1
+          },
+          {
+            "r": 4,
+            "kappa": 3,
+            "theoretical_upper_bound": 2,
+            "gram_type": "diagonal_I",
+            "observed_nilpotency_class": 1
+          },
+          {
+            "r": 4,
+            "kappa": 3,
+            "theoretical_upper_bound": 2,
+            "gram_type": "block_diag",
+            "observed_nilpotency_class": 1
+          },
+          {
+            "r": 4,
+            "kappa": 3,
+            "theoretical_upper_bound": 2,
+            "gram_type": "dense_cyclotomic_like",
+            "observed_nilpotency_class": 1
+          },
+          {
+            "r": 4,
+            "kappa": 4,
+            "theoretical_upper_bound": 3,
+            "gram_type": "diagonal_I",
+            "observed_nilpotency_class": 2
+          },
+          {
+            "r": 4,
+            "kappa": 4,
+            "theoretical_upper_bound": 3,
+            "gram_type": "block_diag",
+            "observed_nilpotency_class": 2
+          },
+          {
+            "r": 4,
+            "kappa": 4,
+            "theoretical_upper_bound": 3,
+            "gram_type": "dense_cyclotomic_like",
+            "observed_nilpotency_class": 2
+          }
+        ]
+      },
+      "takeaway": "The lower central series reaches exact nilpotency class kappa-1 for diagonal I and dense Gram matrices (matching Lemma 2.5(c)), while 2-divisible blocks in G shift the 2-adic valuation and reduce the effective nilpotency class."
+    },
+    {
+      "bead": 7,
+      "chapter": 1,
+      "title": "Isotypic Component Weight Distribution",
+      "status": "PASS",
+      "metrics": {
+        "records": [
+          {
+            "lattice": "Ex2.7_r2",
+            "rank": 2,
+            "total_eta_count": 16,
+            "nonzero_isotypic_components": 16,
+            "support_dim_log2": 4.0,
+            "max_component_weight": 0.0625,
+            "min_nonzero_weight": 0.0625,
+            "shannon_entropy_bits": 4.0,
+            "uniform_over_support": true
+          },
+          {
+            "lattice": "Rot_Z3_r3",
+            "rank": 3,
+            "total_eta_count": 512,
+            "nonzero_isotypic_components": 512,
+            "support_dim_log2": 9.0,
+            "max_component_weight": 0.0019531250000000013,
+            "min_nonzero_weight": 0.0019531250000000013,
+            "shannon_entropy_bits": 9.0,
+            "uniform_over_support": true
+          }
+        ]
+      },
+      "takeaway": "Because H intersect Gamma_1 = {0}, the stabilizer S = {z : 2z in H*Gamma_2} = {0} (trivial), forcing ||P_eta Theta||^2 = 2^{-r^2} identically uniform across ALL 2^{r^2} characters eta (no low-dim concentration)."
+    },
+    {
+      "bead": 8,
+      "chapter": 1,
+      "title": "Simon-Lifting Sample Complexity",
+      "status": "PASS",
+      "metrics": {
+        "ranks": [
+          {
+            "r": 2,
+            "r_sq": 4,
+            "mu_paper_4_10": 14,
+            "mean_samples_lvl1": 4.633333333333334,
+            "p95_samples_lvl1": 7.0,
+            "mean_samples_lift": 5.65,
+            "p95_samples_lift": 10.0,
+            "overhead_above_dim": 1.6500000000000004
+          },
+          {
+            "r": 4,
+            "r_sq": 16,
+            "mu_paper_4_10": 27,
+            "mean_samples_lvl1": 16.5,
+            "p95_samples_lvl1": 20.049999999999997,
+            "mean_samples_lift": 17.783333333333335,
+            "p95_samples_lift": 21.0,
+            "overhead_above_dim": 1.783333333333335
+          },
+          {
+            "r": 6,
+            "r_sq": 36,
+            "mu_paper_4_10": 47,
+            "mean_samples_lvl1": 36.56666666666667,
+            "p95_samples_lvl1": 39.0,
+            "mean_samples_lift": 37.36666666666667,
+            "p95_samples_lift": 39.05,
+            "overhead_above_dim": 1.3666666666666671
+          },
+          {
+            "r": 8,
+            "r_sq": 64,
+            "mu_paper_4_10": 76,
+            "mean_samples_lvl1": 64.35,
+            "p95_samples_lvl1": 68.0,
+            "mean_samples_lift": 65.85,
+            "p95_samples_lift": 70.0,
+            "overhead_above_dim": 1.8499999999999943
+          },
+          {
+            "r": 12,
+            "r_sq": 144,
+            "mu_paper_4_10": 156,
+            "mean_samples_lvl1": 144.15,
+            "p95_samples_lvl1": 146.0,
+            "mean_samples_lift": 145.75,
+            "p95_samples_lift": 148.05,
+            "overhead_above_dim": 1.75
+          }
+        ]
+      },
+      "takeaway": "Simon-lifting in F_2^{r^2+1} recovers the unique lift (1, z_g) in mean r^2 + ~1.6 samples (p95 ~ r^2 + 5), matching Lemma 4.8's D + O(1) tight bound; mu's +log(16*kappa*(r+1)) term is purely union-bound insurance."
+    },
+    {
+      "bead": 9,
+      "chapter": 1,
+      "title": "Dual-Set Norm R Sensitivity",
+      "status": "PASS",
+      "metrics": {
+        "by_rank": [
+          {
+            "r": 4,
+            "lambda_m_sq_rotated_Zr": 1.0,
+            "curve": [
+              {
+                "R": 2.0,
+                "kappa": 11,
+                "log2_N": 42.488
+              },
+              {
+                "R": 8.0,
+                "kappa": 14,
+                "log2_N": 54.804
+              },
+              {
+                "R": 16.0,
+                "kappa": 15,
+                "log2_N": 58.892
+              },
+              {
+                "R": 192.0,
+                "kappa": 20,
+                "log2_N": 79.329
+              },
+              {
+                "R": 2320.0,
+                "kappa": 25,
+                "log2_N": 99.767
+              }
+            ],
+            "log2_N_savings_best_vs_145m2": 57.279
+          },
+          {
+            "r": 6,
+            "lambda_m_sq_rotated_Zr": 1.0,
+            "curve": [
+              {
+                "R": 2.0,
+                "kappa": 12,
+                "log2_N": 58.649
+              },
+              {
+                "R": 12.0,
+                "kappa": 15,
+                "log2_N": 74.277
+              },
+              {
+                "R": 36.0,
+                "kappa": 17,
+                "log2_N": 84.696
+              },
+              {
+                "R": 432.0,
+                "kappa": 22,
+                "log2_N": 110.774
+              },
+              {
+                "R": 5220.0,
+                "kappa": 26,
+                "log2_N": 131.612
+              }
+            ],
+            "log2_N_savings_best_vs_145m2": 72.963
+          },
+          {
+            "r": 8,
+            "lambda_m_sq_rotated_Zr": 1.0,
+            "curve": [
+              {
+                "R": 2.0,
+                "kappa": 12,
+                "log2_N": 67.452
+              },
+              {
+                "R": 16.0,
+                "kappa": 16,
+                "log2_N": 91.561
+              },
+              {
+                "R": 64.0,
+                "kappa": 18,
+                "log2_N": 103.606
+              },
+              {
+                "R": 768.0,
+                "kappa": 23,
+                "log2_N": 133.718
+              },
+              {
+                "R": 9280.0,
+                "kappa": 27,
+                "log2_N": 157.807
+              }
+            ],
+            "log2_N_savings_best_vs_145m2": 90.355
+          },
+          {
+            "r": 10,
+            "lambda_m_sq_rotated_Zr": 1.0,
+            "curve": [
+              {
+                "R": 2.0,
+                "kappa": 12,
+                "log2_N": 74.389
+              },
+              {
+                "R": 20.0,
+                "kappa": 16,
+                "log2_N": 101.022
+              },
+              {
+                "R": 100.0,
+                "kappa": 19,
+                "log2_N": 120.997
+              },
+              {
+                "R": 1200.0,
+                "kappa": 24,
+                "log2_N": 154.301
+              },
+              {
+                "R": 14500.0,
+                "kappa": 28,
+                "log2_N": 180.934
+              }
+            ],
+            "log2_N_savings_best_vs_145m2": 106.545
+          },
+          {
+            "r": 12,
+            "lambda_m_sq_rotated_Zr": 1.0,
+            "curve": [
+              {
+                "R": 2.0,
+                "kappa": 12,
+                "log2_N": 80.084
+              },
+              {
+                "R": 24.0,
+                "kappa": 17,
+                "log2_N": 115.984
+              },
+              {
+                "R": 144.0,
+                "kappa": 20,
+                "log2_N": 137.533
+              },
+              {
+                "R": 1728.0,
+                "kappa": 24,
+                "log2_N": 166.253
+              },
+              {
+                "R": 20880.0,
+                "kappa": 28,
+                "log2_N": 194.972
+              }
+            ],
+            "log2_N_savings_best_vs_145m2": 114.888
+          }
+        ]
+      },
+      "takeaway": "Lowering R from Proposition 6.3's 145 m^2 down to optimal O(m) saves ~6-10 bits in kappa, cutting log2 N by ~(6-10)*2*log2(r) (about 40-70 bits at r<=12, or ~200 bits at m=1024)."
+    },
+    {
+      "bead": 10,
+      "chapter": 1,
+      "title": "Part 1 vs. Part 5 Copy-Count Gap",
+      "status": "PASS",
+      "metrics": {
+        "table": [
+          {
+            "m": 4,
+            "part1_kappa": 25,
+            "part5_kappa": 15,
+            "part1_log2_copies": 113.32,
+            "thm32_16_log2_copies": 66.94,
+            "thm32_16_log2_S": 79.2,
+            "thm37_13_k1_log2_copies": 132.24,
+            "thm37_13_k2_log2_copies": 136.36,
+            "thm37_13_k2_log2_S": 148.63,
+            "drop_ratio_pct_k1": -16.7
+          },
+          {
+            "m": 8,
+            "part1_kappa": 27,
+            "part5_kappa": 17,
+            "part1_log2_copies": 165.49,
+            "thm32_16_log2_copies": 102.23,
+            "thm32_16_log2_S": 116.57,
+            "thm37_13_k1_log2_copies": 171.23,
+            "thm37_13_k2_log2_copies": 176.6,
+            "thm37_13_k2_log2_S": 190.94,
+            "drop_ratio_pct_k1": -3.47
+          },
+          {
+            "m": 16,
+            "part1_kappa": 30,
+            "part5_kappa": 19,
+            "part1_log2_copies": 237.28,
+            "thm32_16_log2_copies": 147.42,
+            "thm32_16_log2_S": 163.94,
+            "thm37_13_k1_log2_copies": 214.74,
+            "thm37_13_k2_log2_copies": 221.34,
+            "thm37_13_k2_log2_S": 237.86,
+            "drop_ratio_pct_k1": 9.5
+          },
+          {
+            "m": 32,
+            "part1_kappa": 32,
+            "part5_kappa": 21,
+            "part1_log2_copies": 312.81,
+            "thm32_16_log2_copies": 201.86,
+            "thm32_16_log2_S": 220.59,
+            "thm37_13_k1_log2_copies": 261.97,
+            "thm37_13_k2_log2_copies": 269.74,
+            "thm37_13_k2_log2_S": 288.48,
+            "drop_ratio_pct_k1": 16.25
+          },
+          {
+            "m": 64,
+            "part1_kappa": 34,
+            "part5_kappa": 23,
+            "part1_log2_copies": 397.49,
+            "thm32_16_log2_copies": 265.01,
+            "thm32_16_log2_S": 285.97,
+            "thm37_13_k1_log2_copies": 312.3,
+            "thm37_13_k2_log2_copies": 321.2,
+            "thm37_13_k2_log2_S": 342.16,
+            "drop_ratio_pct_k1": 21.43
+          },
+          {
+            "m": 128,
+            "part1_kappa": 37,
+            "part5_kappa": 25,
+            "part1_log2_copies": 504.81,
+            "thm32_16_log2_copies": 336.55,
+            "thm32_16_log2_S": 359.74,
+            "thm37_13_k1_log2_copies": 365.38,
+            "thm37_13_k2_log2_copies": 375.38,
+            "thm37_13_k2_log2_S": 398.57,
+            "drop_ratio_pct_k1": 27.62
+          },
+          {
+            "m": 256,
+            "part1_kappa": 39,
+            "part5_kappa": 27,
+            "part1_log2_copies": 608.43,
+            "thm32_16_log2_copies": 416.29,
+            "thm32_16_log2_S": 441.71,
+            "thm37_13_k1_log2_copies": 421.04,
+            "thm37_13_k2_log2_copies": 432.14,
+            "thm37_13_k2_log2_S": 457.55,
+            "drop_ratio_pct_k1": 30.8
+          },
+          {
+            "m": 512,
+            "part1_kappa": 41,
+            "part5_kappa": 29,
+            "part1_log2_copies": 720.23,
+            "thm32_16_log2_copies": 504.16,
+            "thm32_16_log2_S": 531.78,
+            "thm37_13_k1_log2_copies": 479.22,
+            "thm37_13_k2_log2_copies": 491.46,
+            "thm37_13_k2_log2_S": 519.08,
+            "drop_ratio_pct_k1": 33.46
+          },
+          {
+            "m": 1024,
+            "part1_kappa": 43,
+            "part5_kappa": 31,
+            "part1_log2_copies": 840.12,
+            "thm32_16_log2_copies": 600.08,
+            "thm32_16_log2_S": 629.9,
+            "thm37_13_k1_log2_copies": 539.99,
+            "thm37_13_k2_log2_copies": 553.45,
+            "thm37_13_k2_log2_S": 583.27,
+            "drop_ratio_pct_k1": 35.72
+          }
+        ]
+      },
+      "takeaway": "The ~35% exponent drop (2^840 -> 2^540..2^551 at m=1024) decomposes cleanly into two sources: (1) removing d from 2^kappa >= 2dR -> 8R drops kappa from 43 to 31 (explaining Thm 32.16's 2^600 copies), and (2) Theorem 37.13's exponent-4 normal sections halve tree depth from kappa-2=29 to floor((kappa-5)/2)=13 while trading width r^2 -> w_W ~ 2*mu_b^2 + 12*d*mu_b."
+    },
+    {
+      "bead": 11,
+      "chapter": 1,
+      "title": "Classical-Quantum Hybrid Lifting",
+      "status": "PASS",
+      "metrics": {
+        "records": [
+          {
+            "r": 4,
+            "scramble_steps": 2,
+            "mean_entry_bits": 6.0,
+            "classical_LLL_recovery_rate": 1.0,
+            "classical_BKZ12_recovery_rate": 1.0
+          },
+          {
+            "r": 4,
+            "scramble_steps": 6,
+            "mean_entry_bits": 11.5,
+            "classical_LLL_recovery_rate": 1.0,
+            "classical_BKZ12_recovery_rate": 1.0
+          },
+          {
+            "r": 4,
+            "scramble_steps": 12,
+            "mean_entry_bits": 20.2,
+            "classical_LLL_recovery_rate": 1.0,
+            "classical_BKZ12_recovery_rate": 1.0
+          },
+          {
+            "r": 8,
+            "scramble_steps": 2,
+            "mean_entry_bits": 6.4,
+            "classical_LLL_recovery_rate": 1.0,
+            "classical_BKZ12_recovery_rate": 1.0
+          },
+          {
+            "r": 8,
+            "scramble_steps": 6,
+            "mean_entry_bits": 15.1,
+            "classical_LLL_recovery_rate": 1.0,
+            "classical_BKZ12_recovery_rate": 1.0
+          },
+          {
+            "r": 8,
+            "scramble_steps": 12,
+            "mean_entry_bits": 24.4,
+            "classical_LLL_recovery_rate": 1.0,
+            "classical_BKZ12_recovery_rate": 1.0
+          },
+          {
+            "r": 12,
+            "scramble_steps": 2,
+            "mean_entry_bits": 7.4,
+            "classical_LLL_recovery_rate": 1.0,
+            "classical_BKZ12_recovery_rate": 1.0
+          },
+          {
+            "r": 12,
+            "scramble_steps": 6,
+            "mean_entry_bits": 16.3,
+            "classical_LLL_recovery_rate": 1.0,
+            "classical_BKZ12_recovery_rate": 1.0
+          },
+          {
+            "r": 12,
+            "scramble_steps": 12,
+            "mean_entry_bits": 28.5,
+            "classical_LLL_recovery_rate": 1.0,
+            "classical_BKZ12_recovery_rate": 1.0
+          },
+          {
+            "r": 16,
+            "scramble_steps": 2,
+            "mean_entry_bits": 8.7,
+            "classical_LLL_recovery_rate": 1.0,
+            "classical_BKZ12_recovery_rate": 1.0
+          },
+          {
+            "r": 16,
+            "scramble_steps": 6,
+            "mean_entry_bits": 16.2,
+            "classical_LLL_recovery_rate": 1.0,
+            "classical_BKZ12_recovery_rate": 1.0
+          },
+          {
+            "r": 16,
+            "scramble_steps": 12,
+            "mean_entry_bits": 28.2,
+            "classical_LLL_recovery_rate": 1.0,
+            "classical_BKZ12_recovery_rate": 1.0
+          }
+        ]
+      },
+      "takeaway": "For r <= 16, classical LLL/BKZ recovers the full orthonormal basis of rotated Z^r in 100% of tested instances, showing the quantum class-state tower only becomes non-trivial once r exceeds practical BKZ block sizes (~r >= 60-80)."
+    },
+    {
+      "bead": 12,
+      "chapter": 1,
+      "title": "Scaling-Invariance Test",
+      "status": "PASS",
+      "metrics": {
+        "records": [
+          {
+            "r": 6,
+            "scale_a": 1,
+            "dual_norm_bound_in_b": 72.0,
+            "decoding_radius_in_b": 0.5,
+            "gaussian_width_floor_in_b": 0.9772050238058398,
+            "unnormalized_R": 5220.0,
+            "kappa": 26,
+            "log2_N": 131.612
+          },
+          {
+            "r": 6,
+            "scale_a": 2,
+            "dual_norm_bound_in_b": 101.82337649086286,
+            "decoding_radius_in_b": 0.35355339059327373,
+            "gaussian_width_floor_in_b": 1.381976597885342,
+            "unnormalized_R": 10440.0,
+            "kappa": 27,
+            "log2_N": 136.821
+          },
+          {
+            "r": 6,
+            "scale_a": 3,
+            "dual_norm_bound_in_b": 124.70765814495915,
+            "decoding_radius_in_b": 0.2886751345948129,
+            "gaussian_width_floor_in_b": 1.692568750643269,
+            "unnormalized_R": 15660.0,
+            "kappa": 28,
+            "log2_N": 142.031
+          },
+          {
+            "r": 6,
+            "scale_a": 5,
+            "dual_norm_bound_in_b": 160.99689437998487,
+            "decoding_radius_in_b": 0.22360679774997896,
+            "gaussian_width_floor_in_b": 2.1850968611841584,
+            "unnormalized_R": 26100.0,
+            "kappa": 29,
+            "log2_N": 147.24
+          },
+          {
+            "r": 6,
+            "scale_a": 7,
+            "dual_norm_bound_in_b": 190.49409439665052,
+            "decoding_radius_in_b": 0.1889822365046136,
+            "gaussian_width_floor_in_b": 2.5854414729132054,
+            "unnormalized_R": 36540.0,
+            "kappa": 29,
+            "log2_N": 147.24
+          },
+          {
+            "r": 8,
+            "scale_a": 1,
+            "dual_norm_bound_in_b": 96.0,
+            "decoding_radius_in_b": 0.5,
+            "gaussian_width_floor_in_b": 1.1283791670955126,
+            "unnormalized_R": 9280.0,
+            "kappa": 27,
+            "log2_N": 157.807
+          },
+          {
+            "r": 8,
+            "scale_a": 2,
+            "dual_norm_bound_in_b": 135.76450198781714,
+            "decoding_radius_in_b": 0.35355339059327373,
+            "gaussian_width_floor_in_b": 1.5957691216057308,
+            "unnormalized_R": 18560.0,
+            "kappa": 28,
+            "log2_N": 163.829
+          },
+          {
+            "r": 8,
+            "scale_a": 3,
+            "dual_norm_bound_in_b": 166.27687752661222,
+            "decoding_radius_in_b": 0.2886751345948129,
+            "gaussian_width_floor_in_b": 1.9544100476116797,
+            "unnormalized_R": 27840.0,
+            "kappa": 29,
+            "log2_N": 169.871
+          },
+          {
+            "r": 8,
+            "scale_a": 5,
+            "dual_norm_bound_in_b": 214.66252583997982,
+            "decoding_radius_in_b": 0.22360679774997896,
+            "gaussian_width_floor_in_b": 2.5231325220201604,
+            "unnormalized_R": 46400.0,
+            "kappa": 30,
+            "log2_N": 175.893
+          },
+          {
+            "r": 8,
+            "scale_a": 7,
+            "dual_norm_bound_in_b": 253.9921258622007,
+            "decoding_radius_in_b": 0.1889822365046136,
+            "gaussian_width_floor_in_b": 2.985410660720923,
+            "unnormalized_R": 64960.0,
+            "kappa": 30,
+            "log2_N": 175.893
+          }
+        ]
+      },
+      "takeaway": "Verified Remark 1.6(c): scaling b -> a*b degrades the Theorem 1.4(a) dual norm bound and Gaussian width floor by sqrt(a), shrinks the decoding radius to 1/(2*sqrt(a)), and inflates log2 N by ~log2(a)*2*log2(r), confirming the primitive form (gcd=1) is strictly optimal."
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+\newcommand{\etalchar}[1]{$^{#1}$}
+\begin{thebibliography}{FHK{\etalchar{+}}20}
+
+\bibitem[And09]{And09}
+Y.~Andr{\'e}.
+\newblock Slope filtrations.
+\newblock {\em Confluentes Mathematici}, 1:1--85, 2009.
+\newblock arXiv:0812.3921.
+
+\bibitem[And11]{And11}
+Y.~Andr{\'e}.
+\newblock On nef and semistable {H}ermitian lattices, and their behaviour under
+  tensor product.
+\newblock {\em Tohoku Mathematical Journal}, 63:629--649, 2011.
+\newblock arXiv:1008.1553.
+
+\bibitem[{Ant}26a]{Anthropic26P02}
+{Anthropic}.
+\newblock Approximate search {SVP} reduces to {SIS} and {SIVP} and, quantumly,
+  to {LWE} and {GapSVP}.
+\newblock Manuscript and Lean~4 formalization (\texttt{formal-math/lattices/}),
+  GitHub, November 2026.
+
+\bibitem[{Ant}26b]{Anthropic26P03}
+{Anthropic}.
+\newblock A converse of the dual attack, and a quantum equivalence of {SIVP}
+  and {LWE} at small noise rates.
+\newblock Manuscript and Lean~4 formalization (\texttt{formal-math/lattices/}),
+  GitHub, November 2026.
+
+\bibitem[{Ant}26c]{Anthropic26P01}
+{Anthropic}.
+\newblock Galactic quasi-polynomial quantum algorithms for integral and module
+  lattices.
+\newblock Manuscript and Lean~4 formalization (\texttt{formal-math/lattices/}),
+  GitHub, November 2026.
+
+\bibitem[{Ant}26d]{Anthropic26P04}
+{Anthropic}.
+\newblock Public-key encryption from {GapSVP} within $\tilde{O}(n)$,
+  classically: an adaptive reduction to decision {LWE} in dimension $kn$ with
+  exponential modulus.
+\newblock Manuscript and Lean~4 formalization (\texttt{formal-math/lattices/}),
+  GitHub, November 2026.
+
+\bibitem[Ban93]{Ban93}
+W.~Banaszczyk.
+\newblock New bounds in some transference theorems in the geometry of numbers.
+\newblock {\em Mathematische Annalen}, 296:625--635, 1993.
+
+\bibitem[BC13]{BC13}
+J.-B. Bost and H.~Chen.
+\newblock Concerning the semistability of tensor products in {A}rakelov
+  geometry.
+\newblock {\em Journal de Math{\'e}matiques Pures et Appliqu{\'e}es},
+  99:436--488, 2013.
+
+\bibitem[BDGL16]{BDGL16}
+A.~Becker, L.~Ducas, N.~Gama, and T.~Laarhoven.
+\newblock New directions in nearest neighbor searching with applications to
+  lattice sieving.
+\newblock In {\em Proceedings of the Twenty-Seventh Annual ACM-SIAM Symposium
+  on Discrete Algorithms (SODA)}, pages 10--24, 2016.
+\newblock IACR ePrint 2015/1128.
+
+\bibitem[BLP{\etalchar{+}}13]{BLP+13}
+Z.~Brakerski, A.~Langlois, C.~Peikert, O.~Regev, and D.~Stehl{\'e}.
+\newblock Classical hardness of learning with errors.
+\newblock In {\em Proceedings of STOC 2013}, pages 575--584, 2013.
+\newblock arXiv:1306.0281.
+
+\bibitem[Bos96]{Bos96}
+J.-B. Bost.
+\newblock P{\'e}riodes et isog{\'e}nies des vari{\'e}t{\'e}s ab{\'e}liennes sur
+  les corps de nombres (d'apr{\`e}s {D}.~{M}asser et {G}.~{W}{\"u}stholz).
+\newblock {\em Ast{\'e}risque}, 237:115--161, 1996.
+\newblock S{\'e}minaire Bourbaki, Exp.~795.
+
+\bibitem[Che13]{Che13}
+Y.~Chen.
+\newblock {\em R{\'e}duction de r{\'e}seau et s{\'e}curit{\'e} concr{\`e}te du
+  chiffrement compl{\`e}tement homomorphe}.
+\newblock PhD thesis, Universit{\'e} Paris Diderot (Paris 7), 2013.
+
+\bibitem[DPPvW22]{DPPvW22}
+L.~Ducas, E.~W. Postlethwaite, L.~N. Pulles, and W.~van Woerden.
+\newblock Hawk: module {LIP} makes lattice signatures fast, compact and simple.
+\newblock In {\em Proceedings of ASIACRYPT 2022}, pages 65--94, 2022.
+\newblock IACR ePrint 2022/1155.
+
+\bibitem[Duc24]{Duc24}
+L.~Ducas.
+\newblock Provable lattice reduction of $\mathbb{Z}^n$ with blocksize $n/2$.
+\newblock {\em Designs, Codes and Cryptography}, 92:909--916, 2024.
+\newblock IACR ePrint 2023/447.
+
+\bibitem[FHK{\etalchar{+}}20]{FHK+20}
+P.-A. Fouque, J.~Hoffstein, P.~Kirchner, V.~Lyubashevsky, T.~Pornin, T.~Prest,
+  T.~Ricosset, G.~Seiler, W.~Whyte, and Z.~Zhang.
+\newblock Falcon: fast-{F}ourier lattice-based compact signatures over {NTRU}.
+\newblock Specification v1.2, NIST PQC Standardization Round~3, 2020.
+
+\bibitem[Gas00]{Gas00}
+C.~Gasbarri.
+\newblock Heights and geometric invariant theory.
+\newblock {\em Forum Mathematicum}, 12:135--153, 2000.
+\newblock arXiv:alg-geom/9701017.
+
+\bibitem[GP17]{GP17}
+E.~Grigorescu and C.~Peikert.
+\newblock List-decoding {B}arnes--{W}all lattices.
+\newblock {\em Computational Complexity}, 26:365--392, 2017.
+\newblock arXiv:1112.1994.
+
+\bibitem[GR13]{GR13}
+{\'E}.~Gaudron and G.~R{\'e}mond.
+\newblock Minima, pentes et alg{\`e}bre tensorielle.
+\newblock {\em Israel Journal of Mathematics}, 195:565--591, 2013.
+\newblock arXiv:1109.2812.
+
+\bibitem[Gra84]{Gra84}
+D.~R. Grayson.
+\newblock Reduction theory using semistability.
+\newblock {\em Commentarii Mathematici Helvetici}, 59:600--634, 1984.
+
+\bibitem[KL78]{KL78}
+G.~A. Kabatiansky and V.~I. Levenshtein.
+\newblock On bounds for packings on a sphere and in space.
+\newblock {\em Problems of Information Transmission}, 14(1):1--17, 1978.
+\newblock Translated from \emph{Problemy Peredachi Informatsii} 14(1):3--25.
+
+\bibitem[LRR26]{LRR26}
+B.~Letwin, V.~Reis, and T.~Rothvoss.
+\newblock Strongly log-concave measures and lattices.
+\newblock arXiv:2610.29238v2, 2026.
+
+\bibitem[Mac17]{Mac14}
+M.~Maculan.
+\newblock Height on {GIT} quotients and {K}empf--{N}ess theory.
+\newblock {\em M{\'e}moires de la Soci{\'e}t{\'e} Math{\'e}matique de France},
+  152, 2017.
+\newblock Preprint arXiv:1411.6786.
+
+\bibitem[{Nat}24a]{Nat24a}
+{National Institute of Standards and Technology}.
+\newblock Module-lattice-based digital signature standard.
+\newblock FIPS PUB 204, U.S. Department of Commerce, 2024.
+
+\bibitem[{Nat}24b]{Nat24b}
+{National Institute of Standards and Technology}.
+\newblock Module-lattice-based key-encapsulation mechanism standard.
+\newblock FIPS PUB 203, U.S. Department of Commerce, 2024.
+
+\bibitem[Pei09]{Pei09}
+C.~Peikert.
+\newblock Public-key cryptosystems from the worst-case shortest vector problem.
+\newblock In {\em Proceedings of STOC 2009}, pages 333--342, 2009.
+
+\bibitem[Reg09]{Reg09}
+O.~Regev.
+\newblock On lattices, learning with errors, random linear codes, and
+  cryptography.
+\newblock {\em Journal of the ACM}, 56(6):34:1--34:40, 2009.
+\newblock Revised version arXiv:2401.03703.
+
+\bibitem[RSD24]{RSD24}
+O.~Regev and N.~Stephens-Davidowitz.
+\newblock A reverse {M}inkowski theorem.
+\newblock {\em Annals of Mathematics}, 199:1--49, 2024.
+\newblock Preprint arXiv:1611.05979.
+
+\bibitem[Stu76]{Stu76}
+U.~Stuhler.
+\newblock Eine {B}emerkung zur {R}eduktionstheorie quadratischer {F}ormen.
+\newblock {\em Archiv der Mathematik}, 27:604--610, 1976.
+
+\end{thebibliography}
