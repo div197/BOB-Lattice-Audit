@@ -1,0 +1,528 @@
+{
+  "P15_A_delta5_k5_Q5_and_J4": {
+    "dim_wedge5_wedge2_Q5": 252,
+    "sl5_irrep_dims": [
+      126,
+      126
+    ],
+    "c3_eigenvalues": [
+      180,
+      240
+    ],
+    "c3_max_commutator": 0,
+    "minimal_projector_denom_D5": 10,
+    "so5_casimir_mults": {
+      "6": 20,
+      "12": 70,
+      "20": 162
+    },
+    "q5_signature": [
+      126,
+      126
+    ],
+    "plucker_q5_max_rel_err_200": 5.015e-17,
+    "plucker_moment_max_rel_err_200": 9.301e-17,
+    "sl5_j4_max_rel_invariance_err": 4.268e-11,
+    "z252_25_IA_integer_samples": 50,
+    "coord_planes_C5_unit_count": 12,
+    "coord_planes_zero_count": 240,
+    "gr5_Z10_integer_J4_checked": 300,
+    "gr5_Z10_nonzero_count": 300,
+    "gr5_Z10_max_abs_J4_over_norm4": 0.533722,
+    "gr5_R10_opt_min_J4": -0.655098,
+    "gr5_R10_opt_max_J4": 0.999995,
+    "analytic_IA_op_bound": 55.0,
+    "analytic_J4_op_bound": 68.75,
+    "andre_k5_j4_excess_ub": 0.211524,
+    "gaudron_remond_half_ln2": 0.346574,
+    "strictly_beats_gaudron_remond": true
+  },
+  "P15_B_specht3row_bost3x4": {
+    "n_poly_sos_verified": true,
+    "ck_diff_monomials_all_positive": true,
+    "ck_diff_const_term": 40320,
+    "ck_diff_min_coeff": 12,
+    "a1_to_a4_exact_prime_checks": [
+      {
+        "a": 1,
+        "dim": 1,
+        "prime_exponents": {
+          "2": 1,
+          "3": 1
+        },
+        "sum_c_k": 3
+      },
+      {
+        "a": 2,
+        "dim": 5,
+        "prime_exponents": {
+          "2": 14,
+          "3": 6
+        },
+        "sum_c_k": 6
+      },
+      {
+        "a": 3,
+        "dim": 42,
+        "prime_exponents": {
+          "2": 126,
+          "3": 63,
+          "5": 21
+        },
+        "sum_c_k": 9
+      },
+      {
+        "a": 4,
+        "dim": 462,
+        "prime_exponents": {
+          "2": 1430,
+          "3": 935,
+          "5": 374
+        },
+        "sum_c_k": 12
+      }
+    ],
+    "max_ck_over_8k_kge2_a_le_60": 0.824003,
+    "bost_3x4_global_eps": 0.102991,
+    "a0_conservative_div_2a": 552,
+    "val_at_552_div_2a": 0.102956,
+    "a0_per_copy_div_6a": 48,
+    "val_at_48_div_6a": 0.102778,
+    "elementary_a2400_K30_frac": "61/620",
+    "elementary_a2400_K30_val": 0.098387
+  },
+  "P15_C_mldsa87_wall_and_crypto": {
+    "mldsa87_table_lean": {
+      "q": 8380417,
+      "n": 256,
+      "d": 7,
+      "m": 8,
+      "V": 2.0,
+      "Vp_table": 5620369.0,
+      "B0_table": 1.75,
+      "max_eta_table": 0.099874,
+      "FirstTerm_at_max_eta_table": 525.74,
+      "FirstTerm_at_eta_001": 52384.47
+    },
+    "mldsa87_tightened": {
+      "Vp_exact": 5592406.8327,
+      "B0_min": 1.732896,
+      "max_eta_exact": 0.101793,
+      "splitting_sum": 1.00003055,
+      "hoeffding_only_eta_floor": 0.057057,
+      "hoeffding_only_J_floor": 89,
+      "eta_sweep": [
+        {
+          "eta": 0.055,
+          "eta_lat": 0.019046,
+          "prob_ndMin_delta001": 0.10628,
+          "prob_ndMin_delta050": 40.0878,
+          "prob_norm_B0min": 1.0503,
+          "sum_delta001": 1.1566,
+          "gamma0_max": 1.032966,
+          "leastListIndex_J": 84,
+          "list_exp_Jplus1_sq": 7225
+        },
+        {
+          "eta": 0.0599,
+          "eta_lat": 0.020778,
+          "prob_ndMin_delta001": 0.068225,
+          "prob_ndMin_delta050": 25.733,
+          "prob_norm_B0min": 0.9316,
+          "sum_delta001": 0.9999,
+          "gamma0_max": 1.029464,
+          "leastListIndex_J": 96,
+          "list_exp_Jplus1_sq": 9409
+        },
+        {
+          "eta": 0.06,
+          "eta_lat": 0.020813,
+          "prob_ndMin_delta001": 0.067609,
+          "prob_ndMin_delta050": 25.5008,
+          "prob_norm_B0min": 0.9293,
+          "sum_delta001": 0.9969,
+          "gamma0_max": 1.029392,
+          "leastListIndex_J": 97,
+          "list_exp_Jplus1_sq": 9604
+        },
+        {
+          "eta": 0.08,
+          "eta_lat": 0.027939,
+          "prob_ndMin_delta001": 0.01091,
+          "prob_ndMin_delta050": 4.115,
+          "prob_norm_B0min": 0.512,
+          "sum_delta001": 0.5229,
+          "gamma0_max": 1.01522,
+          "leastListIndex_J": 211,
+          "list_exp_Jplus1_sq": 44944
+        },
+        {
+          "eta": 0.098,
+          "eta_lat": 0.034428,
+          "prob_ndMin_delta001": 0.0020717,
+          "prob_ndMin_delta050": 0.7814,
+          "prob_norm_B0min": 0.2588,
+          "sum_delta001": 0.2609,
+          "gamma0_max": 1.002633,
+          "leastListIndex_J": 1593,
+          "list_exp_Jplus1_sq": 2540836
+        },
+        {
+          "eta": 0.1,
+          "eta_lat": 0.035153,
+          "prob_ndMin_delta001": 0.0017206,
+          "prob_ndMin_delta050": 0.649,
+          "prob_norm_B0min": 0.2379,
+          "sum_delta001": 0.2396,
+          "gamma0_max": 1.001244,
+          "leastListIndex_J": 3709,
+          "list_exp_Jplus1_sq": 13764100
+        }
+      ]
+    },
+    "rsa_2048_collapse": {
+      "bits": 2048,
+      "gnfs_log2_ops": 116.88,
+      "shor_b3_log2_ops": 33,
+      "regev_b15_log2_ops": 16.5
+    },
+    "part5_uncond_crossovers_ref": {
+      "part1_uncond_vs_0146m": 5450,
+      "part1_uncond_vs_01235m": 6590,
+      "part5_base_vs_0146m": 4700,
+      "part5_uncond_vs_0146m": 2942,
+      "part5_base_vs_01235m": 5900,
+      "part5_uncond_vs_01235m": 3549
+    }
+  },
+  "P15_D_all_32_lean_and_clean": {
+    "total_certs": 32,
+    "all_passed": true,
+    "formal_math_clean": true,
+    "total_compile_s": 52.56,
+    "max_rss_mb": 1232.8,
+    "certs": [
+      {
+        "file": "Bead105_Minkowski4.lean",
+        "lines": 130,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.55,
+        "rss_mb": 420.3,
+        "pass": true
+      },
+      {
+        "file": "Bead106_Parallelogram.lean",
+        "lines": 95,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.23,
+        "rss_mb": 416.8,
+        "pass": true
+      },
+      {
+        "file": "Bead107_Remark64.lean",
+        "lines": 177,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.22,
+        "rss_mb": 423.9,
+        "pass": true
+      },
+      {
+        "file": "Bead109_LRR26_GapSVP.lean",
+        "lines": 70,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.17,
+        "rss_mb": 398.2,
+        "pass": true
+      },
+      {
+        "file": "Bead110_Prop38_TightKappa.lean",
+        "lines": 57,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.17,
+        "rss_mb": 402.5,
+        "pass": true
+      },
+      {
+        "file": "Bead111_AndreRank4.lean",
+        "lines": 215,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.37,
+        "rss_mb": 434.3,
+        "pass": true
+      },
+      {
+        "file": "Bead112_Prop74_TightR.lean",
+        "lines": 59,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.18,
+        "rss_mb": 402.9,
+        "pass": true
+      },
+      {
+        "file": "Bead113_P04_FullSharp.lean",
+        "lines": 52,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.17,
+        "rss_mb": 403.6,
+        "pass": true
+      },
+      {
+        "file": "Bead114_Prob232_BlackBox.lean",
+        "lines": 48,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.15,
+        "rss_mb": 396.9,
+        "pass": true
+      },
+      {
+        "file": "Bead115_AndreAllDimK1.lean",
+        "lines": 234,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.35,
+        "rss_mb": 446.5,
+        "pass": true
+      },
+      {
+        "file": "Bead116_Delta5_Plucker.lean",
+        "lines": 357,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.35,
+        "rss_mb": 555.1,
+        "pass": true
+      },
+      {
+        "file": "Bead117_Part3_WeylSlack.lean",
+        "lines": 390,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.42,
+        "rss_mb": 436.3,
+        "pass": true
+      },
+      {
+        "file": "Bead118_Delta5_All15HN_Frames.lean",
+        "lines": 184,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.34,
+        "rss_mb": 430.9,
+        "pass": true
+      },
+      {
+        "file": "Bead119_Downstream_TheoremA.lean",
+        "lines": 153,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.24,
+        "rss_mb": 411.9,
+        "pass": true
+      },
+      {
+        "file": "Bead120_Delta5_K4_Dichotomy.lean",
+        "lines": 182,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 2.17,
+        "rss_mb": 957.6,
+        "pass": true
+      },
+      {
+        "file": "Bead121_KEM_LRR26_Bridge.lean",
+        "lines": 114,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.69,
+        "rss_mb": 402.0,
+        "pass": true
+      },
+      {
+        "file": "Bead122_Rankin_Universal_AndreBost.lean",
+        "lines": 79,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.24,
+        "rss_mb": 421.1,
+        "pass": true
+      },
+      {
+        "file": "Bead123_RS24_LRR26_130Collapse.lean",
+        "lines": 110,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.58,
+        "rss_mb": 415.4,
+        "pass": true
+      },
+      {
+        "file": "Bead124_P03_AdviceBarrier_And_P01Rank4.lean",
+        "lines": 136,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.23,
+        "rss_mb": 412.8,
+        "pass": true
+      },
+      {
+        "file": "Bead125_P02_TheoremAB_Remark311_Slack.lean",
+        "lines": 206,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.28,
+        "rss_mb": 418.8,
+        "pass": true
+      },
+      {
+        "file": "Bead126_P03_Blaschke_P04_Wallis32.lean",
+        "lines": 148,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.48,
+        "rss_mb": 423.8,
+        "pass": true
+      },
+      {
+        "file": "Bead127_Bost2x5_SingularPencil_DoubleAbel.lean",
+        "lines": 129,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.35,
+        "rss_mb": 421.2,
+        "pass": true
+      },
+      {
+        "file": "Bead128_MehlerHermite_LRR26_Sub10Collapse.lean",
+        "lines": 198,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.37,
+        "rss_mb": 436.0,
+        "pass": true
+      },
+      {
+        "file": "Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean",
+        "lines": 102,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.23,
+        "rss_mb": 405.6,
+        "pass": true
+      },
+      {
+        "file": "Bead130_DoubleContour_Sub7_2eLowerBound.lean",
+        "lines": 208,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.38,
+        "rss_mb": 532.2,
+        "pass": true
+      },
+      {
+        "file": "Bead131_Cyclic_Prop74_TraceWall_And_C7Cascade.lean",
+        "lines": 128,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.95,
+        "rss_mb": 407.3,
+        "pass": true
+      },
+      {
+        "file": "Bead132_DoubleContour_C6_And_575_All9NIST.lean",
+        "lines": 397,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 12.45,
+        "rss_mb": 1232.8,
+        "pass": true
+      },
+      {
+        "file": "Bead133_Bost2x5_MinDisc3_And_Prop74Breakdown.lean",
+        "lines": 133,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.62,
+        "rss_mb": 437.6,
+        "pass": true
+      },
+      {
+        "file": "Bead134_Hybrid550_And_KEMLaws_PotentialWall.lean",
+        "lines": 461,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 20.54,
+        "rss_mb": 824.8,
+        "pass": true
+      },
+      {
+        "file": "Bead135_SpechtLattice_Arakelov_Bost2x5_And_Andre.lean",
+        "lines": 366,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.3,
+        "rss_mb": 457.7,
+        "pass": true
+      },
+      {
+        "file": "Bead136_Delta5_K5_Split126_Q5_And_J4.lean",
+        "lines": 205,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.91,
+        "rss_mb": 508.6,
+        "pass": true
+      },
+      {
+        "file": "Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean",
+        "lines": 635,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.88,
+        "rss_mb": 490.3,
+        "pass": true
+      }
+    ]
+  },
+  "elapsed_sec": 77.14
+}
