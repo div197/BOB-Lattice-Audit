@@ -17,7 +17,7 @@
 2. [Executive Breakthrough Summary Across All Four Papers](#executive-breakthrough-summary-across-all-four-papers)
 3. [Taxonomic Audit Matrix: Tightenable Proof Slack vs. Structural Walls vs. Open Frontiers](#taxonomic-audit-matrix-tightenable-proof-slack-vs-structural-walls-vs-open-frontiers)
 4. [Six Core Breakthrough Families (Phases I–XVII)](#six-core-breakthrough-families-phases-ixvii)
-   - [1. Unconditional $`507\times`$ Dual-Norm Compression, `Prop 7.4` Bloat/Trace Wall, & `Part 5` Crossover](#1-unconditional-507x-dual-norm-compression-prop-74-bloattrace-wall--part-5-crossover)
+   - [1. Unconditional $`507\times`$ Dual-Norm Compression, `Prop 7.4` Bloat/Trace Wall, & `Part 5` Crossover](#1-unconditional-507times-dual-norm-compression-prop-74-bloattrace-wall--part-5-crossover)
    - [2. Arakelov–André & Bost Tensor-Height Theory and the Phase XV–XVII $`\mathrm{Spec}\,\mathbb{Z}`$ Klein Ring $`(J_4, F_{12}, T_{30})`$](#2-arakelovandré--bost-tensor-height-theory-and-the-phase-xvxvii-mathrmspecmathbbz-klein-ring-j_4-f_12-t_30)
    - [3. Part 3 Bootstrap / Weyl Formal Slack Removal & Downstream `Theorem A` Cascade](#3-part-3-bootstrap--weyl-formal-slack-removal--downstream-theorem-a-cascade)
    - [4. Constructive `[LRR26]` Crossovers, Hybrid Double-Contour $`130 \to 5.50`$ (`+1.17%` of $`2e`$), `KEM/Laws`, & `ML-DSA-87` List Wall](#4-constructive-lrr26-crossovers-hybrid-double-contour-130-to-550-117-of-2e-kemlaws--ml-dsa-87-list-wall)
