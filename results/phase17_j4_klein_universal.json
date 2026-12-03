@@ -1,0 +1,402 @@
+{
+  "P17_A_zariski_dominance_and_integrality": {
+    "det_J1_pgl5_t0": -73205,
+    "det_J2_mod625": -29282,
+    "det_J3_t0eq2": -260642,
+    "spec_Z_gcd": 1,
+    "det2_inv_mod_625": 457,
+    "K_W_u_nonzeros": [
+      60,
+      120,
+      60
+    ],
+    "K_W_u_odd_entries": 0,
+    "dense_int_planes_tested": 50,
+    "all_80_div_val80": true,
+    "all_76250_div_F12_numer": true,
+    "all_50_T30_sq_exact_squares": true,
+    "sl5_covolume1_trials": 20,
+    "max_sl5_j4_rel_diff": 3.491e-14,
+    "max_sl5_f12_rel_diff": 7.327e-13
+  },
+  "P17_B_klein_ring_syzygy_and_sharp_f12": {
+    "klein_syzygy_exact": true,
+    "R4_divides_H20_t5_deg16_cofactor": true,
+    "R4_real_j0_roots": [
+      -2.956295201,
+      -1.209056927,
+      0.338261213,
+      0.827090915
+    ],
+    "sharp_luna_F12_ratio_exact": "3125/14348907",
+    "sharp_luna_F12_ratio": 0.000217786623,
+    "roots_attainment_err": 5.15e-19,
+    "j4_zero_f12_nonzero_min_f": 3,
+    "j4_zero_f12_nonzero_det_lower": 4.896078,
+    "j4_zero_f12_nonzero_int_det_floor": 5,
+    "slice_tr6_max_err": 0.0
+  },
+  "P17_C_offslice_nindaka_and_f12_stress": {
+    "nindaka_v2w5_val80_mod5_residues": [
+      0,
+      2,
+      3
+    ],
+    "global_gr_opt_starts_per_target": 30,
+    "observed_max_abs_F12_over_norm12": 4.41081e-07,
+    "sharp_luna_bound_5_27_pow5": 0.000217786623,
+    "F12_exceptions_above_luna_bound": 0,
+    "observed_min_T30_sq_over_norm12": 2.145e-11,
+    "T30_sq_negative_exceptions": 0
+  },
+  "P17_D_all_34_lean_and_clean": {
+    "total_certs": 34,
+    "all_passed": true,
+    "formal_math_clean": true,
+    "total_compile_s": 86.9,
+    "max_rss_mb": 1053.3,
+    "certs": [
+      {
+        "file": "Bead105_Minkowski4.lean",
+        "lines": 130,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 2.5,
+        "rss_mb": 419.6,
+        "pass": true
+      },
+      {
+        "file": "Bead106_Parallelogram.lean",
+        "lines": 95,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.73,
+        "rss_mb": 416.7,
+        "pass": true
+      },
+      {
+        "file": "Bead107_Remark64.lean",
+        "lines": 177,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.43,
+        "rss_mb": 423.2,
+        "pass": true
+      },
+      {
+        "file": "Bead109_LRR26_GapSVP.lean",
+        "lines": 70,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.41,
+        "rss_mb": 399.3,
+        "pass": true
+      },
+      {
+        "file": "Bead110_Prop38_TightKappa.lean",
+        "lines": 57,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.35,
+        "rss_mb": 402.8,
+        "pass": true
+      },
+      {
+        "file": "Bead111_AndreRank4.lean",
+        "lines": 215,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.85,
+        "rss_mb": 433.9,
+        "pass": true
+      },
+      {
+        "file": "Bead112_Prop74_TightR.lean",
+        "lines": 59,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.46,
+        "rss_mb": 403.2,
+        "pass": true
+      },
+      {
+        "file": "Bead113_P04_FullSharp.lean",
+        "lines": 52,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.39,
+        "rss_mb": 405.4,
+        "pass": true
+      },
+      {
+        "file": "Bead114_Prob232_BlackBox.lean",
+        "lines": 48,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.29,
+        "rss_mb": 397.3,
+        "pass": true
+      },
+      {
+        "file": "Bead115_AndreAllDimK1.lean",
+        "lines": 234,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.78,
+        "rss_mb": 446.2,
+        "pass": true
+      },
+      {
+        "file": "Bead116_Delta5_Plucker.lean",
+        "lines": 357,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 2.63,
+        "rss_mb": 534.4,
+        "pass": true
+      },
+      {
+        "file": "Bead117_Part3_WeylSlack.lean",
+        "lines": 390,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.93,
+        "rss_mb": 435.1,
+        "pass": true
+      },
+      {
+        "file": "Bead118_Delta5_All15HN_Frames.lean",
+        "lines": 184,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.61,
+        "rss_mb": 430.2,
+        "pass": true
+      },
+      {
+        "file": "Bead119_Downstream_TheoremA.lean",
+        "lines": 153,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.59,
+        "rss_mb": 412.1,
+        "pass": true
+      },
+      {
+        "file": "Bead120_Delta5_K4_Dichotomy.lean",
+        "lines": 182,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 4.11,
+        "rss_mb": 935.5,
+        "pass": true
+      },
+      {
+        "file": "Bead121_KEM_LRR26_Bridge.lean",
+        "lines": 114,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.58,
+        "rss_mb": 403.4,
+        "pass": true
+      },
+      {
+        "file": "Bead122_Rankin_Universal_AndreBost.lean",
+        "lines": 79,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.64,
+        "rss_mb": 421.9,
+        "pass": true
+      },
+      {
+        "file": "Bead123_RS24_LRR26_130Collapse.lean",
+        "lines": 110,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.13,
+        "rss_mb": 416.1,
+        "pass": true
+      },
+      {
+        "file": "Bead124_P03_AdviceBarrier_And_P01Rank4.lean",
+        "lines": 136,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.49,
+        "rss_mb": 413.0,
+        "pass": true
+      },
+      {
+        "file": "Bead125_P02_TheoremAB_Remark311_Slack.lean",
+        "lines": 206,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.65,
+        "rss_mb": 419.3,
+        "pass": true
+      },
+      {
+        "file": "Bead126_P03_Blaschke_P04_Wallis32.lean",
+        "lines": 148,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.88,
+        "rss_mb": 423.4,
+        "pass": true
+      },
+      {
+        "file": "Bead127_Bost2x5_SingularPencil_DoubleAbel.lean",
+        "lines": 129,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.74,
+        "rss_mb": 420.2,
+        "pass": true
+      },
+      {
+        "file": "Bead128_MehlerHermite_LRR26_Sub10Collapse.lean",
+        "lines": 198,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 2.7,
+        "rss_mb": 435.9,
+        "pass": true
+      },
+      {
+        "file": "Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean",
+        "lines": 102,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.48,
+        "rss_mb": 406.9,
+        "pass": true
+      },
+      {
+        "file": "Bead130_DoubleContour_Sub7_2eLowerBound.lean",
+        "lines": 208,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 2.93,
+        "rss_mb": 545.8,
+        "pass": true
+      },
+      {
+        "file": "Bead131_Cyclic_Prop74_TraceWall_And_C7Cascade.lean",
+        "lines": 128,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 2.88,
+        "rss_mb": 404.3,
+        "pass": true
+      },
+      {
+        "file": "Bead132_DoubleContour_C6_And_575_All9NIST.lean",
+        "lines": 397,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 20.03,
+        "rss_mb": 1053.3,
+        "pass": true
+      },
+      {
+        "file": "Bead133_Bost2x5_MinDisc3_And_Prop74Breakdown.lean",
+        "lines": 133,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.47,
+        "rss_mb": 432.0,
+        "pass": true
+      },
+      {
+        "file": "Bead134_Hybrid550_And_KEMLaws_PotentialWall.lean",
+        "lines": 461,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 21.66,
+        "rss_mb": 939.5,
+        "pass": true
+      },
+      {
+        "file": "Bead135_SpechtLattice_Arakelov_Bost2x5_And_Andre.lean",
+        "lines": 366,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.35,
+        "rss_mb": 461.9,
+        "pass": true
+      },
+      {
+        "file": "Bead136_Delta5_K5_Split126_Q5_And_J4.lean",
+        "lines": 205,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.41,
+        "rss_mb": 508.4,
+        "pass": true
+      },
+      {
+        "file": "Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean",
+        "lines": 635,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.15,
+        "rss_mb": 496.5,
+        "pass": true
+      },
+      {
+        "file": "Bead138_Delta5_K5_J4_GrassmannSharp.lean",
+        "lines": 820,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 3.06,
+        "rss_mb": 628.6,
+        "pass": true
+      },
+      {
+        "file": "Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean",
+        "lines": 2003,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 5.61,
+        "rss_mb": 703.3,
+        "pass": true
+      }
+    ]
+  },
+  "elapsed_sec": 110.69
+}
