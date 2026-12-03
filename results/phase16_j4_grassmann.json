@@ -1,0 +1,587 @@
+{
+  "P16_A_global_grassmann_stress": {
+    "total_multistart_runs": 520,
+    "max_starts": 260,
+    "min_starts": 260,
+    "global_max_J4_over_norm4": 1.0,
+    "max_excess_above_one": 2.22e-16,
+    "max_starts_at_one": 260,
+    "global_min_J4_over_norm4": -0.655098040283,
+    "min_starts_at_global_min": 260,
+    "kempf_ness_flows_tested": 12,
+    "kempf_ness_tight_mu_lt_1e6": 6,
+    "kempf_ness_max_klein_curve_dist": 0.002809,
+    "kempf_ness_samples": [
+      {
+        "idx": 0,
+        "mu_norm": 2.3e-08,
+        "J4_over_norm4": 0.42653767,
+        "125_TF_sq": 1.482163,
+        "matched_slice_t": 0.975,
+        "curve_dist": 9.26e-06
+      },
+      {
+        "idx": 3,
+        "mu_norm": 7.68e-09,
+        "J4_over_norm4": 0.65967381,
+        "125_TF_sq": 1.459149,
+        "matched_slice_t": -0.305,
+        "curve_dist": 0.000237
+      },
+      {
+        "idx": 4,
+        "mu_norm": 9.75e-11,
+        "J4_over_norm4": 0.04407344,
+        "125_TF_sq": 1.542705,
+        "matched_slice_t": -1.19,
+        "curve_dist": 0.000957
+      },
+      {
+        "idx": 8,
+        "mu_norm": 8.58e-11,
+        "J4_over_norm4": 0.06306565,
+        "125_TF_sq": 1.542165,
+        "matched_slice_t": 0.325,
+        "curve_dist": 0.00281
+      },
+      {
+        "idx": 10,
+        "mu_norm": 1.32e-07,
+        "J4_over_norm4": 0.51824892,
+        "125_TF_sq": 1.446495,
+        "matched_slice_t": -0.985,
+        "curve_dist": 0.000833
+      }
+    ]
+  },
+  "P16_B_hessian_and_klein_luna_slice": {
+    "hessian_entries_set": [
+      -4,
+      0
+    ],
+    "hessian_trace": -100,
+    "hessian_frob_sq": 720,
+    "hessian_eigvals_mults": {
+      "-8": 10,
+      "-4": 5,
+      "0": 10
+    },
+    "so5_orbit_kernel_dim": 10,
+    "luna_slice_5d_verified": [
+      {
+        "t_vec": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "s_prod": 0,
+        "J4_exact": 1,
+        "norm_sq": 1
+      },
+      {
+        "t_vec": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_prod": 1,
+        "J4_exact": 496,
+        "norm_sq": 32
+      },
+      {
+        "t_vec": [
+          -1,
+          -1,
+          1,
+          1,
+          1
+        ],
+        "s_prod": 1,
+        "J4_exact": 496,
+        "norm_sq": 32
+      },
+      {
+        "t_vec": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_prod": 2,
+        "J4_exact": 3361,
+        "norm_sq": 80
+      },
+      {
+        "t_vec": [
+          2,
+          -1,
+          1,
+          1,
+          1
+        ],
+        "s_prod": -2,
+        "J4_exact": 625,
+        "norm_sq": 80
+      },
+      {
+        "t_vec": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "s_prod": 32,
+        "J4_exact": 9018241,
+        "norm_sq": 3125
+      },
+      {
+        "t_vec": [
+          -2,
+          -2,
+          -2,
+          -2,
+          -2
+        ],
+        "s_prod": -32,
+        "J4_exact": -5909375,
+        "norm_sq": 3125
+      },
+      {
+        "t_vec": [
+          2,
+          -1,
+          3,
+          1,
+          -1
+        ],
+        "s_prod": 6,
+        "J4_exact": 66961,
+        "norm_sq": 400
+      }
+    ],
+    "moment_map_poly_coeffs_max_abs": [
+      2.22e-16,
+      0.0,
+      2.22e-16
+    ],
+    "slice_critical_points": [
+      {
+        "t": -1.793604493335,
+        "ratio": -0.655098040283
+      },
+      {
+        "t": -0.61803398875,
+        "ratio": 1.0
+      },
+      {
+        "t": -0.28407904384,
+        "ratio": 0.655098040283
+      },
+      {
+        "t": 0.0,
+        "ratio": 1.0
+      },
+      {
+        "t": 0.557536515835,
+        "ratio": -0.655098040283
+      },
+      {
+        "t": 1.61803398875,
+        "ratio": 1.0
+      },
+      {
+        "t": 3.52014702134,
+        "ratio": 0.655098040283
+      }
+    ],
+    "equianharmonic_j0_stable_roots": [
+      {
+        "s": 0.38704927,
+        "t": 0.82709092
+      },
+      {
+        "s": -2.5836504,
+        "t": -1.20905693
+      },
+      {
+        "s": 0.00442854,
+        "t": 0.33826121
+      },
+      {
+        "s": -225.80782742,
+        "t": -2.9562952
+      }
+    ]
+  },
+  "P16_C_denom80_and_integrality": {
+    "denom_reduction_8000_to_80_max_diff": 0,
+    "K_symmetric_max_diff": 0,
+    "dim_T_span_Gr5_10": 275,
+    "dim_T_span_R252": 324,
+    "spectral_odd_trace_max_err": 4.73e-16,
+    "spectral_double_pair_max_err": 2.69e-16,
+    "coord_planes_C5_unit": 12,
+    "coord_planes_zero": 240,
+    "dense_int_planes_checked": 2000,
+    "dense_int_nonzero": 2000,
+    "dense_int_max_det_round_err": 9.46e-11,
+    "dense_int_min_J4_over_norm4": -0.262555,
+    "dense_int_max_J4_over_norm4": 0.440903,
+    "bareiss_skew_int_checked": 100,
+    "bareiss_nonzero": 100,
+    "gaussian_int_Z_i_checked": 5,
+    "f2_parity_checks": 100,
+    "total_integral_checks": 2357,
+    "fractional_exceptions": 0,
+    "elapsed_int_audit_s": 12.08,
+    "conditional_andre_k5_excess_if_unit_bound": 0.0,
+    "unconditional_global_k5_excess_bead136": 0.211524,
+    "gaudron_remond_excess": 0.346574
+  },
+  "P16_D_all_33_lean_and_clean": {
+    "total_certs": 33,
+    "all_passed": true,
+    "formal_math_clean": true,
+    "total_compile_s": 47.42,
+    "max_rss_mb": 1315.3,
+    "certs": [
+      {
+        "file": "Bead105_Minkowski4.lean",
+        "lines": 130,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.61,
+        "rss_mb": 421.7,
+        "pass": true
+      },
+      {
+        "file": "Bead106_Parallelogram.lean",
+        "lines": 95,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.25,
+        "rss_mb": 416.5,
+        "pass": true
+      },
+      {
+        "file": "Bead107_Remark64.lean",
+        "lines": 177,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.24,
+        "rss_mb": 425.3,
+        "pass": true
+      },
+      {
+        "file": "Bead109_LRR26_GapSVP.lean",
+        "lines": 70,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.17,
+        "rss_mb": 397.5,
+        "pass": true
+      },
+      {
+        "file": "Bead110_Prop38_TightKappa.lean",
+        "lines": 57,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.17,
+        "rss_mb": 400.9,
+        "pass": true
+      },
+      {
+        "file": "Bead111_AndreRank4.lean",
+        "lines": 215,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.35,
+        "rss_mb": 434.7,
+        "pass": true
+      },
+      {
+        "file": "Bead112_Prop74_TightR.lean",
+        "lines": 59,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.18,
+        "rss_mb": 402.3,
+        "pass": true
+      },
+      {
+        "file": "Bead113_P04_FullSharp.lean",
+        "lines": 52,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.16,
+        "rss_mb": 404.3,
+        "pass": true
+      },
+      {
+        "file": "Bead114_Prob232_BlackBox.lean",
+        "lines": 48,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.16,
+        "rss_mb": 396.8,
+        "pass": true
+      },
+      {
+        "file": "Bead115_AndreAllDimK1.lean",
+        "lines": 234,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.34,
+        "rss_mb": 445.9,
+        "pass": true
+      },
+      {
+        "file": "Bead116_Delta5_Plucker.lean",
+        "lines": 357,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.39,
+        "rss_mb": 555.2,
+        "pass": true
+      },
+      {
+        "file": "Bead117_Part3_WeylSlack.lean",
+        "lines": 390,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.35,
+        "rss_mb": 435.4,
+        "pass": true
+      },
+      {
+        "file": "Bead118_Delta5_All15HN_Frames.lean",
+        "lines": 184,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.33,
+        "rss_mb": 431.0,
+        "pass": true
+      },
+      {
+        "file": "Bead119_Downstream_TheoremA.lean",
+        "lines": 153,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.29,
+        "rss_mb": 413.4,
+        "pass": true
+      },
+      {
+        "file": "Bead120_Delta5_K4_Dichotomy.lean",
+        "lines": 182,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 2.49,
+        "rss_mb": 938.0,
+        "pass": true
+      },
+      {
+        "file": "Bead121_KEM_LRR26_Bridge.lean",
+        "lines": 114,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.74,
+        "rss_mb": 403.0,
+        "pass": true
+      },
+      {
+        "file": "Bead122_Rankin_Universal_AndreBost.lean",
+        "lines": 79,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.24,
+        "rss_mb": 421.1,
+        "pass": true
+      },
+      {
+        "file": "Bead123_RS24_LRR26_130Collapse.lean",
+        "lines": 110,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.59,
+        "rss_mb": 415.8,
+        "pass": true
+      },
+      {
+        "file": "Bead124_P03_AdviceBarrier_And_P01Rank4.lean",
+        "lines": 136,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.23,
+        "rss_mb": 412.5,
+        "pass": true
+      },
+      {
+        "file": "Bead125_P02_TheoremAB_Remark311_Slack.lean",
+        "lines": 206,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.32,
+        "rss_mb": 421.5,
+        "pass": true
+      },
+      {
+        "file": "Bead126_P03_Blaschke_P04_Wallis32.lean",
+        "lines": 148,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.39,
+        "rss_mb": 424.1,
+        "pass": true
+      },
+      {
+        "file": "Bead127_Bost2x5_SingularPencil_DoubleAbel.lean",
+        "lines": 129,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.39,
+        "rss_mb": 421.8,
+        "pass": true
+      },
+      {
+        "file": "Bead128_MehlerHermite_LRR26_Sub10Collapse.lean",
+        "lines": 198,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.51,
+        "rss_mb": 434.9,
+        "pass": true
+      },
+      {
+        "file": "Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean",
+        "lines": 102,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.26,
+        "rss_mb": 406.2,
+        "pass": true
+      },
+      {
+        "file": "Bead130_DoubleContour_Sub7_2eLowerBound.lean",
+        "lines": 208,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.45,
+        "rss_mb": 542.8,
+        "pass": true
+      },
+      {
+        "file": "Bead131_Cyclic_Prop74_TraceWall_And_C7Cascade.lean",
+        "lines": 128,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.91,
+        "rss_mb": 406.8,
+        "pass": true
+      },
+      {
+        "file": "Bead132_DoubleContour_C6_And_575_All9NIST.lean",
+        "lines": 397,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 10.81,
+        "rss_mb": 1315.3,
+        "pass": true
+      },
+      {
+        "file": "Bead133_Bost2x5_MinDisc3_And_Prop74Breakdown.lean",
+        "lines": 133,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.44,
+        "rss_mb": 432.3,
+        "pass": true
+      },
+      {
+        "file": "Bead134_Hybrid550_And_KEMLaws_PotentialWall.lean",
+        "lines": 461,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 16.77,
+        "rss_mb": 1097.3,
+        "pass": true
+      },
+      {
+        "file": "Bead135_SpechtLattice_Arakelov_Bost2x5_And_Andre.lean",
+        "lines": 366,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.5,
+        "rss_mb": 458.6,
+        "pass": true
+      },
+      {
+        "file": "Bead136_Delta5_K5_Split126_Q5_And_J4.lean",
+        "lines": 205,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.77,
+        "rss_mb": 508.5,
+        "pass": true
+      },
+      {
+        "file": "Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean",
+        "lines": 635,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.72,
+        "rss_mb": 498.6,
+        "pass": true
+      },
+      {
+        "file": "Bead138_Delta5_K5_J4_GrassmannSharp.lean",
+        "lines": 820,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.9,
+        "rss_mb": 642.8,
+        "pass": true
+      }
+    ]
+  },
+  "elapsed_sec": 105.79
+}
