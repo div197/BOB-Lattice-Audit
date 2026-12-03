@@ -207,13 +207,12 @@ def mkQ1Bin (k0 k1 : Nat) : HalfBin :=
   let xDen := 1024 * 100000
   let srLo := 90761
   let srHi := 95017
-  let rLo := 8237680000
   let s0 := sinLoScaled (k0 * 314159) xDen S
   let s1 := sinHiScaled (k1 * 314160) xDen S
   let c0 := cosLoScaled (k1 * 314160) xDen S
   let c1 := cosHiScaled (k0 * 314159) xDen S
   let dsq :=
-    if c1 ≤ srLo then S^2 + rLo - 2 * srLo * c1
+    if c1 ≤ srLo then S^2 + srLo^2 - 2 * srLo * c1
     else if srHi ≤ c0 then (c1 - srHi)^2 + (S^2 - c1^2)
     else S^2 - c1^2
   ⟨s0, s1, natSqrt18 dsq, k1 - k0⟩
@@ -244,10 +243,10 @@ def q1Lit : List HalfBin :=
    ⟨12241,13459,12951,4⟩, ⟨13458,14674,14056,4⟩, ⟨14673,15886,15180,4⟩, ⟨15885,17097,16308,4⟩, ⟨17096,18305,17451,4⟩,
    ⟨18303,19510,18595,4⟩, ⟨19509,20712,19745,4⟩, ⟨20711,21911,20900,4⟩, ⟨21910,24299,22054,8⟩, ⟨24297,26672,24375,8⟩,
    ⟨26671,29029,26704,8⟩, ⟨29028,31369,29025,8⟩, ⟨31368,33690,31367,8⟩, ⟨33688,35990,33687,8⟩, ⟨35989,38269,35987,8⟩,
-   ⟨38268,40525,38268,8⟩, ⟨40524,42756,40524,8⟩, ⟨42755,44962,42758,8⟩, ⟨44961,47140,44984,8⟩, ⟨47139,51411,47209,16⟩,
-   ⟨51410,55558,51652,16⟩, ⟨55556,59571,56077,16⟩, ⟨59569,63440,60478,16⟩, ⟨63439,67157,64851,16⟩, ⟨67155,70711,69192,16⟩,
-   ⟨70710,74096,73498,16⟩, ⟨74095,77302,77764,16⟩, ⟨77300,83148,81987,32⟩, ⟨83146,88193,90292,32⟩, ⟨88191,92389,98390,32⟩,
-   ⟨92386,95695,106259,32⟩, ⟨95691,98079,113878,32⟩, ⟨98073,100000,121227,64⟩]
+   ⟨38268,40525,38268,8⟩, ⟨40524,42756,40524,8⟩, ⟨42755,44962,42756,8⟩, ⟨44961,47140,44982,8⟩, ⟨47139,51411,47207,16⟩,
+   ⟨51410,55558,51651,16⟩, ⟨55556,59571,56076,16⟩, ⟨59569,63440,60477,16⟩, ⟨63439,67157,64850,16⟩, ⟨67155,70711,69191,16⟩,
+   ⟨70710,74096,73498,16⟩, ⟨74095,77302,77764,16⟩, ⟨77300,83148,81986,32⟩, ⟨83146,88193,90291,32⟩, ⟨88191,92389,98390,32⟩,
+   ⟨92386,95695,106258,32⟩, ⟨95691,98079,113877,32⟩, ⟨98073,100000,121227,64⟩]
 
 def q2Lit : List HalfBin :=
   [⟨0,1228,190757,4⟩, ⟨1227,1841,190753,2⟩, ⟨1840,2455,190746,2⟩, ⟨2454,3068,190738,2⟩, ⟨3067,3681,190728,2⟩,
@@ -288,19 +287,19 @@ theorem q1_split24 : q1Lit.take 24 ++ q1Lit.drop 24 = q1Lit := by decide
 theorem q2_split24 : q2Lit.take 24 ++ q2Lit.drop 24 = q2Lit := by decide
 
 theorem u1a_eq : sumUpperRows (q1Lit.take 24) = 2066676860780 := by decide
-theorem u1b_eq : sumUpperRows (q1Lit.drop 24) = 513217556084 := by decide
-theorem c1_eq  : sumCrossRows (q1Lit.take 24) (q1Lit.drop 24) = 684439719400 := by decide
+theorem u1b_eq : sumUpperRows (q1Lit.drop 24) = 513229083370 := by decide
+theorem c1_eq  : sumCrossRows (q1Lit.take 24) (q1Lit.drop 24) = 684444375932 := by decide
 theorem u2a_eq : sumUpperRows (q2Lit.take 24) = 5352959240 := by decide
 theorem u2b_eq : sumUpperRows (q2Lit.drop 24) = 86996877060 := by decide
 theorem c2_eq  : sumCrossRows (q2Lit.take 24) (q2Lit.drop 24) = 7659290400 := by decide
 theorem cross_a1_eq : sumCrossRows (q1Lit.take 24) (q2Lit.take 24) = 209613147536 := by decide
 theorem cross_a2_eq : sumCrossRows (q1Lit.take 24) (q2Lit.drop 24) = 129875077000 := by decide
-theorem cross_b1_eq : sumCrossRows (q1Lit.drop 24) (q2Lit.take 24) = 39381526408 := by decide
-theorem cross_b2_eq : sumCrossRows (q1Lit.drop 24) (q2Lit.drop 24) = 388414400400 := by decide
+theorem cross_b1_eq : sumCrossRows (q1Lit.drop 24) (q2Lit.take 24) = 39381818768 := by decide
+theorem cross_b2_eq : sumCrossRows (q1Lit.drop 24) (q2Lit.drop 24) = 388418505808 := by decide
 
 theorem double_contour_C18_lt_66_67 :
     998368 * totalUpperHalfSum * 67 < 66 * (4 * 512) ^ 2 * 1000000 * 1000000 := by
-  have hu1 : sumUpperRows q1Lit = 3264334136264 := by
+  have hu1 : sumUpperRows q1Lit = 3264350320082 := by
     have h := sumUpperGen_append pairSumCost (q1Lit.take 24) (q1Lit.drop 24)
     rw [q1_split24] at h
     change sumUpperRows q1Lit = sumUpperRows (q1Lit.take 24) + sumCrossRows (q1Lit.take 24) (q1Lit.drop 24) + sumUpperRows (q1Lit.drop 24) at h
@@ -318,19 +317,19 @@ theorem double_contour_C18_lt_66_67 :
     change sumCrossRows (q1Lit.take 24) q2Lit = sumCrossRows (q1Lit.take 24) (q2Lit.take 24) + sumCrossRows (q1Lit.take 24) (q2Lit.drop 24) at h
     rw [cross_a1_eq, cross_a2_eq] at h
     exact h
-  have hcb : sumCrossRows (q1Lit.drop 24) q2Lit = 427795926808 := by
+  have hcb : sumCrossRows (q1Lit.drop 24) q2Lit = 427800324576 := by
     have h := sumCrossGen_append_right pairSumCost (q1Lit.drop 24) (q2Lit.take 24) (q2Lit.drop 24)
     rw [q2_split24] at h
     change sumCrossRows (q1Lit.drop 24) q2Lit = sumCrossRows (q1Lit.drop 24) (q2Lit.take 24) + sumCrossRows (q1Lit.drop 24) (q2Lit.drop 24) at h
     rw [cross_b1_eq, cross_b2_eq] at h
     exact h
-  have hc : sumCrossRows q1Lit q2Lit = 767284151344 := by
+  have hc : sumCrossRows q1Lit q2Lit = 767288549112 := by
     have h := sumCrossGen_append_left pairSumCost (q1Lit.take 24) (q1Lit.drop 24) q2Lit
     rw [q1_split24] at h
     change sumCrossRows q1Lit q2Lit = sumCrossRows (q1Lit.take 24) q2Lit + sumCrossRows (q1Lit.drop 24) q2Lit at h
     rw [hca, hcb] at h
     exact h
-  have htot : totalUpperHalfSum = 4131627414308 := by
+  have htot : totalUpperHalfSum = 4131647995894 := by
     unfold totalUpperHalfSum
     rw [q1_sound, q2_sound]
     dsimp only

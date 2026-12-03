@@ -2,7 +2,7 @@
   "P13_A_double_contour_C6_and_575": {
     "critical_integer_threshold_C_prime": 18,
     "two_pi_e": 17.079468,
-    "uniform_band_K48_err_sq_ub": 0.983449,
+    "uniform_band_K48_err_sq_ub": 0.983454,
     "certified_bessel_mult": 67,
     "continuous_elliptic_C18": 0.859957,
     "shell_C6": {
@@ -194,10 +194,10 @@
     }
   },
   "P13_C_all_28_lean_certs": {
-    "total_certs": 28,
+    "total_certs": 30,
     "all_passed": true,
-    "total_compile_s": 25.31,
-    "max_rss_mb": 1302.6,
+    "total_compile_s": 80.65,
+    "max_rss_mb": 1200.4,
     "certs": [
       {
         "file": "Bead105_Minkowski4.lean",
@@ -205,8 +205,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 1.71,
-        "rss_mb": 418.2,
+        "real_s": 2.62,
+        "rss_mb": 419.6,
         "pass": true
       },
       {
@@ -215,8 +215,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.22,
-        "rss_mb": 416.6,
+        "real_s": 0.59,
+        "rss_mb": 417.0,
         "pass": true
       },
       {
@@ -225,8 +225,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.22,
-        "rss_mb": 422.7,
+        "real_s": 0.53,
+        "rss_mb": 424.0,
         "pass": true
       },
       {
@@ -235,8 +235,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.16,
-        "rss_mb": 398.3,
+        "real_s": 0.54,
+        "rss_mb": 398.9,
         "pass": true
       },
       {
@@ -245,8 +245,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.17,
-        "rss_mb": 401.7,
+        "real_s": 0.52,
+        "rss_mb": 401.0,
         "pass": true
       },
       {
@@ -255,8 +255,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.35,
-        "rss_mb": 434.3,
+        "real_s": 1.42,
+        "rss_mb": 418.8,
         "pass": true
       },
       {
@@ -265,8 +265,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.17,
-        "rss_mb": 402.2,
+        "real_s": 2.53,
+        "rss_mb": 392.3,
         "pass": true
       },
       {
@@ -275,8 +275,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.16,
-        "rss_mb": 403.2,
+        "real_s": 0.4,
+        "rss_mb": 404.8,
         "pass": true
       },
       {
@@ -285,8 +285,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.14,
-        "rss_mb": 396.9,
+        "real_s": 0.3,
+        "rss_mb": 397.7,
         "pass": true
       },
       {
@@ -295,8 +295,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.32,
-        "rss_mb": 446.7,
+        "real_s": 0.93,
+        "rss_mb": 447.1,
         "pass": true
       },
       {
@@ -305,8 +305,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 1.24,
-        "rss_mb": 555.1,
+        "real_s": 3.46,
+        "rss_mb": 512.2,
         "pass": true
       },
       {
@@ -315,8 +315,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.33,
-        "rss_mb": 434.8,
+        "real_s": 1.01,
+        "rss_mb": 435.1,
         "pass": true
       },
       {
@@ -325,8 +325,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.32,
-        "rss_mb": 430.3,
+        "real_s": 0.86,
+        "rss_mb": 430.1,
         "pass": true
       },
       {
@@ -335,8 +335,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.24,
-        "rss_mb": 412.6,
+        "real_s": 0.55,
+        "rss_mb": 413.0,
         "pass": true
       },
       {
@@ -345,8 +345,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 2.16,
-        "rss_mb": 956.2,
+        "real_s": 3.7,
+        "rss_mb": 941.3,
         "pass": true
       },
       {
@@ -355,8 +355,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.66,
-        "rss_mb": 402.1,
+        "real_s": 1.02,
+        "rss_mb": 403.8,
         "pass": true
       },
       {
@@ -365,8 +365,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.23,
-        "rss_mb": 421.4,
+        "real_s": 0.4,
+        "rss_mb": 421.8,
         "pass": true
       },
       {
@@ -375,8 +375,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.55,
-        "rss_mb": 414.9,
+        "real_s": 0.83,
+        "rss_mb": 415.2,
         "pass": true
       },
       {
@@ -385,8 +385,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.21,
-        "rss_mb": 415.7,
+        "real_s": 0.36,
+        "rss_mb": 412.9,
         "pass": true
       },
       {
@@ -395,8 +395,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.3,
-        "rss_mb": 419.0,
+        "real_s": 0.4,
+        "rss_mb": 419.7,
         "pass": true
       },
       {
@@ -405,8 +405,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.38,
-        "rss_mb": 424.0,
+        "real_s": 0.77,
+        "rss_mb": 422.9,
         "pass": true
       },
       {
@@ -415,8 +415,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.42,
-        "rss_mb": 418.8,
+        "real_s": 1.88,
+        "rss_mb": 373.0,
         "pass": true
       },
       {
@@ -425,8 +425,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 1.46,
-        "rss_mb": 435.7,
+        "real_s": 2.9,
+        "rss_mb": 421.5,
         "pass": true
       },
       {
@@ -435,8 +435,8 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.24,
-        "rss_mb": 406.5,
+        "real_s": 0.4,
+        "rss_mb": 406.0,
         "pass": true
       },
       {
@@ -445,7 +445,7 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 1.35,
+        "real_s": 2.24,
         "rss_mb": 535.2,
         "pass": true
       },
@@ -455,18 +455,18 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.88,
-        "rss_mb": 407.5,
+        "real_s": 1.63,
+        "rss_mb": 408.7,
         "pass": true
       },
       {
         "file": "Bead132_DoubleContour_C6_And_575_All9NIST.lean",
-        "lines": 398,
+        "lines": 397,
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 10.37,
-        "rss_mb": 1302.6,
+        "real_s": 18.39,
+        "rss_mb": 1200.4,
         "pass": true
       },
       {
@@ -475,8 +475,28 @@
         "exit_code": 0,
         "has_sorry": false,
         "warnings_count": 0,
-        "real_s": 0.35,
-        "rss_mb": 433.3,
+        "real_s": 0.74,
+        "rss_mb": 434.1,
+        "pass": true
+      },
+      {
+        "file": "Bead134_Hybrid550_And_KEMLaws_PotentialWall.lean",
+        "lines": 461,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 27.31,
+        "rss_mb": 973.2,
+        "pass": true
+      },
+      {
+        "file": "Bead135_SpechtLattice_Arakelov_Bost2x5_And_Andre.lean",
+        "lines": 366,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.42,
+        "rss_mb": 450.8,
         "pass": true
       }
     ]

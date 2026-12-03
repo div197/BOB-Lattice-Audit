@@ -82,6 +82,17 @@ Y.~Chen.
   chiffrement compl{\`e}tement homomorphe}.
 \newblock PhD thesis, Universit{\'e} Paris Diderot (Paris 7), 2013.
 
+\bibitem[CY26]{ChenYuan2026}
+H.~Chen and Y.~Yuan.
+\newblock On the tensor product of semistable {H}ermitian adelic vector bundles
+  over an adelic curve.
+\newblock arXiv:2611.28474, November 2026.
+
+\bibitem[DFGG97]{DGG97}
+P.~Di~Francesco, O.~Golinelli, and E.~Guitter.
+\newblock Meanders and the {T}emperley--{L}ieb algebra.
+\newblock {\em Communications in Mathematical Physics}, 186(1):1--59, 1997.
+
 \bibitem[DPPvW22]{DPPvW22}
 L.~Ducas, E.~W. Postlethwaite, L.~N. Pulles, and W.~van Woerden.
 \newblock Hawk: module {LIP} makes lattice signatures fast, compact and simple.

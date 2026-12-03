@@ -8,7 +8,7 @@ Bloat Audit, & 28 Standalone Mathlib-Free Lean v4.34.1 Certificates):
            = ceil(2*pi*e):
              * kappa <= 0.999914, kappa^19 <= 0.998368 across ALL D >= 19 and ALL shell radii.
              * Rigorous K = 48 (4,656 symmetric pairs, S = 10^5, deg-5 exp, alpha = 1051/1000):
-               err^2 <= 0.983449 < 66/67 (valid Bessel mult = 67; continuous 0.860930).
+               err^2 <= 0.983454 < 66/67 (valid Bessel mult = 67; continuous 0.860930).
              * Integer C_LRR = 6 (b = 51/50, 2-step induction d_i >= i/2 + 18 => gap-free shell
                sum < 1/48 << 0.5) AND Rational C_LRR = 23/4 = 5.75 (b = 1001/1000, convergent
                shell sum = 0.2554 < 0.5, sitting 1.0577x of 2e = 5.4366 and 22.61x below 130).
@@ -117,7 +117,7 @@ def p13_a_double_contour_c6_and_575() -> dict:
         c0, c1 = cosLo(k1 * 314160, xDen), cosHi(k0 * 314159, xDen)
         w = k1 - k0
         if c1 <= srLo:
-            dsq1 = S**2 + rLo - 2 * srLo * c1
+            dsq1 = S**2 + srLo**2 - 2 * srLo * c1
         elif srHi <= c0:
             dsq1 = (c1 - srHi) ** 2 + (S**2 - c1**2)
         else:
@@ -143,7 +143,7 @@ def p13_a_double_contour_c6_and_575() -> dict:
                 tot += 4 * (pt(l[i], l[j], True) + pt(l[i], l[j], False))
     tot += sum(4 * (pt(a, b, True) + pt(a, b, False)) for a in q1 for b in q2)
     err_ub = float(Fraction(kh19_int * tot, 1000000 * (4 * 512) ** 2 * 1000000))
-    assert tot == 4131627414308 and err_ub < 66.0 / 67.0
+    assert tot == 4131647995894 and err_ub < 66.0 / 67.0
 
     # 2. Shell closures at C_LRR = 6 and C_LRR = 23/4 = 5.75
     sh_c6 = shell_sum(18, 51, 50, 6.0, 67)
