@@ -1,0 +1,1381 @@
+{
+  "P19_A_nullcone_26_collapse_and_orbits": {
+    "probe": "P19-A",
+    "total_maximal_strata": 26,
+    "original_strict_2block": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "newly_collapsed_strict_2block": [
+      7,
+      9,
+      11,
+      13,
+      15,
+      16,
+      21
+    ],
+    "strict_2block_total_count": 13,
+    "weak_parabolic_boundary_strata": [
+      6,
+      8,
+      10,
+      12,
+      14,
+      17,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      25
+    ],
+    "weak_parabolic_total_count": 26,
+    "w2_lower_triangular_nonzeros": 0,
+    "s5_coordinate_orbits": [
+      {
+        "rep": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "size": 30,
+        "deg_seq": [
+          4,
+          2,
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "rep": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ],
+        "size": 30,
+        "deg_seq": [
+          3,
+          3,
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "rep": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "size": 60,
+        "deg_seq": [
+          3,
+          3,
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "rep": [
+          0,
+          1,
+          2,
+          4,
+          9
+        ],
+        "size": 60,
+        "deg_seq": [
+          3,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "rep": [
+          0,
+          1,
+          2,
+          6,
+          8
+        ],
+        "size": 60,
+        "deg_seq": [
+          3,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "rep": [
+          0,
+          1,
+          5,
+          8,
+          9
+        ],
+        "size": 12,
+        "deg_seq": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "sympy_exact_orbit_sos_all_6": true,
+    "stratum6_boundary_wedge_exact_det_id": true,
+    "compat_multi_coordinate_5planes": 127,
+    "skewed_d5star_min_det_across_6_25": 82516693.0,
+    "skewed_d5star_per_stratum": {
+      "6": 4072406732.0,
+      "7": 2643288391.25,
+      "8": 588109052.01,
+      "9": 203434138.68,
+      "10": 455276532.5,
+      "11": 111518003.0,
+      "12": 760688424.88,
+      "13": 567704545.88,
+      "14": 281892320.0,
+      "15": 481791929.25,
+      "16": 257168369.19,
+      "17": 392526730.75,
+      "18": 82516693.0,
+      "19": 403655798.75,
+      "20": 92191694.0,
+      "21": 2716452680.25,
+      "22": 84889434.31,
+      "23": 1029112686.0,
+      "24": 1487648466.75,
+      "25": 872505405.0
+    },
+    "stratum_records": [
+      {
+        "stratum": 0,
+        "w_vec": [
+          1,
+          1,
+          1,
+          1,
+          -4
+        ],
+        "blocks": [
+          4,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L4(4,1)",
+            5
+          ]
+        ],
+        "strict_2block_collapsed": true
+      },
+      {
+        "stratum": 1,
+        "w_vec": [
+          2,
+          2,
+          2,
+          -3,
+          -3
+        ],
+        "blocks": [
+          3,
+          2
+        ],
+        "pigeonhole_2block": [
+          [
+            "L3(3,2)",
+            5
+          ]
+        ],
+        "strict_2block_collapsed": true
+      },
+      {
+        "stratum": 2,
+        "w_vec": [
+          2,
+          2,
+          2,
+          -3,
+          -3
+        ],
+        "blocks": [
+          3,
+          2
+        ],
+        "pigeonhole_2block": [
+          [
+            "L1(1,4)",
+            0
+          ],
+          [
+            "L2(2,3)",
+            0
+          ],
+          [
+            "L3(3,2)",
+            5
+          ],
+          [
+            "L4(4,1)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": true
+      },
+      {
+        "stratum": 3,
+        "w_vec": [
+          3,
+          3,
+          -2,
+          -2,
+          -2
+        ],
+        "blocks": [
+          2,
+          3
+        ],
+        "pigeonhole_2block": [
+          [
+            "L1(1,4)",
+            0
+          ],
+          [
+            "L2(2,3)",
+            5
+          ],
+          [
+            "L3(3,2)",
+            0
+          ],
+          [
+            "L4(4,1)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": true
+      },
+      {
+        "stratum": 4,
+        "w_vec": [
+          3,
+          3,
+          -2,
+          -2,
+          -2
+        ],
+        "blocks": [
+          2,
+          3
+        ],
+        "pigeonhole_2block": [
+          [
+            "L2(2,3)",
+            5
+          ]
+        ],
+        "strict_2block_collapsed": true
+      },
+      {
+        "stratum": 5,
+        "w_vec": [
+          4,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "blocks": [
+          1,
+          4
+        ],
+        "pigeonhole_2block": [
+          [
+            "L1(1,4)",
+            5
+          ]
+        ],
+        "strict_2block_collapsed": true
+      },
+      {
+        "stratum": 6,
+        "w_vec": [
+          4,
+          4,
+          -1,
+          -1,
+          -6
+        ],
+        "blocks": [
+          2,
+          2,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L2(2,3)",
+            0
+          ],
+          [
+            "L3(3,2)",
+            0
+          ],
+          [
+            "L4(4,1)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": false
+      },
+      {
+        "stratum": 7,
+        "w_vec": [
+          4,
+          4,
+          -1,
+          -1,
+          -6
+        ],
+        "blocks": [
+          2,
+          2,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L2(2,3)",
+            5
+          ],
+          [
+            "L3(3,2)",
+            0
+          ],
+          [
+            "L4(4,1)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": true
+      },
+      {
+        "stratum": 8,
+        "w_vec": [
+          4,
+          4,
+          -1,
+          -1,
+          -6
+        ],
+        "blocks": [
+          2,
+          2,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L2(2,3)",
+            0
+          ],
+          [
+            "L4(4,1)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": false
+      },
+      {
+        "stratum": 9,
+        "w_vec": [
+          5,
+          0,
+          0,
+          0,
+          -5
+        ],
+        "blocks": [
+          1,
+          3,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L1(1,4)",
+            0
+          ],
+          [
+            "L2(2,3)",
+            0
+          ],
+          [
+            "L3(3,2)",
+            0
+          ],
+          [
+            "L4(4,1)",
+            5
+          ]
+        ],
+        "strict_2block_collapsed": true
+      },
+      {
+        "stratum": 10,
+        "w_vec": [
+          5,
+          0,
+          0,
+          0,
+          -5
+        ],
+        "blocks": [
+          1,
+          3,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L1(1,4)",
+            0
+          ],
+          [
+            "L4(4,1)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": false
+      },
+      {
+        "stratum": 11,
+        "w_vec": [
+          6,
+          1,
+          1,
+          -4,
+          -4
+        ],
+        "blocks": [
+          1,
+          2,
+          2
+        ],
+        "pigeonhole_2block": [
+          [
+            "L1(1,4)",
+            5
+          ],
+          [
+            "L2(2,3)",
+            0
+          ],
+          [
+            "L3(3,2)",
+            5
+          ],
+          [
+            "L4(4,1)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": true
+      },
+      {
+        "stratum": 12,
+        "w_vec": [
+          6,
+          1,
+          1,
+          -4,
+          -4
+        ],
+        "blocks": [
+          1,
+          2,
+          2
+        ],
+        "pigeonhole_2block": [
+          [
+            "L1(1,4)",
+            0
+          ],
+          [
+            "L3(3,2)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": false
+      },
+      {
+        "stratum": 13,
+        "w_vec": [
+          6,
+          1,
+          1,
+          -4,
+          -4
+        ],
+        "blocks": [
+          1,
+          2,
+          2
+        ],
+        "pigeonhole_2block": [
+          [
+            "L1(1,4)",
+            5
+          ],
+          [
+            "L2(2,3)",
+            0
+          ],
+          [
+            "L3(3,2)",
+            0
+          ],
+          [
+            "L4(4,1)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": true
+      },
+      {
+        "stratum": 14,
+        "w_vec": [
+          6,
+          1,
+          1,
+          -4,
+          -4
+        ],
+        "blocks": [
+          1,
+          2,
+          2
+        ],
+        "pigeonhole_2block": [
+          [
+            "L1(1,4)",
+            0
+          ],
+          [
+            "L2(2,3)",
+            0
+          ],
+          [
+            "L3(3,2)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": false
+      },
+      {
+        "stratum": 15,
+        "w_vec": [
+          7,
+          2,
+          2,
+          -3,
+          -8
+        ],
+        "blocks": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L1(1,4)",
+            0
+          ],
+          [
+            "L2(2,3)",
+            0
+          ],
+          [
+            "L3(3,2)",
+            0
+          ],
+          [
+            "L4(4,1)",
+            5
+          ]
+        ],
+        "strict_2block_collapsed": true
+      },
+      {
+        "stratum": 16,
+        "w_vec": [
+          7,
+          2,
+          2,
+          -3,
+          -8
+        ],
+        "blocks": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L1(1,4)",
+            0
+          ],
+          [
+            "L3(3,2)",
+            5
+          ],
+          [
+            "L4(4,1)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": true
+      },
+      {
+        "stratum": 17,
+        "w_vec": [
+          7,
+          2,
+          2,
+          -3,
+          -8
+        ],
+        "blocks": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L3(3,2)",
+            0
+          ],
+          [
+            "L4(4,1)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": false
+      },
+      {
+        "stratum": 18,
+        "w_vec": [
+          7,
+          2,
+          2,
+          -3,
+          -8
+        ],
+        "blocks": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L1(1,4)",
+            0
+          ],
+          [
+            "L3(3,2)",
+            0
+          ],
+          [
+            "L4(4,1)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": false
+      },
+      {
+        "stratum": 19,
+        "w_vec": [
+          8,
+          3,
+          -2,
+          -2,
+          -7
+        ],
+        "blocks": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L1(1,4)",
+            0
+          ],
+          [
+            "L2(2,3)",
+            0
+          ],
+          [
+            "L3(3,2)",
+            0
+          ],
+          [
+            "L4(4,1)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": false
+      },
+      {
+        "stratum": 20,
+        "w_vec": [
+          8,
+          3,
+          -2,
+          -2,
+          -7
+        ],
+        "blocks": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L1(1,4)",
+            0
+          ],
+          [
+            "L2(2,3)",
+            0
+          ],
+          [
+            "L3(3,2)",
+            0
+          ],
+          [
+            "L4(4,1)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": false
+      },
+      {
+        "stratum": 21,
+        "w_vec": [
+          8,
+          3,
+          -2,
+          -2,
+          -7
+        ],
+        "blocks": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L2(2,3)",
+            5
+          ],
+          [
+            "L3(3,2)",
+            0
+          ],
+          [
+            "L4(4,1)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": true
+      },
+      {
+        "stratum": 22,
+        "w_vec": [
+          8,
+          3,
+          -2,
+          -2,
+          -7
+        ],
+        "blocks": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L1(1,4)",
+            0
+          ],
+          [
+            "L2(2,3)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": false
+      },
+      {
+        "stratum": 23,
+        "w_vec": [
+          10,
+          5,
+          0,
+          -5,
+          -10
+        ],
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L1(1,4)",
+            0
+          ],
+          [
+            "L2(2,3)",
+            0
+          ],
+          [
+            "L3(3,2)",
+            0
+          ],
+          [
+            "L4(4,1)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": false
+      },
+      {
+        "stratum": 24,
+        "w_vec": [
+          10,
+          5,
+          0,
+          -5,
+          -10
+        ],
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L2(2,3)",
+            0
+          ],
+          [
+            "L3(3,2)",
+            0
+          ],
+          [
+            "L4(4,1)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": false
+      },
+      {
+        "stratum": 25,
+        "w_vec": [
+          10,
+          5,
+          0,
+          -5,
+          -10
+        ],
+        "blocks": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pigeonhole_2block": [
+          [
+            "L2(2,3)",
+            0
+          ],
+          [
+            "L3(3,2)",
+            0
+          ]
+        ],
+        "strict_2block_collapsed": false
+      }
+    ]
+  },
+  "P19_B_wall2_anisotropic_width": {
+    "probe": "P19-B",
+    "title": "Wall 2: General Anisotropic Covariance Impossibility inside Banaszczyk Width(G, H, s, x)",
+    "theorem": "Tr(A)*Tr(A^{-1}) >= m^2 and m*lambda_min(A)^{-1}*Tr(A) >= m^2 for all H in PD_m(R), equality iff H = c*G",
+    "m_ladder": [
+      {
+        "m": 64,
+        "anisotropic_cs_floor_m2_over_2pi": 651.9,
+        "isotropic_x1_lower_bound": 902.75,
+        "p3_uncond_R": 2556.9,
+        "p3_over_cs_floor": 3.9222,
+        "part5_uncond_log2_prep": 166.67,
+        "classical_0146m": 9.34
+      },
+      {
+        "m": 128,
+        "anisotropic_cs_floor_m2_over_2pi": 2607.59,
+        "isotropic_x1_lower_bound": 3300.24,
+        "p3_uncond_R": 7670.8,
+        "p3_over_cs_floor": 2.9417,
+        "part5_uncond_log2_prep": 207.17,
+        "classical_0146m": 18.69
+      },
+      {
+        "m": 256,
+        "anisotropic_cs_floor_m2_over_2pi": 10430.38,
+        "isotropic_x1_lower_bound": 12355.71,
+        "p3_uncond_R": 24675.4,
+        "p3_over_cs_floor": 2.3657,
+        "part5_uncond_log2_prep": 252.45,
+        "classical_0146m": 37.38
+      },
+      {
+        "m": 512,
+        "anisotropic_cs_floor_m2_over_2pi": 41721.51,
+        "isotropic_x1_lower_bound": 47099.68,
+        "p3_uncond_R": 84093.1,
+        "p3_over_cs_floor": 2.0156,
+        "part5_uncond_log2_prep": 301.66,
+        "classical_0146m": 74.75
+      },
+      {
+        "m": 1024,
+        "anisotropic_cs_floor_m2_over_2pi": 166886.05,
+        "isotropic_x1_lower_bound": 181962.79,
+        "p3_uncond_R": 299688.0,
+        "p3_over_cs_floor": 1.7958,
+        "part5_uncond_log2_prep": 354.98,
+        "classical_0146m": 149.5
+      },
+      {
+        "m": 2048,
+        "anisotropic_cs_floor_m2_over_2pi": 667544.21,
+        "isotropic_x1_lower_bound": 709917.63,
+        "p3_uncond_R": 1101312.8,
+        "p3_over_cs_floor": 1.6498,
+        "part5_uncond_log2_prep": 412.47,
+        "classical_0146m": 299.01
+      },
+      {
+        "m": 2950,
+        "anisotropic_cs_floor_m2_over_2pi": 1385045.89,
+        "isotropic_x1_lower_bound": 1458111.95,
+        "p3_uncond_R": 2208180.7,
+        "p3_over_cs_floor": 1.5943,
+        "part5_uncond_log2_prep": 429.56,
+        "classical_0146m": 430.7
+      },
+      {
+        "m": 3550,
+        "anisotropic_cs_floor_m2_over_2pi": 2005750.17,
+        "isotropic_x1_lower_bound": 2102095.67,
+        "p3_uncond_R": 3149645.6,
+        "p3_over_cs_floor": 1.5703,
+        "part5_uncond_log2_prep": 438.22,
+        "classical_0146m": 518.3
+      }
+    ],
+    "crossover_m_vs_0146m": 2942,
+    "empirical_aniso_min_ratio_m16": 1.53587,
+    "empirical_aniso_min_ratio_m64": 2.350359,
+    "empirical_aniso_max_penalty_m64": 9.0732
+  },
+  "P19_C_walls_1_and_3": {
+    "probe": "P19-C",
+    "wall1_weyl_vs_m1_exterior": {
+      "published_unitsA_log2_n256_k4": 4705622336802549247552,
+      "asymptotic_unitsA_log2_n256_k4": 12231697883200,
+      "m1_gr5_10_plucker_dim": 252,
+      "ratio_asymptotic_to_252": 48538483663.49
+    },
+    "wall3_mldsa87_galois_vs_vj": {
+      "n": 256,
+      "galois_order": 256,
+      "galois_log2": 8,
+      "J_min_VJ": 97,
+      "v_J": 1.02918,
+      "list_size_log2_exact": 149.51,
+      "list_size_minus_galois_log2": 141.51,
+      "phase15_Jplus1_sq_exp": 9604,
+      "phase15_minus_galois_exp": 9596,
+      "decodingRank_k_star": 193,
+      "k_star_pow4": 1387488001,
+      "samplingRank_m_star_log2_C1": 1387823242.0
+    }
+  },
+  "P19_D_all_36_lean_and_clean": {
+    "total_certs": 36,
+    "all_passed": true,
+    "formal_math_clean": true,
+    "total_compile_s": 88.0,
+    "max_rss_mb": 1143.1,
+    "certs": [
+      {
+        "file": "Bead105_Minkowski4.lean",
+        "lines": 146,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 1.67,
+        "rss_mb": 418.9
+      },
+      {
+        "file": "Bead106_Parallelogram.lean",
+        "lines": 104,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.26,
+        "rss_mb": 416.2
+      },
+      {
+        "file": "Bead107_Remark64.lean",
+        "lines": 193,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.21,
+        "rss_mb": 424.1
+      },
+      {
+        "file": "Bead109_LRR26_GapSVP.lean",
+        "lines": 82,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.16,
+        "rss_mb": 398.2
+      },
+      {
+        "file": "Bead110_Prop38_TightKappa.lean",
+        "lines": 62,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.17,
+        "rss_mb": 401.4
+      },
+      {
+        "file": "Bead111_AndreRank4.lean",
+        "lines": 236,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.37,
+        "rss_mb": 433.6
+      },
+      {
+        "file": "Bead112_Prop74_TightR.lean",
+        "lines": 64,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.19,
+        "rss_mb": 402.1
+      },
+      {
+        "file": "Bead113_P04_FullSharp.lean",
+        "lines": 57,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.2,
+        "rss_mb": 404.8
+      },
+      {
+        "file": "Bead114_Prob232_BlackBox.lean",
+        "lines": 52,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.14,
+        "rss_mb": 396.5
+      },
+      {
+        "file": "Bead115_AndreAllDimK1.lean",
+        "lines": 251,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.35,
+        "rss_mb": 448.0
+      },
+      {
+        "file": "Bead116_Delta5_Plucker.lean",
+        "lines": 396,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 1.41,
+        "rss_mb": 545.1
+      },
+      {
+        "file": "Bead117_Part3_WeylSlack.lean",
+        "lines": 421,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.41,
+        "rss_mb": 435.0
+      },
+      {
+        "file": "Bead118_Delta5_All15HN_Frames.lean",
+        "lines": 204,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.4,
+        "rss_mb": 432.2
+      },
+      {
+        "file": "Bead119_Downstream_TheoremA.lean",
+        "lines": 169,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.28,
+        "rss_mb": 412.0
+      },
+      {
+        "file": "Bead120_Delta5_K4_Dichotomy.lean",
+        "lines": 205,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 2.52,
+        "rss_mb": 941.0
+      },
+      {
+        "file": "Bead121_KEM_LRR26_Bridge.lean",
+        "lines": 129,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.75,
+        "rss_mb": 403.1
+      },
+      {
+        "file": "Bead122_Rankin_Universal_AndreBost.lean",
+        "lines": 89,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.23,
+        "rss_mb": 422.2
+      },
+      {
+        "file": "Bead123_RS24_LRR26_130Collapse.lean",
+        "lines": 126,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.69,
+        "rss_mb": 415.7
+      },
+      {
+        "file": "Bead124_P03_AdviceBarrier_And_P01Rank4.lean",
+        "lines": 149,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.22,
+        "rss_mb": 412.7
+      },
+      {
+        "file": "Bead125_P02_TheoremAB_Remark311_Slack.lean",
+        "lines": 223,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.27,
+        "rss_mb": 419.7
+      },
+      {
+        "file": "Bead126_P03_Blaschke_P04_Wallis32.lean",
+        "lines": 163,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.38,
+        "rss_mb": 424.5
+      },
+      {
+        "file": "Bead127_Bost2x5_SingularPencil_DoubleAbel.lean",
+        "lines": 145,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.63,
+        "rss_mb": 419.4
+      },
+      {
+        "file": "Bead128_MehlerHermite_LRR26_Sub10Collapse.lean",
+        "lines": 215,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 1.54,
+        "rss_mb": 435.8
+      },
+      {
+        "file": "Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean",
+        "lines": 112,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.26,
+        "rss_mb": 406.4
+      },
+      {
+        "file": "Bead130_DoubleContour_Sub7_2eLowerBound.lean",
+        "lines": 237,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 2.15,
+        "rss_mb": 530.8
+      },
+      {
+        "file": "Bead131_Cyclic_Prop74_TraceWall_And_C7Cascade.lean",
+        "lines": 142,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 1.13,
+        "rss_mb": 408.0
+      },
+      {
+        "file": "Bead132_DoubleContour_C6_And_575_All9NIST.lean",
+        "lines": 447,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 23.49,
+        "rss_mb": 920.0
+      },
+      {
+        "file": "Bead133_Bost2x5_MinDisc3_And_Prop74Breakdown.lean",
+        "lines": 152,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 1.44,
+        "rss_mb": 439.4
+      },
+      {
+        "file": "Bead134_Hybrid550_And_KEMLaws_PotentialWall.lean",
+        "lines": 519,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 16.2,
+        "rss_mb": 1095.3
+      },
+      {
+        "file": "Bead135_SpechtLattice_Arakelov_Bost2x5_And_Andre.lean",
+        "lines": 395,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.71,
+        "rss_mb": 462.4
+      },
+      {
+        "file": "Bead136_Delta5_K5_Split126_Q5_And_J4.lean",
+        "lines": 235,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.96,
+        "rss_mb": 487.1
+      },
+      {
+        "file": "Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean",
+        "lines": 699,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 0.91,
+        "rss_mb": 496.3
+      },
+      {
+        "file": "Bead138_Delta5_K5_J4_GrassmannSharp.lean",
+        "lines": 908,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 2.31,
+        "rss_mb": 640.7
+      },
+      {
+        "file": "Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean",
+        "lines": 2146,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 4.03,
+        "rss_mb": 720.1
+      },
+      {
+        "file": "Bead140_GlobalT30_Q6_KempfNess_AndreK5.lean",
+        "lines": 1135,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 2.69,
+        "rss_mb": 682.2
+      },
+      {
+        "file": "Bead141_Walls_AnisotropicTrace_Cyclotomic_And_NullconeMultiBlock.lean",
+        "lines": 882,
+        "exit": 0,
+        "sorry": 0,
+        "warnings": 0,
+        "sec": 18.27,
+        "rss_mb": 1143.1
+      }
+    ]
+  },
+  "elapsed_sec": 89.18
+}
