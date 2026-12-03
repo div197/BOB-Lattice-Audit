@@ -111,6 +111,13 @@ P.-A. Fouque, J.~Hoffstein, P.~Kirchner, V.~Lyubashevsky, T.~Pornin, T.~Prest,
 \newblock Falcon: fast-{F}ourier lattice-based compact signatures over {NTRU}.
 \newblock Specification v1.2, NIST PQC Standardization Round~3, 2020.
 
+\bibitem[Fis08]{Fis08}
+T.~Fisher.
+\newblock The invariants of a genus one curve.
+\newblock {\em Proceedings of the London Mathematical Society}, 97(3):753--782,
+  2008.
+\newblock Preprint arXiv:math/0610318.
+
 \bibitem[Gas00]{Gas00}
 C.~Gasbarri.
 \newblock Heights and geometric invariant theory.
@@ -197,6 +204,12 @@ O.~Regev.
   cryptography.
 \newblock {\em Journal of the ACM}, 56(6):34:1--34:40, 2009.
 \newblock Revised version arXiv:2401.03703.
+
+\bibitem[RS90]{RS90}
+R.~W. Richardson and P.~J. Slodowy.
+\newblock Minimum vectors for real reductive algebraic groups.
+\newblock {\em Journal of the London Mathematical Society}, 42(3):409--429,
+  1990.
 
 \bibitem[RSD24]{RSD24}
 O.~Regev and N.~Stephens-Davidowitz.

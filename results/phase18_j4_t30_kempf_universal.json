@@ -1,0 +1,507 @@
+{
+  "P18_A_global_hessian_t30": {
+    "tr_pq_max": 0,
+    "tr_ps_max": 0,
+    "sym_anti_max": 0,
+    "slice_mod4_bad_coeffs_of_300": 0,
+    "random_planes_mod4_bad_of_1000": 0,
+    "pure_plucker_d80_mod_6400": 0,
+    "pure_plucker_T30_W_r0": 22309793634475997,
+    "landmarks": [
+      {
+        "label": "s=0",
+        "T30": 1,
+        "T30_sq_match": true
+      },
+      {
+        "label": "s=1",
+        "T30": -20008,
+        "T30_sq_match": true
+      },
+      {
+        "label": "s=-1",
+        "T30": -20008,
+        "T30_sq_match": true
+      },
+      {
+        "label": "s=2",
+        "T30": -215695,
+        "T30_sq_match": true
+      },
+      {
+        "label": "W_r0",
+        "T30": 22309793634475997,
+        "T30_sq_match": true
+      },
+      {
+        "label": "g*W_r0",
+        "T30": 22309793634475997,
+        "T30_sq_match": true
+      }
+    ],
+    "dense_integral_planes_T30_sq_verified": 20,
+    "global_j4_zero_f12_bound": "F_12 = -3 w^2 <= -3 globally for all {J_4=0, F_12 != 0}"
+  },
+  "P18_B_spectral_blocks_and_dual_quintic": {
+    "global_minpoly_verified_planes": 5,
+    "commutant_dim": 49,
+    "anticommutant_dim": 49,
+    "slice_block_decomp": {
+      "I5": 0,
+      "legendre_4x4_factor": "25*s*Legendre(C5)",
+      "C5_S5_symmetry": "charpoly(S5+) == -charpoly(C5+)(-x)"
+    },
+    "disc6_exact_verified": true,
+    "T30_sq_divides_disc_Q5": true,
+    "dual_quintic_max_rel_pair_err": 9.537972276646392e-13,
+    "dual_quintic_max_rel_N_err": 4.9384151574106666e-12,
+    "dual_quintic_checks": [
+      {
+        "label": "s=0",
+        "J4": 1,
+        "pair4": -3.255208333333335e-05,
+        "rel_err": 6.245004513516506e-16,
+        "N_rel_err": 2.6020852139652106e-16
+      },
+      {
+        "label": "s=1",
+        "J4": 496,
+        "pair4": -0.016145833333333335,
+        "rel_err": 0.0,
+        "N_rel_err": 2.5481855820314765e-16
+      },
+      {
+        "label": "s=2",
+        "J4": 3361,
+        "pair4": -0.10940755208333341,
+        "rel_err": 7.610692796002263e-16,
+        "N_rel_err": 1.751309365057319e-15
+      },
+      {
+        "label": "s=-1",
+        "J4": 496,
+        "pair4": -0.016145833333333335,
+        "rel_err": 0.0,
+        "N_rel_err": 2.5481855820314765e-16
+      },
+      {
+        "label": "W_r0",
+        "J4": 115575104473,
+        "pair4": -3762210.4320637994,
+        "rel_err": 7.4263993848791e-16,
+        "N_rel_err": 4.715696367705774e-15
+      },
+      {
+        "label": "g*W_r0",
+        "J4": 115575104473,
+        "pair4": -3762210.4320602138,
+        "rel_err": 9.537972276646392e-13,
+        "N_rel_err": 4.9384151574106666e-12
+      }
+    ]
+  },
+  "P18_C_casimir_kempf_ness_nullcone_k34": {
+    "casimir_exact_bound": {
+      "num": 585,
+      "den": 16,
+      "val": 36.5625,
+      "excess": 0.17995115624960376,
+      "beats_gr_half_ln2": true
+    },
+    "kempf_ness_sympy_GV_eq_2I5": true,
+    "sos_common_dens": {
+      "cd6": 521994384912,
+      "cd10": 203520621867300
+    },
+    "t30_4_real_roots_J4_norm_values": [
+      -0.65509804,
+      0.65509804,
+      -0.65509804,
+      0.65509804
+    ],
+    "kn_15_starts_max_luna_dJ4": 1.8839774119927544e-05,
+    "direct_GV_2I5_zeros": 15,
+    "direct_GV_non_luna": 0,
+    "f12_zero_non_wc5_found": 0,
+    "nullcone_maximal_strata_count": 26,
+    "nullcone_nilpotency_distribution": {
+      "2": 19,
+      "3": 7
+    },
+    "nullcone_2block_parabolic_closed": "6/6",
+    "nullcone_in_wedge2_F4": 0,
+    "nullcone_in_V2_wedge_U5": 1,
+    "orbit_rigidity_k34": {
+      "Gr(3,10)": {
+        "orbit_dim": 21,
+        "grassmann_dim": 21,
+        "codim": 0
+      },
+      "Gr(4,10)": {
+        "orbit_dim": 24,
+        "grassmann_dim": 24,
+        "codim": 0
+      }
+    }
+  },
+  "P18_D_all_35_lean_and_clean": {
+    "total_certs": 35,
+    "all_passed": true,
+    "formal_math_clean": true,
+    "total_compile_s": 141.29,
+    "max_rss_mb": 934.6,
+    "certs": [
+      {
+        "file": "Bead105_Minkowski4.lean",
+        "lines": 146,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 2.57,
+        "rss_mb": 420.1,
+        "pass": true
+      },
+      {
+        "file": "Bead106_Parallelogram.lean",
+        "lines": 104,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.55,
+        "rss_mb": 417.9,
+        "pass": true
+      },
+      {
+        "file": "Bead107_Remark64.lean",
+        "lines": 193,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.53,
+        "rss_mb": 424.6,
+        "pass": true
+      },
+      {
+        "file": "Bead109_LRR26_GapSVP.lean",
+        "lines": 82,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.38,
+        "rss_mb": 399.1,
+        "pass": true
+      },
+      {
+        "file": "Bead110_Prop38_TightKappa.lean",
+        "lines": 62,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.34,
+        "rss_mb": 402.4,
+        "pass": true
+      },
+      {
+        "file": "Bead111_AndreRank4.lean",
+        "lines": 236,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.75,
+        "rss_mb": 434.7,
+        "pass": true
+      },
+      {
+        "file": "Bead112_Prop74_TightR.lean",
+        "lines": 64,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.33,
+        "rss_mb": 402.9,
+        "pass": true
+      },
+      {
+        "file": "Bead113_P04_FullSharp.lean",
+        "lines": 57,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.39,
+        "rss_mb": 404.6,
+        "pass": true
+      },
+      {
+        "file": "Bead114_Prob232_BlackBox.lean",
+        "lines": 52,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.29,
+        "rss_mb": 396.6,
+        "pass": true
+      },
+      {
+        "file": "Bead115_AndreAllDimK1.lean",
+        "lines": 251,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.64,
+        "rss_mb": 446.6,
+        "pass": true
+      },
+      {
+        "file": "Bead116_Delta5_Plucker.lean",
+        "lines": 396,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 2.97,
+        "rss_mb": 536.0,
+        "pass": true
+      },
+      {
+        "file": "Bead117_Part3_WeylSlack.lean",
+        "lines": 421,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.71,
+        "rss_mb": 434.9,
+        "pass": true
+      },
+      {
+        "file": "Bead118_Delta5_All15HN_Frames.lean",
+        "lines": 204,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.26,
+        "rss_mb": 419.6,
+        "pass": true
+      },
+      {
+        "file": "Bead119_Downstream_TheoremA.lean",
+        "lines": 169,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.55,
+        "rss_mb": 412.4,
+        "pass": true
+      },
+      {
+        "file": "Bead120_Delta5_K4_Dichotomy.lean",
+        "lines": 205,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 3.46,
+        "rss_mb": 934.6,
+        "pass": true
+      },
+      {
+        "file": "Bead121_KEM_LRR26_Bridge.lean",
+        "lines": 129,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.55,
+        "rss_mb": 403.5,
+        "pass": true
+      },
+      {
+        "file": "Bead122_Rankin_Universal_AndreBost.lean",
+        "lines": 89,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.07,
+        "rss_mb": 420.1,
+        "pass": true
+      },
+      {
+        "file": "Bead123_RS24_LRR26_130Collapse.lean",
+        "lines": 126,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.2,
+        "rss_mb": 415.6,
+        "pass": true
+      },
+      {
+        "file": "Bead124_P03_AdviceBarrier_And_P01Rank4.lean",
+        "lines": 149,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.49,
+        "rss_mb": 414.4,
+        "pass": true
+      },
+      {
+        "file": "Bead125_P02_TheoremAB_Remark311_Slack.lean",
+        "lines": 223,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.73,
+        "rss_mb": 420.8,
+        "pass": true
+      },
+      {
+        "file": "Bead126_P03_Blaschke_P04_Wallis32.lean",
+        "lines": 163,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.44,
+        "rss_mb": 421.7,
+        "pass": true
+      },
+      {
+        "file": "Bead127_Bost2x5_SingularPencil_DoubleAbel.lean",
+        "lines": 145,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.79,
+        "rss_mb": 423.4,
+        "pass": true
+      },
+      {
+        "file": "Bead128_MehlerHermite_LRR26_Sub10Collapse.lean",
+        "lines": 215,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 2.69,
+        "rss_mb": 423.9,
+        "pass": true
+      },
+      {
+        "file": "Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean",
+        "lines": 112,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 0.52,
+        "rss_mb": 406.7,
+        "pass": true
+      },
+      {
+        "file": "Bead130_DoubleContour_Sub7_2eLowerBound.lean",
+        "lines": 237,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 3.37,
+        "rss_mb": 510.6,
+        "pass": true
+      },
+      {
+        "file": "Bead131_Cyclic_Prop74_TraceWall_And_C7Cascade.lean",
+        "lines": 142,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 4.83,
+        "rss_mb": 405.2,
+        "pass": true
+      },
+      {
+        "file": "Bead132_DoubleContour_C6_And_575_All9NIST.lean",
+        "lines": 447,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 41.38,
+        "rss_mb": 909.1,
+        "pass": true
+      },
+      {
+        "file": "Bead133_Bost2x5_MinDisc3_And_Prop74Breakdown.lean",
+        "lines": 152,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 2.35,
+        "rss_mb": 422.1,
+        "pass": true
+      },
+      {
+        "file": "Bead134_Hybrid550_And_KEMLaws_PotentialWall.lean",
+        "lines": 519,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 39.96,
+        "rss_mb": 757.1,
+        "pass": true
+      },
+      {
+        "file": "Bead135_SpechtLattice_Arakelov_Bost2x5_And_Andre.lean",
+        "lines": 395,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 2.26,
+        "rss_mb": 458.5,
+        "pass": true
+      },
+      {
+        "file": "Bead136_Delta5_K5_Split126_Q5_And_J4.lean",
+        "lines": 235,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 1.76,
+        "rss_mb": 472.5,
+        "pass": true
+      },
+      {
+        "file": "Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean",
+        "lines": 699,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 2.29,
+        "rss_mb": 483.6,
+        "pass": true
+      },
+      {
+        "file": "Bead138_Delta5_K5_J4_GrassmannSharp.lean",
+        "lines": 908,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 4.12,
+        "rss_mb": 623.5,
+        "pass": true
+      },
+      {
+        "file": "Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean",
+        "lines": 2146,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 7.98,
+        "rss_mb": 662.8,
+        "pass": true
+      },
+      {
+        "file": "Bead140_GlobalT30_Q6_KempfNess_AndreK5.lean",
+        "lines": 1135,
+        "exit_code": 0,
+        "has_sorry": false,
+        "warnings_count": 0,
+        "real_s": 4.79,
+        "rss_mb": 630.9,
+        "pass": true
+      }
+    ]
+  },
+  "elapsed_sec": 221.17
+}

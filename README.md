@@ -1,12 +1,12 @@
 # BOB-Lattice-Audit (`mala-research`)
 
-> **An independent computational audit, mathematical sharpening, and 34-certificate Mathlib-free Lean 4 formalization of Anthropic's November 2026 lattice-cryptography papers (`formal-math/lattices/`).**
+> **An independent computational audit, mathematical sharpening, and 35-certificate Mathlib-free Lean 4 formalization of Anthropic's November 2026 lattice-cryptography papers (`formal-math/lattices/`).**
 
 **Author:** Divyanshu Singh Chouhan — CEO & Founder, ABC Steps Technologies Pvt Ltd ([ABCsteps.com](https://abcsteps.com)), Jodhpur, Rajasthan, India (`divyanshu@abcsteps.com`)  
 **Repository:** [https://github.com/div197/BOB-Lattice-Audit](https://github.com/div197/BOB-Lattice-Audit) · [`mala-research/`](.)  
-**Monograph:** [`paper/bob_lattice_audit.pdf`](paper/bob_lattice_audit.pdf) (**42 pages**, compiled from [`paper/bob_lattice_audit.tex`](paper/bob_lattice_audit.tex) with **`0` compiler warnings**)  
+**Monograph:** [`paper/bob_lattice_audit.pdf`](paper/bob_lattice_audit.pdf) (**45 pages**, compiled from [`paper/bob_lattice_audit.tex`](paper/bob_lattice_audit.tex) with **`0` compiler warnings**)  
 **Preprint Status:** IACR ePrint Submission **`xxxx/113777`** *(confirmed; in editorial review)* · arXiv **`cs.CR` / `cs.AI`** Draft **`8471355`** ([`paper/arxiv_bob_lattice_audit.tar.gz`](paper/arxiv_bob_lattice_audit.tar.gz), awaiting external `cs.CR` endorsement)  
-**Formal Verification:** **34 / 34** standalone Mathlib-free Lean `v4.34.1` certificates (`0 sorry`, `0 admit`, `0 axiom`, `0` warnings; `86.90 s` total compile time, `<= 1,053.3 MB` peak RSS)  
+**Formal Verification:** **35 / 35** standalone Mathlib-free Lean `v4.34.1` certificates (`0 sorry`, `0 admit`, `0 axiom`, `0` warnings; `141.29 s` total compile time, `<= 934.6 MB` peak RSS)  
 **Upstream Hygiene:** `formal-math/` remains **100% unmodified** (`0` dirty files). All probes, proofs, and builds run cleanly on a single MacBook (`Python 3.13`, `numpy`, `scipy`, optional `fpylll`, standalone `lean v4.34.1`, `tectonic`).
 
 ---
@@ -16,17 +16,17 @@
 1. [Overview & Epistemic Standard](#overview--epistemic-standard)
 2. [Executive Breakthrough Summary Across All Four Papers](#executive-breakthrough-summary-across-all-four-papers)
 3. [Taxonomic Audit Matrix: Tightenable Proof Slack vs. Structural Walls vs. Open Frontiers](#taxonomic-audit-matrix-tightenable-proof-slack-vs-structural-walls-vs-open-frontiers)
-4. [Six Core Breakthrough Families (Phases I–XVII)](#six-core-breakthrough-families-phases-ixvii)
+4. [Six Core Breakthrough Families (Phases I–XVIII)](#six-core-breakthrough-families-phases-ixviii)
    - [1. Unconditional $`507\times`$ Dual-Norm Compression, `Prop 7.4` Bloat/Trace Wall, & `Part 5` Crossover](#1-unconditional-507times-dual-norm-compression-prop-74-bloattrace-wall--part-5-crossover)
-   - [2. Arakelov–André & Bost Tensor-Height Theory and the Phase XV–XVII $`\mathrm{Spec}\,\mathbb{Z}`$ Klein Ring $`(J_4, F_{12}, T_{30})`$](#2-arakelovandré--bost-tensor-height-theory-and-the-phase-xvxvii-mathrmspecmathbbz-klein-ring-j_4-f_12-t_30)
+   - [2. Arakelov–André & Bost Tensor-Height Theory and the Phase XV–XVIII Global $`(J_4, F_{12}, T_{30})`$ Klein Ring & Kempf–Ness Closure](#2-arakelovandré--bost-tensor-height-theory-and-the-phase-xvxviii-global-j_4-f_12-t_30-klein-ring--kempfness-closure)
    - [3. Part 3 Bootstrap / Weyl Formal Slack Removal & Downstream `Theorem A` Cascade](#3-part-3-bootstrap--weyl-formal-slack-removal--downstream-theorem-a-cascade)
    - [4. Constructive `[LRR26]` Crossovers, Hybrid Double-Contour $`130 \to 5.50`$ (`+1.17%` of $`2e`$), `KEM/Laws`, & `ML-DSA-87` List Wall](#4-constructive-lrr26-crossovers-hybrid-double-contour-130-to-550-117-of-2e-kemlaws--ml-dsa-87-list-wall)
    - [5. Problem 23.2 Classical Query Lower Bounds & Deployed NIST PQC Security Status](#5-problem-232-classical-query-lower-bounds--deployed-nist-pqc-security-status)
    - [6. Forensic Audits of Papers 2–3 & Arbitrary-$`k`$ Static Advice Barriers](#6-forensic-audits-of-papers-23--arbitrary-k-static-advice-barriers)
-5. [Chronological 17-Phase Research Arc (Phases I–XVII)](#chronological-17-phase-research-arc-phases-ixvii)
+5. [Chronological 18-Phase Research Arc (Phases I–XVIII)](#chronological-18-phase-research-arc-phases-ixviii)
 6. [Complete Repository Structure](#complete-repository-structure)
 7. [Quick Reproduction & Verification Guide](#quick-reproduction--verification-guide)
-8. [Complete Registry of All 34 Standalone Lean `v4.34.1` Certificates](#complete-registry-of-all-34-standalone-lean-v4341-certificates)
+8. [Complete Registry of All 35 Standalone Lean `v4.34.1` Certificates](#complete-registry-of-all-35-standalone-lean-v4341-certificates)
 9. [Manuscript, arXiv Packaging, & Citation](#manuscript-arxiv-packaging--citation)
 10. [Nishkaam Dedication & Surrender of Fruits](#nishkaam-dedication--surrender-of-fruits)
 
@@ -38,16 +38,16 @@ Anthropic's November 2026 release of four foundational lattice manuscripts toget
 
 > **Which of these astronomical exponents and constants are mere proof-artifact slack, and which sit directly on intrinsic convex-geometric or complexity-theoretic walls?**
 
-`BOB-Lattice-Audit` answers that question systematically across **17 progressive research phases** (`Phase I` through `Phase XVII`), spanning a 108-probe single-laptop verification suite (`108/108 PASS` in `108.944 s`), standalone symbolic/numerical stress-testing, and **34 Mathlib-free Lean `v4.34.1` formal certificates**—all while leaving `formal-math/` untouched.
+`BOB-Lattice-Audit` answers that question systematically across **18 progressive research phases** (`Phase I` through `Phase XVIII`), spanning a 108-probe single-laptop verification suite (`108/108 PASS` in `108.944 s`), standalone symbolic/numerical stress-testing, and **35 Mathlib-free Lean `v4.34.1` formal certificates**—all while leaving `formal-math/` untouched.
 
 Every claim in this repository obeys a strict four-tier epistemic boundary (**Nindaka audit discipline**):
 
 | Epistemic Tier | Criterion | Examples in This Repository |
 |---|---|---|
-| **Unconditional Theorem** | Proved algebraically/analytically with zero extra hypotheses and machine-checked in Lean `v4.34.1` | Rank-$`\le 4`$ exact André/Bost; all-dim rank-1 André/Bost; Bost $`2\times 5`$ & $`3\times 4`$ zero-error Specht closure; universal $`(J_4, F_{12}, T_{30}^2) \in \mathbb{Z}^3`$ across $`\mathrm{Spec}\,\mathbb{Z}`$; $`507.3\times`$ dual-norm compression; `[LRR26]` $`C_{\mathrm{LRR}} = 5.50`$ |
-| **Conditional / Slice Theorem** | Proved identically on an exact slice or conditional on an explicitly stated inequality | Sharp 5D Klein Luna bounds $`\lvert J_4(\omega_{W(\mathbf{t})}) \rvert \le \lVert \omega_{W(\mathbf{t})} \rVert^4`$, $`\lvert F_{12}(\omega_{W(\mathbf{t})}) \rvert \le (5/27)^5 \lVert \omega_{W(\mathbf{t})} \rVert^{12}`$, $`T_{30}(\omega_{W(\mathbf{t})})^2 \in \mathbb{Z}_{\ge 0}`$; zero André $`k=5`$ error under off-slice norm conjectures |
+| **Unconditional Theorem** | Proved algebraically/analytically with zero extra hypotheses and machine-checked in Lean `v4.34.1` | Rank-$`\le 4`$ exact André/Bost; all-dim rank-1 André/Bost; Bost $`2\times 5`$ & $`3\times 4`$ zero-error Specht closure; universal $`(J_4, F_{12}, T_{30}^2) \in \mathbb{Z}^3`$ across $`\mathrm{Spec}\,\mathbb{Z}`$; elementary Cartan–Casimir $`\lvert J_4\rvert \le \frac{585}{16}\lVert\omega\rVert^4`$; global $`\{J_4=0, F_{12}\neq 0\} \implies F_{12} \le -3`$ (under $`T_{30}^2\ge 0`$); $`6/6`$ $`2`$-block parabolic GIT Nullcone zero-error closure; $`\mathrm{codim}=0`$ rigidity on $`\mathrm{Gr}(k,10)`$ ($`k\in\{3,4\}`$); $`507.3\times`$ dual-norm compression; `[LRR26]` $`C_{\mathrm{LRR}} = 5.50`$ |
+| **GIT / Slice Theorem** | Proved identically on the 5D Luna slice or via classical Real Kempf–Ness (`[KN79,RS90]`) + Fisher (`[Fis08]`) | Sharp 5D Luna $`\mathbb{Z}[t]`$ SOS bounds $`\lvert J_4\rvert \le \lVert\omega\rVert^4`$, $`\lvert F_{12}\rvert \le (5/27)^5\lVert\omega\rVert^{12}`$; **global zero-error closure of the entire GIT-semistable locus $`(J_4,F_{12})\neq (0,0)`$** via $`G_V(W(c,s))=2(c^2+s^2)I_5`$, surjective real $`j(s)`$, Kempf–Ness + Fisher |
 | **Irreducible Structural Wall** | Proven impossibility / lower bound blocking further improvement without new physics/primitives | `Shape.lean` $`\Theta(m^2)`$ `Prop 7.4` trace wall; Parseval–Poisson Gaussian floor $`C_{\mathrm{LRR}} \ge 2e`$; `Potential.lean:47` `0%` slack + $`\beta = O(1/n)`$; `ML-DSA-87` `VJ.lean` $`J \ge 97`$ (`2^{9604}`) wall; Problem 23.2 classical query lower bound |
-| **Explicitly Open / Empirical Frontier** | Numerically stress-tested with zero counterexamples, but without global off-slice analytic proof | Global off-slice analytic proofs of $`\lvert J_4 \rvert \le \lVert\omega\rVert^4`$, $`\lvert F_{12} \rvert \le (5/27)^5\lVert\omega\rVert^{12}`$, $`T_{30}^2 \ge 0`$; double-vanishing integral locus $`J_4(\omega_W) = F_{12}(\omega_W) = 0`$; nonsingular $`P_W \not\equiv 0`$ at $`\delta=5, k \in \{3,4\}`$ |
+| **Explicitly Open / Empirical Frontier** | Numerically stress-tested with zero counterexamples, or open multi-block Nullcone / continuous strata | Remaining $`20`$ multi-block ($`\ge 3`$-block) maximal GIT Nullcone strata inside $`J_4 = F_{12} = 0`$ ($`B_W^{13}=0`$); nonsingular $`P_W \not\equiv 0`$ at $`\delta=5, k \in \{3,4\}`$ on continuous lattices; standalone Lean formalization of classical Kempf–Ness / Fisher off-slice exhaustion |
 
 ---
 
@@ -59,7 +59,7 @@ Every claim in this repository obeys a strict four-tier epistemic boundary (**Ni
 | Part 5 quantum vs. classical ZLIP crossover ($`2^{0.146 m}`$) | $`m = 4{,}700`$ | **$`m = 2{,}942`$** ($`\kappa\colon 31 \to 22`$; QRAM $`5{,}900 \to 3{,}549`$) | [`Bead112`](lean/Bead112_Prop74_TightR.lean), [`phase2_deep_probes.py`](phase2_deep_probes.py) |
 | André Arakelov conjecture $`\mu_{\max}(\bigwedge^c U) \le p_U(c)`$ at $`\delta \le 4`$ | $`+\frac{1}{2}\ln 12`$ (Gaudron–Rémond) | **`0` additive error** (unconditional, no semistability) | [`Bead111`](lean/Bead111_AndreRank4.lean), [`Bead115`](lean/Bead115_AndreAllDimK1.lean) |
 | Bost tensor height excess: $`2\times 5`$ ($`k=5`$) & $`3\times 4`$ | `0.05199` & `0.10299` gaps | **`0` additive error** across all $`(U_2,U_5)`$ and $`(U_3,U_4)`$ via Specht lattices | [`Bead127`](lean/Bead127_Bost2x5_SingularPencil_DoubleAbel.lean), [`Bead135`](lean/Bead135_SpechtLattice_Arakelov_Bost2x5_And_Andre.lean), [`Bead137`](lean/Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean) |
-| André $`\delta=5, k=5`$ invariant ring $`(J_4, F_{12}, T_{30})`$ | Empirical / finite checks only; `8000` denom | **`8000 -> 80`**, **universal $`(J_4,F_{12},T_{30}^2)\in\mathbb{Z}^3`$ across $`\mathrm{Spec}\,\mathbb{Z}`$**, Klein syzygy + sharp $`(5/27)^5`$ Luna bound, $`J_4\neq 0 \implies 0.2115 < \frac{1}{2}\ln 2`$ universally | [`Bead136`](lean/Bead136_Delta5_K5_Split126_Q5_And_J4.lean), [`Bead138`](lean/Bead138_Delta5_K5_J4_GrassmannSharp.lean), [`Bead139`](lean/Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean) |
+| André $`\delta=5, k=5`$ invariant ring $`(J_4, F_{12}, T_{30})`$ & semistable closure | Empirical / finite checks only; `8000` denom | **`8000 -> 80`**, **global $`T_{30}(\omega_W) \in \mathbb{Z}[\omega_W]`$** ($`J_4^3 - 1728 F_{12} = T_{30}^2 \ge 0`$), minimal $`B_W Q_6(B_W^2)=0`$, Dual-Quintic Pairing $`-\frac{J_4}{30{,}720}`$, $`\lvert J_4\rvert \le \frac{585}{16}\lVert\omega\rVert^4`$ (`0.17995`), **Real Kempf–Ness + Fisher closing $`(J_4,F_{12})\neq (0,0)`$ to `0` error**, **`6/6` $`2`$-block Nullcone closed** | [`Bead136`](lean/Bead136_Delta5_K5_Split126_Q5_And_J4.lean), [`Bead138`](lean/Bead138_Delta5_K5_J4_GrassmannSharp.lean), [`Bead139`](lean/Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean), [`Bead140`](lean/Bead140_GlobalT30_Q6_KempfNess_AndreK5.lean) |
 | Part 3 Boot / Weyl `CM` & downstream `unitsA^{33}` | $`C_M = 27{,}700{,}000`$ | $`C_M = 1{,}408`$ (**`19,673.3x`**), `unitsA` exponent drop **`3.847e8x`** | [`Bead117`](lean/Bead117_Part3_WeylSlack.lean), [`Bead119`](lean/Bead119_Downstream_TheoremA.lean), [`Bead124`](lean/Bead124_P03_AdviceBarrier_And_P01Rank4.lean) |
 | `[LRR26]` / `RS24` smoothing parameter constant $`C_{\mathrm{LRR}}`$ | $`130`$ | **`5.50`** (**`23.64x`** drop, within **`+1.167%`** of exact $`2e \approx 5.4366`$ floor) | [`Bead123`](lean/Bead123_RS24_LRR26_130Collapse.lean), [`Bead128`](lean/Bead128_MehlerHermite_LRR26_Sub10Collapse.lean), [`Bead130`](lean/Bead130_DoubleContour_Sub7_2eLowerBound.lean), [`Bead132`](lean/Bead132_DoubleContour_C6_And_575_All9NIST.lean), [`Bead134`](lean/Bead134_Hybrid550_And_KEMLaws_PotentialWall.lean) |
 | Paper 2 `cAll`, `cPair`, & Paper 3 `cB` inflations | `cAll > 2^{28M}`, `cB = 2.25e27` | `cPair` `4x` drop, `FineJ` `5.44x`, `cB -> 1.76e12` (**`1.28e15x`** strip) | [`Bead125`](lean/Bead125_P02_TheoremAB_Remark311_Slack.lean), [`Bead126`](lean/Bead126_P03_Blaschke_P04_Wallis32.lean), [`Bead129`](lean/Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean) |
@@ -72,13 +72,13 @@ Every claim in this repository obeys a strict four-tier epistemic boundary (**Ni
 | Domain | Proven Improvements & Tightened Bounds (No Additional Assumptions) | Genuine Structural Walls | Explicitly Open / Empirical Frontiers |
 |---|---|---|---|
 | **Paper 1: Class States** (`Shape.lean`, `Width.lean`, `Classical.lean`) | Prop 3.8 linear cutoff $`B_{\mathrm{SG}} \le \frac{2}{3} d R`$ (`0.335x` decoupled); removes $`16\lambda^2, 512\lambda^2`$ bloat; $`R_{\mathrm{uncond}}(1024) = 0.2858\,m^2`$ (**`507.3x`** vs Prop 7.4, **`1,223x`** vs Klein); pulls Part 5 crossover $`4{,}700 \to 2{,}942`$ with zero BKZ | Minkowski level-4 mod-2 rigidity; $`H \cap \Gamma_1 = \{0\}`$ uniform $`2^{-r^2}`$ tail; **`Shape.lean` $`A = s^{-2}I_m`$ trace wall ($`2ms^2 \ge m^2/\pi`$)** blocks dropping Prop 7.4 below $`\Theta(m^2)`$; forcing $`R=2m`$ classically via BKZ exceeds $`2^{0.146 m}`$ by $`m=2{,}300`$ | — |
-| **Paper 1: Weyl, Boot, Arakelov, & Bost** | Exact $`0`$-error André for all $`\delta \le 4`$, all-dim $`k=1`$, $`\delta=5`$ $`k \in \{1,2,8,9,10\}`$ + all 15 HN + $`\beta`$-plane / $`P_W\equiv 0`$ $`k=4`$; **Bost $`2\times 5`$ & $`3\times 4`$ closed to `0` error** across all $`(U_2,U_5), (U_3,U_4)`$ via Specht $`S^{(a,a)}_{\mathbb{Z}}, S^{(a,a,a)}_{\mathbb{Z}}`$; **universal $`(J_4, F_{12}, T_{30}^2) \in \mathbb{Z}^3`$ across $`\mathrm{Spec}\,\mathbb{Z}`$**; $`\delta=5,k=5`$ $`J_4\neq 0 \implies 0.2115 < \frac{1}{2}\ln 2`$ universally on covolume-1 $`U_5`$; sharp 5D Klein Luna $`\lvert H_{\mathrm{icos}} \rvert \le (1+t^2)^{10}`$, $`\lvert F_{12} \rvert \le (5/27)^5\lVert\omega\rVert^{12}`$, $`T_{30}^2 \in \mathbb{Z}_{\ge 0}`$ on $`\mathcal{U}`$; $`\delta=5..8`$ Rankin records | Semistability-free Bost $`2\times 5`$ continuous floor $`\frac{2}{5\sqrt{3}} \approx 0.23094`$ ($`\lvert\Delta\rvert \ge 3`$); Schur–Brauer quotient-metric barrier ($`Q=6`$ & $`(\bigwedge^2\mathbb{Z}^5)^{\otimes 5}`$); `Potential.lean:47` `0%` slack + $`\beta=O(1/n)`$ locking $`C_{\mathrm{LRR}} \ge 2e \approx 5.4366`$ | Off-slice global analytic bounds $`\lvert J_4 \rvert \le \lVert\omega\rVert^4`$, $`\lvert F_{12} \rvert \le (5/27)^5\lVert\omega\rVert^{12}`$, $`T_{30}^2 \ge 0`$; double-vanishing locus $`J_4(\omega_W) = F_{12}(\omega_W) = 0`$; nonsingular $`P_W \not\equiv 0`$ at $`\delta=5, k \in \{3,4\}`$ |
+| **Paper 1: Weyl, Boot, Arakelov, & Bost** | Exact $`0`$-error André for all $`\delta \le 4`$, all-dim $`k=1`$, $`\delta=5`$ $`k \in \{1,2,8,9,10\}`$ + all 15 HN + $`\beta`$-plane / $`P_W\equiv 0`$ $`k=4`$; **Bost $`2\times 5`$ & $`3\times 4`$ closed to `0` error** via Specht $`S^{(a,a)}_{\mathbb{Z}}, S^{(a,a,a)}_{\mathbb{Z}}`$; **universal $`(J_4, F_{12}, T_{30}) \in \mathbb{Z}^3`$** ($`T_{30}=\frac{1}{80}D_{\mathcal{H}}J_4`$, $`J_4^3-1728F_{12}=T_{30}^2 \ge 0`$ globally); global $`\{J_4=0,F_{12}\neq 0\} \implies F_{12}=-3w^2 \le -3`$, $`\det G_W \ge 5`$; minimal $`B_W Q_6(B_W^2)=0`$ & Dual-Quintic $`-\frac{J_4}{30{,}720}`$; elementary Cartan–Casimir $`\frac{585}{16}`$ ($`0.17995 < \frac{1}{2}\ln 2`$) + **Real Kempf–Ness & Fisher closing the entire GIT-semistable locus $`(J_4,F_{12})\neq (0,0)`$ at $`\delta=5,k=5`$ to `0` error**; **`6/6` $`2`$-block parabolic Nullcone closed (`0` error)**; $`\mathrm{codim}=0`$ rigidity on $`\mathrm{Gr}(k,10)`$ ($`k\in\{3,4\}`$); $`\delta=5..8`$ Rankin records | Semistability-free Bost $`2\times 5`$ continuous floor $`\frac{2}{5\sqrt{3}} \approx 0.23094`$ ($`\lvert\Delta\rvert \ge 3`$); Schur–Brauer quotient-metric barrier ($`Q=6`$ & $`(\bigwedge^2\mathbb{Z}^5)^{\otimes 5}`$); `Potential.lean:47` `0%` slack + $`\beta=O(1/n)`$ locking $`C_{\mathrm{LRR}} \ge 2e \approx 5.4366`$ | Remaining $`20`$ multi-block ($`\ge 3`$-block) GIT Nullcone strata of $`J_4 = F_{12} = 0`$; nonsingular $`P_W \not\equiv 0`$ at $`\delta=5, k \in \{3,4\}`$ on continuous lattices; synthetic Lean formalization of classical Kempf–Ness / Fisher off-slice exhaustion |
 | **NIST PQC (`ML-KEM`, `ML-DSA`, `Falcon`, `NTRU Prime`)** | Reverse Minkowski empirical $`t_0 \le 1.24`$ vs `Thm. 9.1` `54.7`; under $`C_{\mathrm{LRR}}=5.50`$, all **9/9** `KEM/Family` reach $`a_0 \in \{1..7\}`$; `KEM/Laws` `ML-DSA-87` clears `OneSmall` at $`n=256`$; `Lattice+Data+Decode` cuts `ML-DSA-87` `FirstTerm` $`525.74 \to 0.00207`$ (`sum = 0.2609 < 1`) | `ML-KEM` / `ML-DSA-44/65` `Laws.lean` ($`a_{\min} \in [11, 16]`$); **`ML-DSA-87` `SmallRate` ceiling $`\gamma_0 \le 1.0731`$ forces `VJ.lean` `leastListIndex` $`J \ge 97`$ (`2^{9604}`)**; `Prop 12.7` / `Thm. D` explosion; `Falcon-1024` `5.5%` in `Cor 13.8`; primes $`p \in \{7,11,13\}`$ break 2-power tower | — |
 | **Papers 2, 3, & 4 (`QL/P02`, `QL/P03`, `QL/P04`)** | `P2`: `cPair` $`2^{18}\to 2^{16}`$, `Cor 9.1` $`a \to C+2c+6`$, `Rem 3.11` `23.64x`; `P3`: `FineJ` $`70^2 \to 30^2`$, `Thm 5.1` $`\to \sqrt{32\ln(r+1)}`$, `cB` $`2.25\times 10^{27} \to 1.76\times 10^{12}`$; `P4`: `Par.lead` $`200\to 8`$, `Side` $`31 \to 3.47/2.37`$, `Ok.pow_le_n` $`2^{35}\to 2^{12}`$, `[LRR26]` crossovers (`n=128` at $`k=4`$, `n=8,500` opt-$`k^*`$) | `P2` modulus $`q \ge 2^{n/2}/\alpha`$ Lovász barrier; `P4` `Ok.pow_le_n` $`2(k+15) \le 2^{\lfloor k/2 \rfloor}`$ radical wall at $`2^{12}`$; all-$`k`$ static advice non-amplification $`1-(1-p)^k \le kp`$ vs. Grover; Problem 23.2 classical query volume lower bound $`\le (2\alpha)^n`$ | — |
 
 ---
 
-## Six Core Breakthrough Families (Phases I–XVII)
+## Six Core Breakthrough Families (Phases I–XVIII)
 
 ### 1. Unconditional $`507\times`$ Dual-Norm Compression, `Prop 7.4` Bloat/Trace Wall, & `Part 5` Crossover
 *Lean certificates: [`Bead105`](lean/Bead105_Minkowski4.lean), [`Bead106`](lean/Bead106_Parallelogram.lean), [`Bead110`](lean/Bead110_Prop38_TightKappa.lean), [`Bead112`](lean/Bead112_Prop74_TightR.lean), [`Bead131`](lean/Bead131_Cyclic_Prop74_TraceWall_And_C7Cascade.lean), [`Bead133`](lean/Bead133_Bost2x5_MinDisc3_And_Prop74Breakdown.lean) · Scripts: [`phase2_deep_probes.py`](phase2_deep_probes.py), [`phase3_breakthroughs.py`](phase3_breakthroughs.py), [`phase12_frontiers.py`](phase12_frontiers.py), [`phase13_frontiers.py`](phase13_frontiers.py)*
@@ -89,8 +89,8 @@ Every claim in this repository obeys a strict four-tier epistemic boundary (**Ni
 - Lowers $`m=1024`$ copy-count exponents unconditionally from $`841.12 \to 541.08`$ bits (`Part 1`, $`\kappa\colon 43 \to 28`$) and $`545.89 \to 354.98`$ bits (`Part 5`, $`\kappa\colon 31 \to 22`$), pulling `Part 5`'s quantum crossover against the classical $`2^{0.146 m}`$ ZLIP solver from $`m = 4{,}700 \to 2{,}942`$ (and QRAM $`2^{0.1235 m}`$ from $`m = 5{,}900 \to 3{,}549`$).
 - A Chen (2013) / BDGL16 hybrid BKZ Pareto audit (`P2-E`, `P3-B`) proves that forcing $`R = 2m`$ classically already consumes $`\beta = 923`$ ($`2^{269.52}`$) at $`m=1{,}900`$ and strictly exceeds $`2^{0.146 m}`$ by $`m = 2{,}300`$ ($`336.38 > 335.80`$). Once capped at $`R_{\mathrm{uncond}}(m)`$, **zero-BKZ preprocessing strictly outperforms conservative size-reduced hybrid BKZ** ($`2{,}942`$ vs. $`3{,}400`$).
 
-### 2. Arakelov–André & Bost Tensor-Height Theory and the Phase XV–XVII $`\mathrm{Spec}\,\mathbb{Z}`$ Klein Ring $`(J_4, F_{12}, T_{30})`$
-*Lean certificates: [`Bead111`](lean/Bead111_AndreRank4.lean), [`Bead115`](lean/Bead115_AndreAllDimK1.lean), [`Bead116`](lean/Bead116_Delta5_Plucker.lean), [`Bead118`](lean/Bead118_Delta5_All15HN_Frames.lean), [`Bead120`](lean/Bead120_Delta5_K4_Dichotomy.lean), [`Bead122`](lean/Bead122_Rankin_Universal_AndreBost.lean), [`Bead127`](lean/Bead127_Bost2x5_SingularPencil_DoubleAbel.lean), [`Bead129`](lean/Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean), [`Bead130`](lean/Bead130_DoubleContour_Sub7_2eLowerBound.lean), [`Bead133`](lean/Bead133_Bost2x5_MinDisc3_And_Prop74Breakdown.lean), [`Bead135`](lean/Bead135_SpechtLattice_Arakelov_Bost2x5_And_Andre.lean), [`Bead136`](lean/Bead136_Delta5_K5_Split126_Q5_And_J4.lean), [`Bead137`](lean/Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean), [`Bead138`](lean/Bead138_Delta5_K5_J4_GrassmannSharp.lean), [`Bead139`](lean/Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean)*
+### 2. Arakelov–André & Bost Tensor-Height Theory and the Phase XV–XVIII Global $`(J_4, F_{12}, T_{30})`$ Klein Ring & Kempf–Ness Closure
+*Lean certificates: [`Bead111`](lean/Bead111_AndreRank4.lean), [`Bead115`](lean/Bead115_AndreAllDimK1.lean), [`Bead116`](lean/Bead116_Delta5_Plucker.lean), [`Bead118`](lean/Bead118_Delta5_All15HN_Frames.lean), [`Bead120`](lean/Bead120_Delta5_K4_Dichotomy.lean), [`Bead122`](lean/Bead122_Rankin_Universal_AndreBost.lean), [`Bead127`](lean/Bead127_Bost2x5_SingularPencil_DoubleAbel.lean), [`Bead129`](lean/Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean), [`Bead130`](lean/Bead130_DoubleContour_Sub7_2eLowerBound.lean), [`Bead133`](lean/Bead133_Bost2x5_MinDisc3_And_Prop74Breakdown.lean), [`Bead135`](lean/Bead135_SpechtLattice_Arakelov_Bost2x5_And_Andre.lean), [`Bead136`](lean/Bead136_Delta5_K5_Split126_Q5_And_J4.lean), [`Bead137`](lean/Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean), [`Bead138`](lean/Bead138_Delta5_K5_J4_GrassmannSharp.lean), [`Bead139`](lean/Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean), [`Bead140`](lean/Bead140_GlobalT30_Q6_KempfNess_AndreK5.lean)*
 
 - **Exact Rank-$`\le 4`$ André & Bost (`Bead111`):** Proves unconditionally (without semistability) that $`\mu_{\max}(\bigwedge^c U) \le p_U(c)`$ holds with **zero additive error**—eliminating Gaudron–Rémond's $`\frac{1}{2}\ln 12`$ bound—for all Euclidean lattices of rank $`\delta \le 4`$, via the split signature-$`(3,3)`$ Hodge involution on $`\bigwedge^2\mathbb{R}^4`$, $`\det(A+B) \ge \lvert \det(A-B) \rvert`$, Klein incidence geometry, and exact exterior duality, alongside Bost $`2\times 2`$.
 - **All-Dimension Rank-1 (`Bead115`):** Schur skew-normal-form Pfaffian and SVD rank induction prove $`\mu(\mathbb{Z} w) \le p_U(2) - \frac{1}{2}\ln r`$ unconditionally for every rank-$`2r`$ bivector $`w \in \bigwedge^2 U_\delta`$ and $`\mu(\mathbb{Z} M) \le \mu_{\max}(U_m) + \mu_{\max}(U'_n) - \frac{1}{2}\ln r`$ for arbitrary-rank Bost rank-1 tensors.
@@ -101,14 +101,19 @@ Every claim in this repository obeys a strict four-tier epistemic boundary (**Ni
   - **Phase XIV (`Bead135`):** Unconditionally closes the remaining `0.05199` nonsingular Bost $`2\times 5`$ gap to **zero additive error** via 2-row Specht lattices $`S^{(a,a)}_{\mathbb{Z}} \subset (\mathbb{Z}^2)^{\otimes 2a}`$ (`DFGG97`, `arXiv:2611.28474`: $`O(a^{-1/2}) \to 0`$, clearing `0.05199` at $`a=260`$ exact `0.051525` and $`a=1152, K=19`$ elementary `1146/23040 = 0.04974`), while separating the dimension-free Bost corollary $`\frac{1}{2}\ln 2 \approx 0.34657 < 0.43213`$ from the Schur–Brauer quotient-metric obstruction on Brauer $`Q=6`$ and $`(\bigwedge^2\mathbb{Z}^5)^{\otimes 5}`$.
   - **Phase XV (`Bead137`):** Reflected polynomial ring normalizer (`bExpr_eq_of_norm`) certifies all-$`a \ge 1, 1 \le k \le a+1`$ positivity of 3-row Specht matrices (`JM79`) + $`c_k \le 8k`$, unconditionally closing **Bost $`3 \times 4`$ (`0.102991`) to zero additive error** ($`a_0=552`$ conservative `0.102956`, $`a_0=48`$ per-copy `0.102778`, $`a=2400, K=30`$ elementary `61/620 = 0.098387`).
 - **Continuous Rankin–Hermite–Blichfeldt Records (`Bead122`, `Bead129`):** $`\varepsilon_5 \le 0.15335`$ ($`>8.10\times`$ vs GR), $`\varepsilon_6 \le 0.29706`$ (`29/31` HN exact), $`\varepsilon_7 \le 0.43213`$ ($`\gamma_{10} < 2.374, \gamma_8 = 2`$), $`\varepsilon_8 \le 0.53168`$.
-- **Phases XV–XVII Breakthrough: Universal $`\mathrm{Spec}\,\mathbb{Z}`$ Klein Ring $`(J_4, F_{12}, T_{30})`$ on $`\mathrm{Gr}(5, \bigwedge^2\mathbb{R}^5)`$ (`Bead136`, `Bead138`, `Bead139`, [`phase16_j4_grassmann.py`](phase16_j4_grassmann.py), [`phase17_j4_klein_universal.py`](phase17_j4_klein_universal.py)):**
+- **Phases XV–XVIII Breakthrough: Global $`(J_4, F_{12}, T_{30})`$ Klein Ring, Dual-Quintic Pairing, Kempf–Ness Zero-Error Closure of $`(J_4,F_{12})\neq(0,0)`$, & $`2`$-Block Nullcone on $`\mathrm{Gr}(5, \bigwedge^2\mathbb{R}^5)`$ (`Bead136`, `Bead138`, `Bead139`, `Bead140`, [`phase16_j4_grassmann.py`](phase16_j4_grassmann.py), [`phase17_j4_klein_universal.py`](phase17_j4_klein_universal.py), [`phase18_j4_t30_kempf_universal.py`](phase18_j4_t30_kempf_universal.py)):**
   - **Phase XV (`Bead136`):** Splits $`\bigwedge^5(\bigwedge^2\mathbb{Q}^5) = 126 \oplus 126`$ ($`D_5 = 10`$), falsifies $`Q_5`$ and $`M_{pq}`$ identically via Plücker degree $`\le 4`$, and constructs the degree-4 $`\mathrm{SL}_5`$ invariant $`J_4(\omega)`$ ($`\lvert J_4\rvert \le \frac{275}{4}\lVert\omega\rVert^4`$ everywhere, unit at 12 Hamiltonian $`C_5`$ cycles).
   - **Phase XVI (`Bead138`):** Proves $`T_{\mathrm{orig}} = 10 K`$, $`K = K^T`$, odd traces $`= 0`$, and $`\det(xI-A) = x\,Q_6(x^2)^2`$, collapsing the integer $`J_4`$ denominator $`100\times`$ ($`8000 \to 80`$); proves exact normal negative definiteness of the $`25\times 25`$ tangent Hessian at $`W_{C_5}`$ ($`\mathrm{Tr}=-100`$, $`\lVert H\rVert_F^2 = 720`$, spectrum $`(-8)^{\times 10}, (-4)^{\times 5}, 0^{\times 10}`$); proves $`\lvert J_4(\omega_{W(\mathbf{t})})\rvert = \lvert H_{\mathrm{icos}}(\prod t_k)\rvert \le \lVert\omega_{W(\mathbf{t})}\rVert^4`$ across all of the 5D $`\mu\equiv 0`$ Kempf–Ness Klein Luna slice $`\mathcal{U}`$ via reflected SOS + 5-variable AM–GM; verifies `520`-start Grassmannian optimization (`260/260 -> +1.0`, `260/260 -> -0.655098040283`) and `2,357` integral/$`\mathbb{Z}[i]`$ checks (`0` fractional exceptions).
-  - **Phase XVII (`Bead139`, 2,003 lines, `5.61 s`):** Eliminates the integrality gap across **all** integral $`5`$-planes $`W \in \mathbb{Z}^{5\times 10}`$ and **all** covolume-1 lattices $`U_5 = g\mathbb{Z}^5`$:
+  - **Phase XVII (`Bead139`, 2,146 lines, `7.98 s`):** Eliminates the integrality gap across **all** integral $`5`$-planes $`W \in \mathbb{Z}^{5\times 10}`$ and **all** covolume-1 lattices $`U_5 = g\mathbb{Z}^5`$:
     1. Kernel-checked first-principles Laplace determinants of three $`25\times 25`$ chart Jacobians give $`\det J_1 = -73{,}205 = -5\cdot 11^4`$, $`\det J_2 = -29{,}282 = -2\cdot 11^4`$, $`\det J_3 = -260{,}642 = -2\cdot 19^4`$ ($`\gcd = 1`$, $`(-29{,}282)\cdot 457 \equiv 1 \pmod{625}`$), proving Zariski dominance at every prime $`p`$ and an explicit unit over $`\mathbb{Z}/625\mathbb{Z}`$ for Formal IFT.
     2. Along $`W(u, 1, 1, 1, 1)`$, $`K_{W(u,1,1,1,1)} = K_0 + u K_1 + u^2 K_2`$ (`[60, 120, 60]` nonzero entries, `0` odd entries) + $`\mathbb{F}_2`$-dominance + Newton-trace identity `1280 J_4^3 - 256 p_3 = 768 (10 J_4^3 + c_3)` + Gauss's Content Lemma on $`\mathbb{Z}[W]`$ prove **$`80 \mid \mathrm{val}_{80}`$** and **$`76{,}250 \mid (10 J_4^3 + c_3)`$**, hence $`J_4(\omega_W), F_{12}(\omega_W), T_{30}(\omega_W)^2 \in \mathbb{Z}`$ **identically** (`50/50` dense integral planes pass; `20` Haar $`\mathrm{SL}_5(\mathbb{R})`$ trials match to `3.491e-14` / `7.327e-13`). Thus $`J_4(\omega_W)\neq 0`$ establishes André's $`k=5`$ margin $`0.211524 < \frac{1}{2}\ln 2`$ universally across all covolume-1 $`U_5`$ (strengthening to `0` error wherever $`\lvert J_4\rvert \le \lVert\omega\rVert^4`$).
     3. Proves Klein's complete icosahedral syzygy $`H_{20}^3 - 1728 F_{12} = T_{30}^2 \ge 0`$, $`R_4(t) = t^4 + 3t^3 - t^2 - 3t + 1 \mid H_{20}(t^5)`$, and the sharp 5D Luna bound $`\lvert F_{12}(\omega_{W(\mathbf{t})}) \rvert \le (5/27)^5 \lVert\omega_{W(\mathbf{t})}\rVert^{12}`$ ($`3125/14348907 \approx 0.000217786623`$), attained within `5.15e-19` at all 4 real $`j=0`$ roots `[-2.956295201, -1.209056927, 0.338261213, 0.827090915]`.
     4. Closes $`\{J_4 = 0, F_{12} \neq 0\}`$ under $`\lvert F_{12}\rvert \le (5/27)^5 \lVert\omega\rVert^{12}`$: integrality $`\lvert F_{12}\rvert \ge 1`$ alone forces $`\det G_W \ge (27/5)^{5/6} \approx 4.076882 > 4 \implies \det G_W \ge 5`$ without invoking $`T_{30}^2 \ge 0`$, and wherever $`T_{30}^2 \ge 0`$ holds (including across $`\mathcal{U}`$) this sharpens further to $`F_{12} \le -3`$ and $`\det G_W \ge (3\cdot(27/5)^5)^{1/6} \approx 4.896078 > 4 \implies \det G_W \ge 5`$.
+  - **Phase XVIII (`Bead140`, 1,135 lines, `4.79 s`, [`phase18_j4_t30_kempf_universal.py`](phase18_j4_t30_kempf_universal.py)):** Resolves the global semistable locus $`(J_4,F_{12})\neq (0,0)`$, the spectral algebra of $`B_W`$, $`2`$-block parabolic Nullcone strata, and $`\mathrm{Gr}(k,10)`$ ($`k\in\{3,4\}`$) rigidity:
+    1. **Global Integer Covariant $`T_{30}(\omega_W) \in \mathbb{Z}[\omega_W]`$ & Global $`\{J_4=0,F_{12}\neq 0\}`$ Closure:** Constructs Fisher's degree-11 covariant $`\mathcal{H}(W) = W M_{10}(\omega_W)`$ where $`(M_{10})_{(p,r),(q,s)} = K_{pqrs}-K_{rqps}-K_{psrq}+K_{rspq}`$ ($`K_W`$ trace-free, `4 | M_10` with `0/300` slice and `0/1000` random exceptions), showing $`T_{30}(\omega_W) := \frac{1}{80} D_{\mathcal{H}} J_4(\omega_W)`$ matches pure Plücker deformation $`\rho_{\wedge^5}(M_{10})\omega_W`$ (`d80_pure % 6400 == 0`, `T30(W_r0) = 22309793634475997`), lies in $`\mathbb{Z}[\omega_W]`$ (Lean prime-free Euclid–Bézout `rat_sq_int_implies_dvd`), and globally satisfies $`J_4^3 - 1728 F_{12} = T_{30}^2 \ge 0`$ on all of $`\mathrm{Gr}(5,10)`$ (`20/20` dense planes verified), forcing $`F_{12} = -3w^2 \le -3`$ and $`\det G_W \ge 5`$ everywhere on $`\{J_4=0,F_{12}\neq 0\}`$ (`Bead140`).
+    2. **Minimal Degree-13 Polynomial $`Q_6`$, Exact $`5`$-Block Spectrum, & Dual-Quintic Pairing:** Proves $`B_W Q_6(J_4, F_{12}; B_W^2) = 0`$ globally ($`Q_6(B_W^2) \neq 0`$, `49`-dim commutant/anticommutant), factors $`\mathrm{disc}_\mu(Q_6) = 5^{25} F_{12}^4 (1728F_{12}-J_4^3)^2 (39651821 F_{12}^2 + 287072 F_{12} J_4^3 - 1024 J_4^6)^2`$ with a Lean-certified `20/24`-term Bézout discriminant radical (`q6_bezout_discriminant_universal`) and Nullcone collapse $`\mu^6`$, splits $`B_W(s)`$ into $`I_5 \oplus 25s\,\mathrm{Leg}(C_5)`$ ($`\mu=3125s^2`$) plus four $`5\times 5`$ blocks ($`\chi_{S_5^+}(x) = -\chi_{C_5^+}(-x)`$, $`T_{30}^2 \mid \mathrm{disc}(Q_5)`$), and verifies Fisher's Dual-Quintic Pairing $`\langle D_\Phi(W), D_\Phi(W^\perp)\rangle = -\frac{1}{30{,}720}J_4`$ and $`N = -\frac{J_4}{153{,}600}I_5`$ (max rel. err. `9.54e-13`, `4.94e-12`).
+    3. **Cartan–Casimir $`\frac{585}{16}`$ Bound & Global Kempf–Ness + Fisher Semistable Closure:** Sharpens the elementary global bound to $`\lvert J_4\rvert \le \frac{585}{16}\lVert\omega\rVert^4 = 36.5625\lVert\omega\rVert^4`$ (`0.17995 < (1/2) ln 2`); proves symbolically $`G_V(W(c,s)) = 2(c^2+s^2)I_5`$ ($`\mu=0`$ critical locus), surjectivity of real $`j(s)\colon \mathbb{P}^1(\mathbb{R}) \twoheadrightarrow \mathbb{R}\cup\{\infty\}`$ ($`4`$ real roots of $`T_{30}(s)=0`$ at $`J_4/\lVert\omega\rVert^4 = \pm 0.65509804`$), global $`\mathbb{Z}[t]`$ SOS bounds (`cd6 = 521994384912`, `cd10 = 203520621867300`), and invokes Real Kempf–Ness `[KN79]`, Richardson–Slodowy `[RS90]`, and Fisher `[Fis08]` to prove $`\lvert J_4\rvert \le \lVert\omega\rVert^4`$ and $`\lvert F_{12}\rvert \le (5/27)^5\lVert\omega\rVert^{12}`$ globally—**closing André's $`k=5`$ inequality across the entire GIT-semistable locus $`(J_4, F_{12}) \neq (0,0)`$ with zero additive error** (`0` non-Luna / non-$`W_{C_5}`$ hits across `15` KN starts, `15` $`G_V=2I_5`$ solves, and `25` $`F_{12}=0`$ searches).
+    4. **GIT Nullcone & $`\mathrm{Gr}(k,10)`$ Rigidity:** Enumerates all `26` maximal Nullcone strata (`19` nilpotency `2`, `7` nilpotency `3`, all $`B_W^{13}=0`$; `0` in $`\bigwedge^2 F_4`$, `1` in $`V_2\wedge U_5`$), **closes `6/6` maximal $`2`$-block parabolic strata cleanly to zero error**, and proves $`\mathrm{codim}=0`$ open orbits on $`\mathrm{Gr}(3,10)`$ (`21 <= 24`) and $`\mathrm{Gr}(4,10)`$ (`24 <= 24`).
 
 ### 3. Part 3 Bootstrap / Weyl Formal Slack Removal & Downstream `Theorem A` Cascade
 *Lean certificates: [`Bead117`](lean/Bead117_Part3_WeylSlack.lean), [`Bead119`](lean/Bead119_Downstream_TheoremA.lean), [`Bead124`](lean/Bead124_P03_AdviceBarrier_And_P01Rank4.lean)*
@@ -142,7 +147,7 @@ Every claim in this repository obeys a strict four-tier epistemic boundary (**Ni
 
 ---
 
-## Chronological 17-Phase Research Arc (Phases I–XVII)
+## Chronological 18-Phase Research Arc (Phases I–XVIII)
 
 | Phase | Entry Script | JSON Log (`results/`) | Lean Certificates Added | Core Milestone |
 |---|---|---|---|---|
@@ -162,6 +167,7 @@ Every claim in this repository obeys a strict four-tier epistemic boundary (**Ni
 | **XV** | [`phase15_frontiers.py`](phase15_frontiers.py) | [`phase15_frontiers.json`](results/phase15_frontiers.json) | [`Bead136`](lean/Bead136_Delta5_K5_Split126_Q5_And_J4.lean), [`Bead137`](lean/Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean) | $`k=5`$ split-126 $`J_4`$, **zero-error Specht Bost $`3\times 4`$**, **`ML-DSA-87` $`J\ge 97`$ wall** |
 | **XVI** | [`phase16_j4_grassmann.py`](phase16_j4_grassmann.py) | [`phase16_j4_grassmann.json`](results/phase16_j4_grassmann.json) | [`Bead138`](lean/Bead138_Delta5_K5_J4_GrassmannSharp.lean) | $`8000 \to 80`$, $`25\times 25`$ Hessian at $`W_{C_5}`$, sharp 5D Luna $`\lvert J_4\rvert`$, `520`-start search |
 | **XVII** | [`phase17_j4_klein_universal.py`](phase17_j4_klein_universal.py) | [`phase17_j4_klein_universal.json`](results/phase17_j4_klein_universal.json) | [`Bead139`](lean/Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean) | Universal $`\mathrm{Spec}\,\mathbb{Z}`$ $`(J_4, F_{12}, T_{30}^2)\in\mathbb{Z}^3`$, mod-`625` IFT, Klein syzygy & $`(5/27)^5`$ $`F_{12}`$ bound |
+| **XVIII** | [`phase18_j4_t30_kempf_universal.py`](phase18_j4_t30_kempf_universal.py) | [`phase18_j4_t30_kempf_universal.json`](results/phase18_j4_t30_kempf_universal.json) | [`Bead140`](lean/Bead140_GlobalT30_Q6_KempfNess_AndreK5.lean) | Global $`T_{30}\in\mathbb{Z}`$, $`Q_6`$, Dual-Quintic, $`\frac{585}{16}`$, **Kempf–Ness $`(J_4,F_{12})\neq (0,0)`$ `0`-error**, `6/6` $`2`$-block Nullcone, $`\mathrm{Gr}(3/4,10)`$ |
 
 ---
 
@@ -190,6 +196,7 @@ mala-research/
 ├── phase15_frontiers.py               # Phase XV J_4, Specht Bost 3x4=0, & ML-DSA-87 J>=97
 ├── phase16_j4_grassmann.py            # Phase XVI Grassmannian J_4 & 5D Klein Luna slice
 ├── phase17_j4_klein_universal.py      # Phase XVII universal Spec Z integrality & Klein syzygy
+├── phase18_j4_t30_kempf_universal.py  # Phase XVIII global T_30, Q_6, Kempf-Ness semistable closure
 ├── mala/                              # Modular Phase I probe modules & shared utilities
 │   ├── __init__.py
 │   ├── common.py
@@ -203,15 +210,15 @@ mala-research/
 │   ├── ch7_smoothing_regev.py
 │   ├── ch8_dual_converse.py
 │   └── ch9_bost_adaptive.py
-├── lean/                              # 34 standalone Mathlib-free Lean v4.34.1 certificates
-│   └── Bead105_... .. Bead139_...     # (0 sorry, 0 admit, 0 axiom, 0 warnings)
+├── lean/                              # 35 standalone Mathlib-free Lean v4.34.1 certificates
+│   └── Bead105_... .. Bead140_...     # (0 sorry, 0 admit, 0 axiom, 0 warnings)
 ├── results/                           # Machine-readable JSON logs
 │   ├── ch1.json .. ch9.json
 │   ├── meru_synthesis.json
-│   ├── phase2_probes.json .. phase17_j4_klein_universal.json
+│   ├── phase2_probes.json .. phase18_j4_t30_kempf_universal.json
 │   └── phase9_forensics.json
 └── paper/                             # Monograph & arXiv / ePrint release bundle
-    ├── bob_lattice_audit.pdf          # Compiled 42-page PDF (0 warnings via Tectonic)
+    ├── bob_lattice_audit.pdf          # Compiled 45-page PDF (0 warnings via Tectonic)
     ├── bob_lattice_audit.tex          # Full LaTeX source
     ├── bob_lattice_audit.bbl          # Precompiled bibliography for arXiv upload
     ├── references.bib                 # BibTeX references
@@ -227,15 +234,15 @@ mala-research/
 
 ```bash
 # Enter research root (if cloned as div197/BOB-Lattice-Audit, run from the repo root)
-# 1. Confirm upstream formal-math/ (if present alongside mala-research/) is untouched, and check zero sorry/admit/axiom in all 34 certs
+# 1. Confirm upstream formal-math/ (if present alongside mala-research/) is untouched, and check zero sorry/admit/axiom in all 35 certs
 rg -ni "\b(sorry|admit|axiom)\b" lean/Bead*.lean
 
-# 2. Independently type-check all 34 standalone Mathlib-free Lean v4.34.1 certificates
-#    (86.90s total elapsed, <= 1,053.3 MB peak RSS in Phase XVII benchmark)
+# 2. Independently type-check all 35 standalone Mathlib-free Lean v4.34.1 certificates
+#    (141.29s total elapsed, <= 934.6 MB peak RSS in Phase XVIII benchmark)
 for f in lean/Bead*.lean; do lean "$f" || exit 1; done
 
-# 3. Run flagship Phase XVII verification (Spec Z 25x25 Jacobians, mod-625 IFT, Klein syzygy, (5/27)^5 sharp F_12, & all 34 Lean certs)
-python3.13 phase17_j4_klein_universal.py
+# 3. Run flagship Phase XVIII verification (global T_30, Q_6, Dual-Quintic, 585/16 Casimir, Kempf-Ness semistable closure, 26 Nullcone strata, & all 35 Lean certs)
+python3.13 phase18_j4_t30_kempf_universal.py
 
 # 4. Run earlier suites as desired:
 python3.13 run_mala.py --all           # Phase I (108/108 PASS in ~109s)
@@ -254,59 +261,61 @@ python3.13 phase13_frontiers.py        # Phase XIII C_LRR=6 & 5.75, 9/9 NIST
 python3.13 phase14_frontiers.py        # Phase XIV Hybrid 5.50 & Specht Bost 2x5=0
 python3.13 phase15_frontiers.py        # Phase XV J_4, Specht Bost 3x4=0, & ML-DSA-87 J>=97
 python3.13 phase16_j4_grassmann.py     # Phase XVI J_4 Grassmannian & Klein 5D Luna (~106s)
+python3.13 phase17_j4_klein_universal.py # Phase XVII Spec Z Jacobians, mod-625 IFT, Klein syzygy (~111s)
 
-# 5. Recompile the 42-page manuscript cleanly (0 warnings) and check logs
+# 5. Recompile the 45-page manuscript cleanly (0 warnings) and check logs
 cd paper && tectonic -X compile -k --keep-logs bob_lattice_audit.tex
 ```
 
 ---
 
-## Complete Registry of All 34 Standalone Lean `v4.34.1` Certificates
+## Complete Registry of All 35 Standalone Lean `v4.34.1` Certificates
 
-Every certificate compiles directly with standalone `lean <file>.lean` (`0 sorry`, `0 admit`, `0 axiom`, `0 warnings`, Mathlib-free). Metrics below reflect the Phase XVII full-suite benchmark logged in [`results/phase17_j4_klein_universal.json`](results/phase17_j4_klein_universal.json) (**`86.90 s` total compile time**, peak RSS **`1,053.3 MB`**):
+Every certificate compiles directly with standalone `lean <file>.lean` (`0 sorry`, `0 admit`, `0 axiom`, `0 warnings`, Mathlib-free). Metrics below reflect the Phase XVIII full-suite benchmark logged in [`results/phase18_j4_t30_kempf_universal.json`](results/phase18_j4_t30_kempf_universal.json) (**`141.29 s` total compile time**, peak RSS **`934.6 MB`**):
 
 | # | Module | Headline Formalized Theorems | Lines | Time (s) | Peak RSS (MB) |
 |---:|---|---|---:|---:|---:|
-| 1 | [`Bead105_Minkowski4.lean`](lean/Bead105_Minkowski4.lean) | Paper 1 Prop 2.1 level-4 injectivity & $`\mathbb{Z}^2`$ model | 130 | 2.50 | 419.6 |
-| 2 | [`Bead106_Parallelogram.lean`](lean/Bead106_Parallelogram.lean) | Lemma 10.10(a) parallelogram rule & $`\mathbb{Z}^3`$ Lagrange contraction | 95 | 0.73 | 416.7 |
-| 3 | [`Bead107_Remark64.lean`](lean/Bead107_Remark64.lean) | Paper 4 Remark 6.4 exact rank-2 row-decoupling Frobenius bound | 177 | 0.43 | 423.2 |
-| 4 | [`Bead109_LRR26_GapSVP.lean`](lean/Bead109_LRR26_GapSVP.lean) | Cor 1.4(a)/(b) `[LRR26]` factor laws; $`n=128`$ ($`k=4`$), $`2^{20}`$ ($`k=3`$) | 70 | 0.41 | 399.3 |
-| 5 | [`Bead110_Prop38_TightKappa.lean`](lean/Bead110_Prop38_TightKappa.lean) | Subgaussian–Poisson $`< \frac{2}{3}dR`$ cutoff & $`m=1024`$ $`\ge 2^{160}`$ copy gain | 57 | 0.35 | 402.8 |
-| 6 | [`Bead111_AndreRank4.lean`](lean/Bead111_AndreRank4.lean) | Hodge $`(3,3)`$ split, Bost $`2\times 2`$, PSD $`\det(A+B) \ge \lvert\det(A-B)\rvert`$, concavity | 215 | 0.85 | 433.9 |
-| 7 | [`Bead112_Prop74_TightR.lean`](lean/Bead112_Prop74_TightR.lean) | Cond (7.1) subsumption, $`c=2.1`$ Prop 7.5 contraction, $`m=1024`$ $`\ge 500\times`$ $`R`$ gain | 59 | 0.46 | 403.2 |
-| 8 | [`Bead113_P04_FullSharp.lean`](lean/Bead113_P04_FullSharp.lean) | Cor 1.4(b) $`n=2^{16}`$ all-$`k`$ `[RSD24]` failure vs `[LRR26]` $`k=14`$; Rem 7.17 | 52 | 0.39 | 405.4 |
-| 9 | [`Bead114_Prob232_BlackBox.lean`](lean/Bead114_Prob232_BlackBox.lean) | Problem 23.2 disjoint-ball $`(2\alpha)^n`$ scaling & $`n=128`$, $`Q=2^{32}/2^{64}`$ bounds | 48 | 0.29 | 397.3 |
-| 10 | [`Bead115_AndreAllDimK1.lean`](lean/Bead115_AndreAllDimK1.lean) | Arbitrary-rank polygon concavity $`2p_U(k) \le k p_U(2)`$, $`\delta=5, k=9`$ duality | 234 | 0.78 | 446.2 |
-| 11 | [`Bead116_Delta5_Plucker.lean`](lean/Bead116_Delta5_Plucker.lean) | $`\delta=5`$ Plücker 2D/3D invariants, Klein $`k=2..4`$, $`k=2\to 8`$ duality | 357 | 2.63 | 534.4 |
-| 12 | [`Bead117_Part3_WeylSlack.lean`](lean/Bead117_Part3_WeylSlack.lean) | `Constants.lean` $`\Delta^8`$, `Boot` `CM` decoupling, `root_le` $`\ge 168/68`$, `eStar` | 390 | 0.93 | 435.1 |
-| 13 | [`Bead118_Delta5_All15HN_Frames.lean`](lean/Bead118_Delta5_All15HN_Frames.lean) | All-15 HN compositions, Vedic frames, $`\beta`$-plane $`k=4`$ zero-error | 184 | 0.61 | 430.2 |
-| 14 | [`Bead119_Downstream_TheoremA.lean`](lean/Bead119_Downstream_TheoremA.lean) | `CD/CR/CA`, `Cz=5` cascade, `unitsA` (`3.85e8x`), `Secret` $`D^8 \to D^4`$ | 153 | 0.59 | 412.1 |
-| 15 | [`Bead120_Delta5_K4_Dichotomy.lean`](lean/Bead120_Delta5_K4_Dichotomy.lean) | Complete $`k=4`$ $`P_W\equiv 0`$ Galois dichotomy, $`W_{\min}`$ `1/6` Bombieri floor, $`6^5 < 12^4`$ | 182 | 4.11 | 935.5 |
-| 16 | [`Bead121_KEM_LRR26_Bridge.lean`](lean/Bead121_KEM_LRR26_Bridge.lean) | `[LRR26] -> KEM/Family` ($`a_0\colon 29..30 \to 17..20`$), $`a \ge 16`$ tail, `Minimal` $`64\times`$ $`q`$ drop | 114 | 1.58 | 403.4 |
-| 17 | [`Bead122_Rankin_Universal_AndreBost.lean`](lean/Bead122_Rankin_Universal_AndreBost.lean) | Continuous $`\delta=5,6`$ Rankin–Hermite, `29/31` HN exact, Bost $`2\times 5`$ & $`3\times 4`$ margins | 79 | 0.64 | 421.9 |
-| 18 | [`Bead123_RS24_LRR26_130Collapse.lean`](lean/Bead123_RS24_LRR26_130Collapse.lean) | `Approximation` `100->94` & $`b=51/50`$ shell collapse `130->33`, $`a_0 \le 15`$ | 110 | 1.13 | 416.1 |
-| 19 | [`Bead124_P03_AdviceBarrier_And_P01Rank4.lean`](lean/Bead124_P03_AdviceBarrier_And_P01Rank4.lean) | 1-copy static advice vs Helstrom & Grover, universal $`2D^4 a^2 + 2D^8 < D^8 a^2`$ | 136 | 0.49 | 413.0 |
-| 20 | [`Bead125_P02_TheoremAB_Remark311_Slack.lean`](lean/Bead125_P02_TheoremAB_Remark311_Slack.lean) | Paper 2 $`2^{14n} > 6400 n^3`$, `cAll`, `cPair` $`2^{18}\to 2^{16}`$, `Cor 9.1` | 206 | 0.65 | 419.3 |
-| 21 | [`Bead126_P03_Blaschke_P04_Wallis32.lean`](lean/Bead126_P03_Blaschke_P04_Wallis32.lean) | All-$`p`$ Wallis `91->32`, Paper 3 Blaschke `FineJ` $`30^2`$, `cB` `1.28e15x` | 148 | 0.88 | 423.4 |
-| 22 | [`Bead127_Bost2x5_SingularPencil_DoubleAbel.lean`](lean/Bead127_Bost2x5_SingularPencil_DoubleAbel.lean) | Arbitrary Double-Abel summation, Bost $`2\times 5`$ Kronecker `=5`, Cauchy `6+96+150` | 129 | 0.74 | 420.2 |
-| 23 | [`Bead128_MehlerHermite_LRR26_Sub10Collapse.lean`](lean/Bead128_MehlerHermite_LRR26_Sub10Collapse.lean) | Symmetric binomial bound, Mehler–Chernoff $`C_{\mathrm{LRR}} = 10`$, `ML-DSA` $`n\le 256`$, `Par.lead` | 198 | 2.70 | 435.9 |
-| 24 | [`Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean`](lean/Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean) | Freud $`4e^2 \to 2e`$, all-$`k`$ Bernoulli advice induction, Bost $`3\times 4`$, $`\delta=7`$ | 102 | 0.48 | 406.9 |
-| 25 | [`Bead130_DoubleContour_Sub7_2eLowerBound.lean`](lean/Bead130_DoubleContour_Sub7_2eLowerBound.lean) | Parseval–CS $`C_{\mathrm{LRR}}=8`$, Double-Contour $`M=64`$ ($`C_{\mathrm{LRR}}=7`$), $`2e`$ floor, Bost disc | 208 | 2.93 | 545.8 |
-| 26 | [`Bead131_Cyclic_Prop74_TraceWall_And_C7Cascade.lean`](lean/Bead131_Cyclic_Prop74_TraceWall_And_C7Cascade.lean) | `Prop 7.3-7.5` $`A = s^{-2}I_m`$ trace wall, Klein `1223x` vs `Bead112`, `C=8/7` cascade | 128 | 2.88 | 404.3 |
-| 27 | [`Bead132_DoubleContour_C6_And_575_All9NIST.lean`](lean/Bead132_DoubleContour_C6_And_575_All9NIST.lean) | Uniform $`C'=18`$, $`C_{\mathrm{LRR}} = 6`$ & $`5.75`$, **`9/9` NIST $`n=256`$ pass**, `Ok.pow_le_n` | 397 | 20.03 | 1,053.3 |
-| 28 | [`Bead133_Bost2x5_MinDisc3_And_Prop74Breakdown.lean`](lean/Bead133_Bost2x5_MinDisc3_And_Prop74Breakdown.lean) | Stickelberger + Minkowski $`\min \lvert\Delta(P)\rvert = 3`$ ($`\approx 0.23094`$), `Shape.lean` bloat | 133 | 1.47 | 432.0 |
-| 29 | [`Bead134_Hybrid550_And_KEMLaws_PotentialWall.lean`](lean/Bead134_Hybrid550_And_KEMLaws_PotentialWall.lean) | Hybrid $`C_{\mathrm{LRR}} = 11/2 = 5.50`$, `KEM/Laws` exact $`a_{\min}`$, `Potential.lean` `0%` slack | 461 | 21.66 | 939.5 |
-| 30 | [`Bead135_SpechtLattice_Arakelov_Bost2x5_And_Andre.lean`](lean/Bead135_SpechtLattice_Arakelov_Bost2x5_And_Andre.lean) | All-$`a`$ DGG/Catalan $`O(a^{-1/2}) \to 0`$ **Bost $`2\times 5`$ zero-error**, Schur–Brauer $`Q=6`$ | 366 | 1.35 | 461.9 |
-| 31 | [`Bead136_Delta5_K5_Split126_Q5_And_J4.lean`](lean/Bead136_Delta5_K5_Split126_Q5_And_J4.lean) | $`\bigwedge^5(\bigwedge^2 \mathbb{Q}^5) = 126 \oplus 126`$, $`Q_5=0`$, $`J_4`$ (`<= (275/4)||w||^4`), $`0.2115 < \frac{1}{2}\ln 2`$ | 205 | 1.41 | 508.4 |
-| 32 | [`Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean`](lean/Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean) | Reflected `bExpr` normalizer, **all-$`a`$ Bost $`3\times 4`$ zero-error**, **`ML-DSA-87` $`J \ge 97`$ wall** | 635 | 1.15 | 496.5 |
-| 33 | [`Bead138_Delta5_K5_J4_GrassmannSharp.lean`](lean/Bead138_Delta5_K5_J4_GrassmannSharp.lean) | $`8000 \to 80`$, exact $`W_{C_5}`$ Hessian, reflected SOS 5D Luna $`\lvert H_{\mathrm{icos}}(t^5)\rvert \le (1+t^2)^{10}`$ | 820 | 3.06 | 628.6 |
-| 34 | [`Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean`](lean/Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean) | First-principles Laplace `detList`, 3 $`25\times 25`$ $`\mathrm{Spec}\,\mathbb{Z}`$ Jacobians ($`\gcd=1`$, mod-`625` IFT), universal $`80 \mid \mathrm{val}_{80}`$ & $`76{,}250 \mid (10J_4^3+c_3)`$, Klein syzygy $`H_{20}^3 - 1728 F_{12} = T_{30}^2`$, $`R_4 \mid H_{20}(t^5)`$, sharp $`(5/27)^5`$ $`F_{12}`$ Luna bound, $`\{J_4=0, F_{12}\neq 0\} \implies \det G_W \ge 5`$ | 2,003 | 5.61 | 703.3 |
+| 1 | [`Bead105_Minkowski4.lean`](lean/Bead105_Minkowski4.lean) | Paper 1 Prop 2.1 level-4 injectivity & $`\mathbb{Z}^2`$ model | 146 | 2.57 | 420.1 |
+| 2 | [`Bead106_Parallelogram.lean`](lean/Bead106_Parallelogram.lean) | Lemma 10.10(a) parallelogram rule & $`\mathbb{Z}^3`$ Lagrange contraction | 104 | 0.55 | 417.9 |
+| 3 | [`Bead107_Remark64.lean`](lean/Bead107_Remark64.lean) | Paper 4 Remark 6.4 exact rank-2 row-decoupling Frobenius bound | 193 | 0.53 | 424.6 |
+| 4 | [`Bead109_LRR26_GapSVP.lean`](lean/Bead109_LRR26_GapSVP.lean) | Cor 1.4(a)/(b) `[LRR26]` factor laws; $`n=128`$ ($`k=4`$), $`2^{20}`$ ($`k=3`$) | 82 | 0.38 | 399.1 |
+| 5 | [`Bead110_Prop38_TightKappa.lean`](lean/Bead110_Prop38_TightKappa.lean) | Subgaussian–Poisson $`< \frac{2}{3}dR`$ cutoff & $`m=1024`$ $`\ge 2^{160}`$ copy gain | 62 | 0.34 | 402.4 |
+| 6 | [`Bead111_AndreRank4.lean`](lean/Bead111_AndreRank4.lean) | Hodge $`(3,3)`$ split, Bost $`2\times 2`$, PSD $`\det(A+B) \ge \lvert\det(A-B)\rvert`$, concavity | 236 | 0.75 | 434.7 |
+| 7 | [`Bead112_Prop74_TightR.lean`](lean/Bead112_Prop74_TightR.lean) | Cond (7.1) subsumption, $`c=2.1`$ Prop 7.5 contraction, $`m=1024`$ $`\ge 500\times`$ $`R`$ gain | 64 | 0.33 | 402.9 |
+| 8 | [`Bead113_P04_FullSharp.lean`](lean/Bead113_P04_FullSharp.lean) | Cor 1.4(b) $`n=2^{16}`$ all-$`k`$ `[RSD24]` failure vs `[LRR26]` $`k=14`$; Rem 7.17 | 57 | 0.39 | 404.6 |
+| 9 | [`Bead114_Prob232_BlackBox.lean`](lean/Bead114_Prob232_BlackBox.lean) | Problem 23.2 disjoint-ball $`(2\alpha)^n`$ scaling & $`n=128`$, $`Q=2^{32}/2^{64}`$ bounds | 52 | 0.29 | 396.6 |
+| 10 | [`Bead115_AndreAllDimK1.lean`](lean/Bead115_AndreAllDimK1.lean) | Arbitrary-rank polygon concavity $`2p_U(k) \le k p_U(2)`$, $`\delta=5, k=9`$ duality | 251 | 0.64 | 446.6 |
+| 11 | [`Bead116_Delta5_Plucker.lean`](lean/Bead116_Delta5_Plucker.lean) | $`\delta=5`$ Plücker 2D/3D invariants, Klein $`k=2..4`$, $`k=2\to 8`$ duality | 396 | 2.97 | 536.0 |
+| 12 | [`Bead117_Part3_WeylSlack.lean`](lean/Bead117_Part3_WeylSlack.lean) | `Constants.lean` $`\Delta^8`$, `Boot` `CM` decoupling, `root_le` $`\ge 168/68`$, `eStar` | 421 | 0.71 | 434.9 |
+| 13 | [`Bead118_Delta5_All15HN_Frames.lean`](lean/Bead118_Delta5_All15HN_Frames.lean) | All-15 HN compositions, Vedic frames, $`\beta`$-plane $`k=4`$ zero-error | 204 | 1.26 | 419.6 |
+| 14 | [`Bead119_Downstream_TheoremA.lean`](lean/Bead119_Downstream_TheoremA.lean) | `CD/CR/CA`, `Cz=5` cascade, `unitsA` (`3.85e8x`), `Secret` $`D^8 \to D^4`$ | 169 | 0.55 | 412.4 |
+| 15 | [`Bead120_Delta5_K4_Dichotomy.lean`](lean/Bead120_Delta5_K4_Dichotomy.lean) | Complete $`k=4`$ $`P_W\equiv 0`$ Galois dichotomy, $`W_{\min}`$ `1/6` Bombieri floor, $`6^5 < 12^4`$ | 205 | 3.46 | 934.6 |
+| 16 | [`Bead121_KEM_LRR26_Bridge.lean`](lean/Bead121_KEM_LRR26_Bridge.lean) | `[LRR26] -> KEM/Family` ($`a_0\colon 29..30 \to 17..20`$), $`a \ge 16`$ tail, `Minimal` $`64\times`$ $`q`$ drop | 129 | 1.55 | 403.5 |
+| 17 | [`Bead122_Rankin_Universal_AndreBost.lean`](lean/Bead122_Rankin_Universal_AndreBost.lean) | Continuous $`\delta=5,6`$ Rankin–Hermite, `29/31` HN exact, Bost $`2\times 5`$ & $`3\times 4`$ margins | 89 | 1.07 | 420.1 |
+| 18 | [`Bead123_RS24_LRR26_130Collapse.lean`](lean/Bead123_RS24_LRR26_130Collapse.lean) | `Approximation` `100->94` & $`b=51/50`$ shell collapse `130->33`, $`a_0 \le 15`$ | 126 | 1.20 | 415.6 |
+| 19 | [`Bead124_P03_AdviceBarrier_And_P01Rank4.lean`](lean/Bead124_P03_AdviceBarrier_And_P01Rank4.lean) | 1-copy static advice vs Helstrom & Grover, universal $`2D^4 a^2 + 2D^8 < D^8 a^2`$ | 149 | 0.49 | 414.4 |
+| 20 | [`Bead125_P02_TheoremAB_Remark311_Slack.lean`](lean/Bead125_P02_TheoremAB_Remark311_Slack.lean) | Paper 2 $`2^{14n} > 6400 n^3`$, `cAll`, `cPair` $`2^{18}\to 2^{16}`$, `Cor 9.1` | 223 | 0.73 | 420.8 |
+| 21 | [`Bead126_P03_Blaschke_P04_Wallis32.lean`](lean/Bead126_P03_Blaschke_P04_Wallis32.lean) | All-$`p`$ Wallis `91->32`, Paper 3 Blaschke `FineJ` $`30^2`$, `cB` `1.28e15x` | 163 | 1.44 | 421.7 |
+| 22 | [`Bead127_Bost2x5_SingularPencil_DoubleAbel.lean`](lean/Bead127_Bost2x5_SingularPencil_DoubleAbel.lean) | Arbitrary Double-Abel summation, Bost $`2\times 5`$ Kronecker `=5`, Cauchy `6+96+150` | 145 | 0.79 | 423.4 |
+| 23 | [`Bead128_MehlerHermite_LRR26_Sub10Collapse.lean`](lean/Bead128_MehlerHermite_LRR26_Sub10Collapse.lean) | Symmetric binomial bound, Mehler–Chernoff $`C_{\mathrm{LRR}} = 10`$, `ML-DSA` $`n\le 256`$, `Par.lead` | 215 | 2.69 | 423.9 |
+| 24 | [`Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean`](lean/Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean) | Freud $`4e^2 \to 2e`$, all-$`k`$ Bernoulli advice induction, Bost $`3\times 4`$, $`\delta=7`$ | 112 | 0.52 | 406.7 |
+| 25 | [`Bead130_DoubleContour_Sub7_2eLowerBound.lean`](lean/Bead130_DoubleContour_Sub7_2eLowerBound.lean) | Parseval–CS $`C_{\mathrm{LRR}}=8`$, Double-Contour $`M=64`$ ($`C_{\mathrm{LRR}}=7`$), $`2e`$ floor, Bost disc | 237 | 3.37 | 510.6 |
+| 26 | [`Bead131_Cyclic_Prop74_TraceWall_And_C7Cascade.lean`](lean/Bead131_Cyclic_Prop74_TraceWall_And_C7Cascade.lean) | `Prop 7.3-7.5` $`A = s^{-2}I_m`$ trace wall, Klein `1223x` vs `Bead112`, `C=8/7` cascade | 142 | 4.83 | 405.2 |
+| 27 | [`Bead132_DoubleContour_C6_And_575_All9NIST.lean`](lean/Bead132_DoubleContour_C6_And_575_All9NIST.lean) | Uniform $`C'=18`$, $`C_{\mathrm{LRR}} = 6`$ & $`5.75`$, **`9/9` NIST $`n=256`$ pass**, `Ok.pow_le_n` | 447 | 41.38 | 909.1 |
+| 28 | [`Bead133_Bost2x5_MinDisc3_And_Prop74Breakdown.lean`](lean/Bead133_Bost2x5_MinDisc3_And_Prop74Breakdown.lean) | Stickelberger + Minkowski $`\min \lvert\Delta(P)\rvert = 3`$ ($`\approx 0.23094`$), `Shape.lean` bloat | 152 | 2.35 | 422.1 |
+| 29 | [`Bead134_Hybrid550_And_KEMLaws_PotentialWall.lean`](lean/Bead134_Hybrid550_And_KEMLaws_PotentialWall.lean) | Hybrid $`C_{\mathrm{LRR}} = 11/2 = 5.50`$, `KEM/Laws` exact $`a_{\min}`$, `Potential.lean` `0%` slack | 519 | 39.96 | 757.1 |
+| 30 | [`Bead135_SpechtLattice_Arakelov_Bost2x5_And_Andre.lean`](lean/Bead135_SpechtLattice_Arakelov_Bost2x5_And_Andre.lean) | All-$`a`$ DGG/Catalan $`O(a^{-1/2}) \to 0`$ **Bost $`2\times 5`$ zero-error**, Schur–Brauer $`Q=6`$ | 395 | 2.26 | 458.5 |
+| 31 | [`Bead136_Delta5_K5_Split126_Q5_And_J4.lean`](lean/Bead136_Delta5_K5_Split126_Q5_And_J4.lean) | $`\bigwedge^5(\bigwedge^2 \mathbb{Q}^5) = 126 \oplus 126`$, $`Q_5=0`$, $`J_4`$ (`<= (275/4)||w||^4`), $`0.2115 < \frac{1}{2}\ln 2`$ | 235 | 1.76 | 472.5 |
+| 32 | [`Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean`](lean/Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean) | Reflected `bExpr` normalizer, **all-$`a`$ Bost $`3\times 4`$ zero-error**, **`ML-DSA-87` $`J \ge 97`$ wall** | 699 | 2.29 | 483.6 |
+| 33 | [`Bead138_Delta5_K5_J4_GrassmannSharp.lean`](lean/Bead138_Delta5_K5_J4_GrassmannSharp.lean) | $`8000 \to 80`$, exact $`W_{C_5}`$ Hessian, reflected SOS 5D Luna $`\lvert H_{\mathrm{icos}}(t^5)\rvert \le (1+t^2)^{10}`$ | 908 | 4.12 | 623.5 |
+| 34 | [`Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean`](lean/Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean) | First-principles Laplace `detList`, 3 $`25\times 25`$ $`\mathrm{Spec}\,\mathbb{Z}`$ Jacobians ($`\gcd=1`$, mod-`625` IFT), universal $`80 \mid \mathrm{val}_{80}`$ & $`76{,}250 \mid (10J_4^3+c_3)`$, Klein syzygy $`H_{20}^3 - 1728 F_{12} = T_{30}^2`$, $`R_4 \mid H_{20}(t^5)`$, sharp $`(5/27)^5`$ $`F_{12}`$ Luna bound, $`\{J_4=0, F_{12}\neq 0\} \implies \det G_W \ge 5`$ | 2,146 | 7.98 | 662.8 |
+| 35 | [`Bead140_GlobalT30_Q6_KempfNess_AndreK5.lean`](lean/Bead140_GlobalT30_Q6_KempfNess_AndreK5.lean) | Global $`\mathbb{Z}[t]`$ SOS + 5-var AM–GM ($`H_{20}`$ Luna bound), 20/24-term $`Q_6`$ Bézout discriminant radical & slice factor $`\mu - 3125 s^2`$, prime-free Euclid–Bézout $`T_{30}\in\mathbb{Q}\Rightarrow\mathbb{Z}`$, global $`\{J_4=0,F_{12}\neq 0\}\implies F_{12}\le -3`$ & $`\det G_W\ge 5`$, Casimir $`\frac{585}{16}`$, `6/6` $`2`$-block Nullcone (`0`-error), $`\mathrm{Gr}(k,10)`$ ($`k\in\{3,4\}`$) rigidity | 1,135 | 4.79 | 630.9 |
 
 ---
 
 ## Manuscript, arXiv Packaging, & Citation
 
-- **Full 42-Page Paper:** [`paper/bob_lattice_audit.pdf`](paper/bob_lattice_audit.pdf) ([LaTeX source](paper/bob_lattice_audit.tex), [compiled bibliography](paper/bob_lattice_audit.bbl), [BibTeX file](paper/references.bib))
+- **Full 45-Page Paper:** [`paper/bob_lattice_audit.pdf`](paper/bob_lattice_audit.pdf) ([LaTeX source](paper/bob_lattice_audit.tex), [compiled bibliography](paper/bob_lattice_audit.bbl), [BibTeX file](paper/references.bib))
 - **Preprint Bundles:** [IACR ePrint `xxxx/113777`](https://eprint.iacr.org/submit) · [`paper/arxiv_bob_lattice_audit.tar.gz`](paper/arxiv_bob_lattice_audit.tar.gz) · [`paper/arxiv_submission.md`](paper/arxiv_submission.md)
 - **Upstream Target Audited:** Anthropic's November 2026 lattice papers and Lean 4 formalization `formal-math/lattices/` (all findings verified strictly without modifying upstream artifacts).
 
