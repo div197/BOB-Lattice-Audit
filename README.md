@@ -5,7 +5,8 @@
 **Author:** Divyanshu Singh Chouhan — CEO & Founder, ABC Steps Technologies Pvt Ltd ([ABCsteps.com](https://abcsteps.com)), Jodhpur, Rajasthan, India (`divyanshu@abcsteps.com`)  
 **Repository:** [https://github.com/div197/BOB-Lattice-Audit](https://github.com/div197/BOB-Lattice-Audit) · [`mala-research/`](.)  
 **Monograph:** [`paper/bob_lattice_audit.pdf`](paper/bob_lattice_audit.pdf) (**55 pages**, synced through `v1.1.0`, compiled from [`paper/bob_lattice_audit.tex`](paper/bob_lattice_audit.tex) with **`0` compiler warnings** and **`0` box warnings**)  
-**Preprint Status:** IACR ePrint Submission **`xxxx/113777`** *(confirmed; in editorial review — holds Phase XVII v1, `Revise` available for v2)* · arXiv **`cs.CR` / `cs.AI`** Draft **`8471355`** ([`paper/arxiv_bob_lattice_audit.tar.gz`](paper/arxiv_bob_lattice_audit.tar.gz), awaiting external `cs.CR` endorsement `NJPXEG`)  
+**Preprint & Archive Status:** **Zenodo DOI [`10.5281/zenodo.24839557`](https://doi.org/10.5281/zenodo.24839557)** *(live v1.1.0 PDF + arXiv LaTeX bundle + full source archive, CC BY 4.0; Concept DOI [`10.5281/zenodo.24839556`](https://doi.org/10.5281/zenodo.24839556))* · IACR ePrint Submission **`xxxx/113777`** *(revised Dec 4, 2026 to 55-page Phase XXII / `v1.1.0` edition; in editorial review)* · arXiv **`cs.CR` / `cs.AI`** Draft **`8471355`** ([`paper/arxiv_bob_lattice_audit.tar.gz`](paper/arxiv_bob_lattice_audit.tar.gz), awaiting external `cs.CR` endorsement `NJPXEG`)  
+**Google Scholar:** [Divyanshu Singh Chouhan (`6KDq7aAAAAAJ`)](https://scholar.google.com/citations?user=6KDq7aAAAAAJ&hl=en) *(verified `abcsteps.com`)*  
 **Formal Verification:** **39 / 39** standalone Mathlib-free Lean `v4.34.1` certificates (`12,638` lines, `0 sorry`, `0 admit`, `0 axiom`, `0` warnings; `114.08 s` total compile time, `<= 1,108.0 MB` peak RSS)  
 **Upstream Hygiene:** `formal-math/` remains **100% unmodified** (`0` dirty files). All probes, proofs, cryptanalytic attacks, and builds run cleanly on a single MacBook (`Python 3.13`, `numpy`, `scipy`, `sympy`, optional `fpylll`, standalone `lean v4.34.1`, `tectonic`).
 
@@ -380,8 +381,9 @@ Every certificate compiles directly with standalone `lean <file>.lean` (`0 sorry
 
 ## Manuscript, arXiv Packaging, & Citation
 
+- **Published Preprint & Artifact DOI:** **[`10.5281/zenodo.24839557`](https://doi.org/10.5281/zenodo.24839557)** ([Zenodo record `24839557`](https://zenodo.org/records/24839557), Concept DOI [`10.5281/zenodo.24839556`](https://doi.org/10.5281/zenodo.24839556), CC BY 4.0)
 - **Full 55-Page Paper:** [`paper/bob_lattice_audit.pdf`](paper/bob_lattice_audit.pdf) ([LaTeX source](paper/bob_lattice_audit.tex), [compiled bibliography](paper/bob_lattice_audit.bbl), [BibTeX file](paper/references.bib))
-- **Preprint Bundles:** [IACR ePrint `xxxx/113777`](https://eprint.iacr.org/submit) · [`paper/arxiv_bob_lattice_audit.tar.gz`](paper/arxiv_bob_lattice_audit.tar.gz) · [`paper/arxiv_submission.md`](paper/arxiv_submission.md)
+- **Preprint Bundles & Author Profile:** [IACR ePrint `xxxx/113777`](https://eprint.iacr.org/submit) · [`paper/arxiv_bob_lattice_audit.tar.gz`](paper/arxiv_bob_lattice_audit.tar.gz) · [`paper/arxiv_submission.md`](paper/arxiv_submission.md) · [Google Scholar (`6KDq7aAAAAAJ`)](https://scholar.google.com/citations?user=6KDq7aAAAAAJ&hl=en)
 - **Upstream Target Audited:** Anthropic's November 2026 lattice papers and Lean 4 formalization `formal-math/lattices/` (all findings verified strictly without modifying upstream artifacts).
 
 ```bibtex
