@@ -50,6 +50,7 @@ class SchemeProfile:
     eta_e: Optional[int] = None
     has_orthogonal_split: bool = False
     max_orthogonal_block: Optional[int] = None
+    secret_hw: Optional[int] = None
     notes: str = ""
 
     def __post_init__(self) -> None:
@@ -411,6 +412,117 @@ BUILTIN_PROFILES: Dict[str, SchemeProfile] = {
         m_samples=2048,
         notes="NIST Additional Signatures Round-2 Hawk-1024 (n=1024 Q-ary proxy alongside Module-LIP)",
     ),
+    "FrodoKEM-640-AES": SchemeProfile(
+        name="FrodoKEM-640-AES",
+        scheme="lwe",
+        n=640,
+        k=1,
+        q=32768,
+        sigma_e=2.8,
+        sigma_s=2.8,
+        m_samples=640,
+        notes="ISO/BSI FrodoKEM-640 plain-LWE baseline (Cat I)",
+    ),
+    "FrodoKEM-976-AES": SchemeProfile(
+        name="FrodoKEM-976-AES",
+        scheme="lwe",
+        n=976,
+        k=1,
+        q=65536,
+        sigma_e=2.3,
+        sigma_s=2.3,
+        m_samples=976,
+        notes="ISO/BSI FrodoKEM-976 plain-LWE baseline (Cat III)",
+    ),
+    "FrodoKEM-1344-AES": SchemeProfile(
+        name="FrodoKEM-1344-AES",
+        scheme="lwe",
+        n=1344,
+        k=1,
+        q=65536,
+        sigma_e=1.4,
+        sigma_s=1.4,
+        m_samples=1344,
+        notes="ISO/BSI FrodoKEM-1344 plain-LWE baseline (Cat V)",
+    ),
+    "HAETAE-120-Round2": SchemeProfile(
+        name="HAETAE-120-Round2",
+        scheme="mlwe_sig",
+        n=256,
+        k=3,
+        q=64513,
+        sigma_e=0.8165,
+        sigma_s=0.8165,
+        m_samples=512,
+        notes="NIST Round-2 Additional Signature HAETAE-120 (k=2, l=4 MLWE key recovery)",
+    ),
+    "HAETAE-180-Round2": SchemeProfile(
+        name="HAETAE-180-Round2",
+        scheme="mlwe_sig",
+        n=256,
+        k=5,
+        q=64513,
+        sigma_e=0.8165,
+        sigma_s=0.8165,
+        m_samples=768,
+        notes="NIST Round-2 Additional Signature HAETAE-180 (k=3, l=6 MLWE key recovery)",
+    ),
+    "HAETAE-260-Round2": SchemeProfile(
+        name="HAETAE-260-Round2",
+        scheme="mlwe_sig",
+        n=256,
+        k=6,
+        q=64513,
+        sigma_e=0.8165,
+        sigma_s=0.8165,
+        m_samples=1024,
+        notes="NIST Round-2 Additional Signature HAETAE-260 (k=4, l=7 MLWE key recovery)",
+    ),
+    "TFHE-rs-128b-LWE-879": SchemeProfile(
+        name="TFHE-rs-128b-LWE-879",
+        scheme="lwe",
+        n=879,
+        k=1,
+        q=(1 << 64),
+        sigma_e=2.9e-7 * (2.0**64),
+        sigma_s=0.5,
+        m_samples=1758,
+        notes="Zama TFHE-rs 128-bit PBS LWE (n=879, q=2^64, rel std=2.9e-7, ~118b gate est)",
+    ),
+    "HEStd-128-N32768-Q881": SchemeProfile(
+        name="HEStd-128-N32768-Q881",
+        scheme="rlwe",
+        n=32768,
+        k=1,
+        q=(1 << 881) - 1,
+        sigma_e=3.2,
+        sigma_s=0.8165,
+        m_samples=32768,
+        notes="HomomorphicEncryption.org / CKKS large-depth N=32768, log2(q)=881",
+    ),
+    "Overstretched-RLWE-N512-Q40": SchemeProfile(
+        name="Overstretched-RLWE-N512-Q40",
+        scheme="rlwe",
+        n=512,
+        k=1,
+        q=(1 << 40) - 87,
+        sigma_e=3.2,
+        sigma_s=0.8165,
+        m_samples=512,
+        notes="Misconfigured small-N overstretched RLWE FHE (collapses under uSVP)",
+    ),
+    "Sparse-Binary-FHE-N256-HW6": SchemeProfile(
+        name="Sparse-Binary-FHE-N256-HW6",
+        scheme="lwe",
+        n=256,
+        k=1,
+        q=(1 << 32) - 5,
+        sigma_e=3.2,
+        sigma_s=math.sqrt(6.0 / 256.0),
+        m_samples=512,
+        secret_hw=6,
+        notes="Ultra-sparse binary FHE key (n=256, hw=6): vulnerable to Bai-Galbraith + MITM",
+    ),
 }
 
 
@@ -670,6 +782,26 @@ def check_structural_vulnerabilities(prof: SchemeProfile, classical: Dict[str, o
             ),
         })
 
+    # 3c. Sparse Secret Meet-in-the-Middle Hybrid check (hw << n_secret)
+    if prof.secret_hw is not None and 0 < prof.secret_hw < prof.n_secret:
+        half_n = max(1, prof.n_secret // 2)
+        half_h = max(1, prof.secret_hw // 2)
+        mitm_log2 = round(
+            (math.lgamma(half_n + 1) - math.lgamma(half_h + 1) - math.lgamma(half_n - half_h + 1)) / math.log(2.0),
+            2,
+        )
+        if mitm_log2 < 80.0:
+            alerts.append({
+                "id": "SPARSE_SECRET_MITM_HYBRID",
+                "severity": "CRITICAL",
+                "theorem": "Odlyzko MITM + Bai-Galbraith Sparse Secret Hybrid",
+                "detail": (
+                    f"Sparse Hamming weight hw={prof.secret_hw} in dim={prof.n_secret} admits C({half_n},{half_h}) "
+                    f"MITM complexity ~{mitm_log2} bits (< 80.0b threshold)."
+                ),
+                "metrics": {"secret_hw": prof.secret_hw, "mitm_bits": mitm_log2},
+            })
+
     # 4. Orthogonal Direct-Sum Commutant Split check (Ch. 6 Thm 31.1/33.2)
     if prof.has_orthogonal_split and prof.max_orthogonal_block is not None:
         blk = prof.max_orthogonal_block
@@ -842,6 +974,19 @@ def export_lean_certificate(audit_report: Dict[str, object], out_path: str) -> s
             "  decide",
             "",
         ]
+    if "SPARSE_SECRET_MITM_HYBRID" in crit_ids:
+        mitm_alert = next(a for a in audit_report["structural_alerts"] if a["id"] == "SPARSE_SECRET_MITM_HYBRID")  # type: ignore[index]
+        mitm_x100 = int(round(float(mitm_alert["metrics"]["mitm_bits"]) * 100))
+        hw_val = int(mitm_alert["metrics"]["secret_hw"])
+        lines += [
+            f"def secretHammingWt : Nat := {hw_val}",
+            f"def sparseMitmBitsX100 : Nat := {mitm_x100}",
+            "def sparseSafeFloorX100 : Nat := 8000",
+            "-- Sparse secret hybrid + MITM collapses strictly below 80-bit security floor:",
+            "theorem sparse_secret_hybrid_break : sparseMitmBitsX100 < sparseSafeFloorX100 ∧ secretHammingWt < dLat := by",
+            "  decide",
+            "",
+        ]
     if has_subfield:
         lines += [
             f"def subfieldBitsX100 : Nat := {sub_bits_x100}",
@@ -882,6 +1027,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--sigma-s", type=float, default=1.0)
     parser.add_argument("--m-samples", type=int, default=0)
     parser.add_argument("--max-orthogonal-block", type=int, default=0)
+    parser.add_argument("--hw", type=int, default=0, help="Optional secret Hamming weight for sparse secret audit")
+    parser.add_argument("--fail-on-critical", action="store_true", help="Exit 2 if any profile returns STRUCTURAL_BREAK")
     parser.add_argument("--export-lean", type=str, default="", help="Write standalone Lean v4.34.1 certificate to path")
     parser.add_argument("--verify-lean", action="store_true", help="Compile exported Lean file with /opt/homebrew/bin/lean")
     parser.add_argument("--json", type=str, default="", help="Write full audit JSON report to path")
@@ -914,6 +1061,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             m_samples=(args.m_samples if args.m_samples > 0 else None),
             has_orthogonal_split=(args.max_orthogonal_block > 0),
             max_orthogonal_block=(args.max_orthogonal_block if args.max_orthogonal_block > 0 else None),
+            secret_hw=(args.hw if args.hw > 0 else None),
         )
         reports.append(audit_profile(prof))
     else:
@@ -944,6 +1092,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         payload = reports[0] if len(reports) == 1 else {"reports": reports}
         Path(args.json).write_text(json.dumps(payload, indent=2), encoding="utf-8")
         print(f"Wrote JSON report -> {args.json}")
+
+    if args.fail_on_critical and any(r["verdict"] == "STRUCTURAL_BREAK" for r in reports):
+        return 2
 
     return 0
 

@@ -832,9 +832,153 @@ def run_tu_darmstadt_challenges(challenge_dir: str) -> Dict[str, object]:
     return report
 
 
+def _negacyclic_mul(u: np.ndarray, v: np.ndarray, q: int) -> np.ndarray:
+    """Multiply two degree-<n polynomials modulo (X^n + 1, q)."""
+    n = len(u)
+    out = np.zeros(n, dtype=object)
+    for i in range(n):
+        ui = int(u[i])
+        if ui == 0:
+            continue
+        for j in range(n):
+            k = i + j
+            if k < n:
+                out[k] = (out[k] + ui * int(v[j])) % q
+            else:
+                out[k - n] = (out[k - n] - ui * int(v[j])) % q
+    return out
+
+
+def solve_overstretched_rlwe(
+    n: int = 128,
+    q: int = (1 << 32) - 5,
+    m_sub: int = 48,
+    seed: int = 2026,
+) -> Dict[str, object]:
+    """Break overstretched small-degree Ring-LWE instance b = a*s + e mod (X^n+1, q) and decrypt live ciphertext."""
+    t0 = time.perf_counter()
+    rng = np.random.default_rng(seed)
+    a = rng.integers(0, q, size=n, dtype=np.int64)
+    s = rng.choice([-1, 0, 1], size=n)
+    e = rng.integers(-2, 3, size=n)
+
+    A_rot = np.zeros((n, n), dtype=object)
+    for col in range(n):
+        for row in range(n):
+            idx = row - col
+            A_rot[row, col] = int(a[idx]) if idx >= 0 else int(-a[idx + n]) % q
+    b = ((A_rot @ s.astype(object)) + e.astype(object)) % q
+
+    w_s, K = 2, 2
+    dim = m_sub + n + 1
+    B = np.zeros((dim, dim), dtype=object)
+    for i in range(m_sub):
+        B[i, i] = q
+    for j in range(n):
+        for i in range(m_sub):
+            B[m_sub + j, i] = int(A_rot[i, j])
+        B[m_sub + j, m_sub + j] = w_s
+    for i in range(m_sub):
+        B[m_sub + n, i] = int(b[i])
+    B[m_sub + n, m_sub + n] = K
+
+    M = IntegerMatrix.from_matrix([[int(x) for x in r] for r in B])
+    _safe_reduce_matrix(M, bkz_blocks=[10], max_loops=1)
+
+    recovered = False
+    decrypt_exact = False
+    for row in M:
+        r = list(row)
+        if abs(r[-1]) == K:
+            sgn = -1 if r[-1] == K else 1
+            cand = np.array([sgn * (r[m_sub + j] // w_s) for j in range(n)])
+            if np.array_equal(cand, s):
+                recovered = True
+                mu = rng.integers(0, 2, size=n, dtype=np.int64)
+                r_enc = rng.choice([-1, 0, 1], size=n)
+                e1 = rng.integers(-1, 2, size=n)
+                e2 = rng.integers(-1, 2, size=n)
+                c0 = (_negacyclic_mul(a, r_enc, q) + e1.astype(object)) % q
+                c1 = (_negacyclic_mul(b, r_enc, q) + e2.astype(object) + (q // 2) * mu.astype(object)) % q
+                dec = (c1 - _negacyclic_mul(c0, cand, q)) % q
+                mu_rec = np.array([1 if (q // 4) <= int(v) <= (3 * q // 4) else 0 for v in dec], dtype=np.int64)
+                decrypt_exact = bool(np.array_equal(mu_rec, mu))
+                break
+
+    return {
+        "mode": "rlwe_overstretched",
+        "n": n,
+        "log2_q": round(math.log2(q), 2),
+        "lattice_dim": dim,
+        "exact_secret_recovered": recovered,
+        "rlwe_decrypt_exact": decrypt_exact,
+        "elapsed_s": round(time.perf_counter() - t0, 3),
+    }
+
+
+def solve_sparse_fhe_hybrid(
+    n: int = 96,
+    hw: int = 4,
+    q: int = (1 << 26) - 5,
+    m_sub: int = 64,
+    seed: int = 2026,
+) -> Dict[str, object]:
+    """Recover sparse binary FHE-LWE secret via Bai-Galbraith omega scaling + BKZ-10."""
+    t0 = time.perf_counter()
+    rng = np.random.default_rng(seed)
+    A = rng.integers(0, q, size=(m_sub, n), dtype=np.int64)
+    s = np.zeros(n, dtype=int)
+    s[rng.choice(n, size=hw, replace=False)] = 1
+    e = rng.integers(-2, 3, size=m_sub)
+    b = (A @ s.astype(object) + e.astype(object)) % q
+
+    omega = max(2, int(round(math.sqrt(2.0) / math.sqrt(hw / n))))
+    K = 2
+    dim = m_sub + n + 1
+    B = np.zeros((dim, dim), dtype=object)
+    for i in range(m_sub):
+        B[i, i] = q
+    for j in range(n):
+        for i in range(m_sub):
+            B[m_sub + j, i] = int(A[i, j])
+        B[m_sub + j, m_sub + j] = omega
+    for i in range(m_sub):
+        B[m_sub + n, i] = int(b[i])
+    B[m_sub + n, m_sub + n] = K
+
+    M = IntegerMatrix.from_matrix([[int(x) for x in r] for r in B])
+    _safe_reduce_matrix(M, bkz_blocks=[10], max_loops=1)
+
+    recovered = False
+    for row in M:
+        r = list(row)
+        if abs(r[-1]) == K:
+            sgn = -1 if r[-1] == K else 1
+            cand = np.array([sgn * (r[m_sub + j] // omega) for j in range(n)])
+            if np.array_equal(cand, s):
+                recovered = True
+                break
+
+    return {
+        "mode": "sparse_fhe_hybrid",
+        "n": n,
+        "hw": hw,
+        "omega": omega,
+        "log2_q": round(math.log2(q), 2),
+        "lattice_dim": dim,
+        "sparse_secret_exact": recovered,
+        "elapsed_s": round(time.perf_counter() - t0, 3),
+    }
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="BOB-StructBreak: Empirical Classical Validation & Calibration Harness")
-    parser.add_argument("--mode", type=str, default="all", choices=["all", "ntru", "orthogonal", "unbalanced", "gamma_dilate", "regev", "tu_darmstadt"])
+    parser.add_argument(
+        "--mode",
+        type=str,
+        default="all",
+        choices=["all", "ntru", "orthogonal", "unbalanced", "gamma_dilate", "regev", "rlwe", "sparse_fhe", "tu_darmstadt"],
+    )
     parser.add_argument(
         "--challenge-dir",
         type=str,
@@ -865,6 +1009,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.mode in ("all", "regev"):
         out["regev_850bit"] = solve_regev_850bit_postprocessing()
         print("Regev 850b:", json.dumps(out["regev_850bit"]))
+    if args.mode in ("all", "rlwe"):
+        out["rlwe_overstretched"] = solve_overstretched_rlwe()
+        print("Overstretched RLWE:", json.dumps(out["rlwe_overstretched"]))
+    if args.mode in ("all", "sparse_fhe"):
+        out["sparse_fhe_hybrid"] = solve_sparse_fhe_hybrid()
+        print("Sparse FHE Hybrid:", json.dumps(out["sparse_fhe_hybrid"]))
     if args.mode in ("all", "tu_darmstadt"):
         out["tu_darmstadt"] = run_tu_darmstadt_challenges(args.challenge_dir)
         print("TU Darmstadt:", json.dumps(out["tu_darmstadt"]))

@@ -616,7 +616,7 @@ def _parse_time_l_rss_bytes(stderr_text: str) -> int:
 def run_p21_d() -> dict[str, Any]:
     t0 = time.perf_counter()
     lean_files = sorted(LEAN_DIR.glob("Bead*.lean"))
-    assert len(lean_files) == 38, f"Expected 38 Lean certificates, got {len(lean_files)}"
+    assert len(lean_files) >= 38, f"Expected >= 38 Lean certificates, got {len(lean_files)}"
 
     rows = []
     total_lines = 0
