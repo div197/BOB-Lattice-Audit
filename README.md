@@ -7,7 +7,7 @@
 **Monograph:** [`paper/bob_lattice_audit.pdf`](paper/bob_lattice_audit.pdf) (**55 pages**, compiled from [`paper/bob_lattice_audit.tex`](paper/bob_lattice_audit.tex) with **`0` compiler warnings** and **`0` box warnings**)  
 **Preprint Status:** IACR ePrint Submission **`xxxx/113777`** *(confirmed; in editorial review — holds Phase XVII v1, `Revise` available for v2)* · arXiv **`cs.CR` / `cs.AI`** Draft **`8471355`** ([`paper/arxiv_bob_lattice_audit.tar.gz`](paper/arxiv_bob_lattice_audit.tar.gz), awaiting external `cs.CR` endorsement `NJPXEG`)  
 **Formal Verification:** **39 / 39** standalone Mathlib-free Lean `v4.34.1` certificates (`12,638` lines, `0 sorry`, `0 admit`, `0 axiom`, `0` warnings; `114.08 s` total compile time, `<= 1,108.0 MB` peak RSS)  
-**Upstream Hygiene & CI:** `formal-math/` remains **100% unmodified** (`0` dirty files). All probes, proofs, cryptanalytic attacks, and builds run cleanly on a single MacBook (`Python 3.13`, `numpy`, `scipy`, `sympy`, optional `fpylll`, standalone `lean v4.34.1`, `tectonic`), with [`ci.yml`](.github/workflows/ci.yml) included for Ubuntu CI verification (`python-suite` + `lean-39-certs`).
+**Upstream Hygiene:** `formal-math/` remains **100% unmodified** (`0` dirty files). All probes, proofs, cryptanalytic attacks, and builds run cleanly on a single MacBook (`Python 3.13`, `numpy`, `scipy`, `sympy`, optional `fpylll`, standalone `lean v4.34.1`, `tectonic`).
 
 ---
 
@@ -206,7 +206,6 @@ Every claim in this repository obeys a strict four-tier epistemic boundary (**Ni
 
 ```text
 mala-research/
-├── .github/workflows/ci.yml               # GitHub Actions CI workflow (`python-suite` + `lean-39-certs`)
 ├── README.md                              # Complete start-to-end documentation & certificate registry
 ├── MALA_REPORT.md                         # Phase I 108-bead detailed chapter report
 ├── PHASE2_REPORT.md                       # Phase II deep-probe report & P2-E BKZ Pareto guardrail
