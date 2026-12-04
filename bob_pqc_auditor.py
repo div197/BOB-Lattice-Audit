@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -1004,7 +1005,8 @@ def export_lean_certificate(audit_report: Dict[str, object], out_path: str) -> s
 
 def verify_lean_file(lean_path: str) -> Dict[str, object]:
     """Compile generated Lean certificate with local `lean` CLI."""
-    proc = subprocess.run(["/opt/homebrew/bin/lean", lean_path], capture_output=True, text=True)
+    lean_bin = shutil.which("lean") or ("/opt/homebrew/bin/lean" if Path("/opt/homebrew/bin/lean").exists() else "lean")
+    proc = subprocess.run([lean_bin, lean_path], capture_output=True, text=True)
     return {
         "returncode": proc.returncode,
         "warnings": proc.stderr.strip(),
@@ -1030,7 +1032,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--hw", type=int, default=0, help="Optional secret Hamming weight for sparse secret audit")
     parser.add_argument("--fail-on-critical", action="store_true", help="Exit 2 if any profile returns STRUCTURAL_BREAK")
     parser.add_argument("--export-lean", type=str, default="", help="Write standalone Lean v4.34.1 certificate to path")
-    parser.add_argument("--verify-lean", action="store_true", help="Compile exported Lean file with /opt/homebrew/bin/lean")
+    parser.add_argument("--verify-lean", action="store_true", help="Compile exported Lean file with local lean CLI")
     parser.add_argument("--json", type=str, default="", help="Write full audit JSON report to path")
     args = parser.parse_args(argv)
 

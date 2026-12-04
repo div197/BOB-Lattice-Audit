@@ -1,5 +1,7 @@
 # BOB-Lattice-Audit (`mala-research`)
 
+[![CI](https://github.com/div197/BOB-Lattice-Audit/actions/workflows/ci.yml/badge.svg)](https://github.com/div197/BOB-Lattice-Audit/actions/workflows/ci.yml)
+
 > **An independent computational audit, mathematical sharpening, Lean-4-certifying PQC/FHE security estimator (`BOB-Estimate` v3), and 39-certificate Mathlib-free Lean 4 formalization of Anthropic's November 2026 lattice-cryptography papers (`formal-math/lattices/`).**
 
 **Author:** Divyanshu Singh Chouhan — CEO & Founder, ABC Steps Technologies Pvt Ltd ([ABCsteps.com](https://abcsteps.com)), Jodhpur, Rajasthan, India (`divyanshu@abcsteps.com`)  
