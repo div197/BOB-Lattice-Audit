@@ -1,0 +1,719 @@
+{
+  "phase": "XX",
+  "total_wall_s": 370.83,
+  "P20_A_bob_estimate": {
+    "n_profiles_audited": 22,
+    "time_s": 2.261,
+    "exported_lean_checks": [
+      {
+        "profile": "ML-KEM-768",
+        "returncode": 0,
+        "warnings": ""
+      },
+      {
+        "profile": "Overstretched-NTRU-1024-Q45",
+        "returncode": 0,
+        "warnings": ""
+      }
+    ],
+    "summary": [
+      {
+        "name": "ML-KEM-512",
+        "scheme": "mlwe",
+        "beta": 394,
+        "classical_bits": 115.05,
+        "quantum_bits": 101.26,
+        "verdict": "SECURE_BEHIND_WALLS",
+        "alerts": [
+          "WALLS_1_2_3_INSULATED"
+        ]
+      },
+      {
+        "name": "ML-KEM-768",
+        "scheme": "mlwe",
+        "beta": 624,
+        "classical_bits": 182.21,
+        "quantum_bits": 160.37,
+        "verdict": "SECURE_BEHIND_WALLS",
+        "alerts": [
+          "WALLS_1_2_3_INSULATED"
+        ]
+      },
+      {
+        "name": "ML-KEM-1024",
+        "scheme": "mlwe",
+        "beta": 874,
+        "classical_bits": 255.21,
+        "quantum_bits": 224.62,
+        "verdict": "SECURE_BEHIND_WALLS",
+        "alerts": [
+          "WALLS_1_2_3_INSULATED"
+        ]
+      },
+      {
+        "name": "ML-DSA-44",
+        "scheme": "mlwe_sig",
+        "beta": 424,
+        "classical_bits": 123.81,
+        "quantum_bits": 108.97,
+        "verdict": "SECURE_BEHIND_WALLS",
+        "alerts": [
+          "WALLS_1_2_3_INSULATED"
+        ]
+      },
+      {
+        "name": "ML-DSA-65",
+        "scheme": "mlwe_sig",
+        "beta": 624,
+        "classical_bits": 182.21,
+        "quantum_bits": 160.37,
+        "verdict": "SECURE_BEHIND_WALLS",
+        "alerts": [
+          "WALLS_1_2_3_INSULATED"
+        ]
+      },
+      {
+        "name": "ML-DSA-87",
+        "scheme": "mlwe_sig",
+        "beta": 863,
+        "classical_bits": 252.0,
+        "quantum_bits": 221.79,
+        "verdict": "SECURE_BEHIND_WALLS",
+        "alerts": [
+          "WALLS_1_2_3_INSULATED"
+        ]
+      },
+      {
+        "name": "Falcon-512",
+        "scheme": "ntru",
+        "beta": 482,
+        "classical_bits": 140.74,
+        "quantum_bits": 123.87,
+        "verdict": "SECURE_BEHIND_WALLS",
+        "alerts": [
+          "NTRU_SUBFIELD_SAFE",
+          "WALLS_1_2_3_INSULATED"
+        ]
+      },
+      {
+        "name": "Falcon-1024",
+        "scheme": "ntru",
+        "beta": 974,
+        "classical_bits": 284.41,
+        "quantum_bits": 250.32,
+        "verdict": "SECURE_BEHIND_WALLS",
+        "alerts": [
+          "NTRU_SUBFIELD_SAFE",
+          "WALLS_1_2_3_INSULATED"
+        ]
+      },
+      {
+        "name": "NTRU-HPS-2048-677",
+        "scheme": "ntru",
+        "beta": 541,
+        "classical_bits": 157.97,
+        "quantum_bits": 139.04,
+        "verdict": "SECURE_BEHIND_WALLS",
+        "alerts": [
+          "SUBFIELD_PRIME_OBSTRUCTION",
+          "WALLS_1_2_3_INSULATED"
+        ]
+      },
+      {
+        "name": "Overstretched-NTRU-256-Q22",
+        "scheme": "overstretched_ntru",
+        "beta": 29,
+        "classical_bits": 8.47,
+        "quantum_bits": 7.45,
+        "verdict": "STRUCTURAL_BREAK",
+        "alerts": [
+          "OVERSTRETCHED_SUBFIELD_NTRU"
+        ]
+      },
+      {
+        "name": "Overstretched-NTRU-256-Q40",
+        "scheme": "overstretched_ntru",
+        "beta": 2,
+        "classical_bits": 0.58,
+        "quantum_bits": 0.51,
+        "verdict": "STRUCTURAL_BREAK",
+        "alerts": [
+          "OVERSTRETCHED_SUBFIELD_NTRU"
+        ]
+      },
+      {
+        "name": "Overstretched-NTRU-512-Q28",
+        "scheme": "overstretched_ntru",
+        "beta": 101,
+        "classical_bits": 29.49,
+        "quantum_bits": 25.96,
+        "verdict": "STRUCTURAL_BREAK",
+        "alerts": [
+          "OVERSTRETCHED_SUBFIELD_NTRU"
+        ]
+      },
+      {
+        "name": "Overstretched-NTRU-512-Q60",
+        "scheme": "overstretched_ntru",
+        "beta": 5,
+        "classical_bits": 1.46,
+        "quantum_bits": 1.29,
+        "verdict": "STRUCTURAL_BREAK",
+        "alerts": [
+          "OVERSTRETCHED_SUBFIELD_NTRU"
+        ]
+      },
+      {
+        "name": "Overstretched-NTRU-1024-Q45",
+        "scheme": "overstretched_ntru",
+        "beta": 146,
+        "classical_bits": 42.63,
+        "quantum_bits": 37.52,
+        "verdict": "STRUCTURAL_BREAK",
+        "alerts": [
+          "OVERSTRETCHED_SUBFIELD_NTRU"
+        ]
+      },
+      {
+        "name": "Overstretched-NTRU-1024-Q155",
+        "scheme": "overstretched_ntru",
+        "beta": 2,
+        "classical_bits": 0.58,
+        "quantum_bits": 0.51,
+        "verdict": "STRUCTURAL_BREAK",
+        "alerts": [
+          "OVERSTRETCHED_SUBFIELD_NTRU"
+        ]
+      },
+      {
+        "name": "Unbalanced-LWE-128-Omega256",
+        "scheme": "lwe",
+        "beta": 8,
+        "classical_bits": 2.34,
+        "quantum_bits": 2.06,
+        "verdict": "STRUCTURAL_BREAK",
+        "alerts": [
+          "UNBALANCED_OMEGA_SECRET"
+        ]
+      },
+      {
+        "name": "SubSmoothing-LWE-24-Q20",
+        "scheme": "lwe",
+        "beta": 2,
+        "classical_bits": 0.58,
+        "quantum_bits": 0.51,
+        "verdict": "STRUCTURAL_BREAK",
+        "alerts": [
+          "SUB_SMOOTHING_DILATEREDUCE"
+        ]
+      },
+      {
+        "name": "Orthogonal-Hawk-Fragile-256",
+        "scheme": "lwe",
+        "beta": 351,
+        "classical_bits": 102.49,
+        "quantum_bits": 90.21,
+        "verdict": "STRUCTURAL_BREAK",
+        "alerts": [
+          "ORTHOGONAL_DIRECT_SUM_FRAGILITY"
+        ]
+      },
+      {
+        "name": "TU-LWE-40-005",
+        "scheme": "lwe",
+        "beta": 11,
+        "classical_bits": 3.21,
+        "quantum_bits": 2.83,
+        "verdict": "PRACTICAL_CHALLENGE",
+        "alerts": [
+          "WALLS_1_2_3_INSULATED"
+        ]
+      },
+      {
+        "name": "TU-LWE-45-010",
+        "scheme": "lwe",
+        "beta": 64,
+        "classical_bits": 18.69,
+        "quantum_bits": 16.45,
+        "verdict": "PRACTICAL_CHALLENGE",
+        "alerts": [
+          "WALLS_1_2_3_INSULATED"
+        ]
+      },
+      {
+        "name": "TU-Ajtai-850",
+        "scheme": "sis",
+        "beta": 249,
+        "classical_bits": 72.71,
+        "quantum_bits": 63.99,
+        "verdict": "SECURE_BEHIND_WALLS",
+        "alerts": [
+          "WALLS_1_2_3_INSULATED"
+        ]
+      },
+      {
+        "name": "TU-Ideal-1024",
+        "scheme": "ideal_svp",
+        "beta": 176,
+        "classical_bits": 51.39,
+        "quantum_bits": 45.23,
+        "verdict": "SECURE_BEHIND_WALLS",
+        "alerts": [
+          "WALLS_1_2_3_INSULATED"
+        ]
+      }
+    ]
+  },
+  "P20_B_bob_struct_break": {
+    "ntru_512_q40": {
+      "n": 256,
+      "full_dim": 512,
+      "q_bits": 40,
+      "bn": 64,
+      "subfield_dim": 128,
+      "true_fg_norm": 18.57,
+      "norm_descent_s": 0.0027,
+      "subfield_lll_s": 2.275,
+      "total_attack_s": 2.293,
+      "lifted_trapdoor_norm": 105401.01,
+      "sqrt_q": 1048576.0,
+      "max_inf_uv": 19264,
+      "max_inf_decrypt_rhs": 338403,
+      "decrypt_trapdoor_exact": true,
+      "raw_baseline": {
+        "ran": false,
+        "note": "Full 512-dim baseline bypassed (intractable at moderate/overstretched scale)"
+      }
+    },
+    "ntru_1024_q80": {
+      "n": 512,
+      "full_dim": 1024,
+      "q_bits": 80,
+      "bn": 64,
+      "subfield_dim": 128,
+      "true_fg_norm": 26.23,
+      "norm_descent_s": 0.016,
+      "subfield_lll_s": 21.406,
+      "total_attack_s": 21.458,
+      "lifted_trapdoor_norm": 18453435958.05,
+      "sqrt_q": 1099511627776.0,
+      "max_inf_uv": 4216325546,
+      "max_inf_decrypt_rhs": 41132294543,
+      "decrypt_trapdoor_exact": true,
+      "raw_baseline": {
+        "ran": false,
+        "note": "Full 1024-dim baseline bypassed (intractable at moderate/overstretched scale)"
+      }
+    },
+    "ntru_2048_q155": {
+      "n": 1024,
+      "full_dim": 2048,
+      "q_bits": 155,
+      "bn": 64,
+      "subfield_dim": 128,
+      "true_fg_norm": 36.97,
+      "norm_descent_s": 0.0684,
+      "subfield_lll_s": 51.096,
+      "total_attack_s": 51.359,
+      "lifted_trapdoor_norm": 7.042470499616448e+21,
+      "sqrt_q": 2.1370991125025232e+23,
+      "max_inf_uv": 909070781861254735949,
+      "max_inf_decrypt_rhs": 22283069598190759517495,
+      "decrypt_trapdoor_exact": true,
+      "raw_baseline": {
+        "ran": false,
+        "note": "Full 2048-dim baseline bypassed (intractable at moderate/overstretched scale)"
+      }
+    },
+    "orthogonal_256": {
+      "full_dim": 256,
+      "true_block_dims": [
+        50,
+        206
+      ],
+      "recovered_atom_dims": [
+        50,
+        206
+      ],
+      "planted_target_norm": 14.04,
+      "raw_bkz16_time_s": 5.48,
+      "raw_bkz16_b0": 251.0,
+      "raw_missed_target": true,
+      "commutant_split_s": 67.95,
+      "isolated_bkz16_s": 0.069,
+      "total_split_solve_s": 68.02,
+      "split_recovered_b0": 14.04,
+      "exact_target_recovered": true
+    },
+    "unbalanced_kannan_233": {
+      "n": 72,
+      "m": 160,
+      "full_dim": 233,
+      "q": 3329,
+      "sigma_e": 4.5,
+      "sigma_s": 0.2828,
+      "omega": 15.91,
+      "runs": {
+        "naive_unbalanced": {
+          "w_s": 1,
+          "time_s": 18.87,
+          "b0_norm": 3329.0,
+          "recovered_exact_s": false
+        },
+        "omega_balanced": {
+          "w_s": 16,
+          "time_s": 16.82,
+          "b0_norm": 71.1,
+          "recovered_exact_s": true
+        }
+      }
+    },
+    "gamma_c_32": {
+      "dim": 32,
+      "q": 31,
+      "n_stages": 4,
+      "time_s": 0.159,
+      "stage_errors": [
+        0.03013,
+        0.008409,
+        0.00179,
+        0.0004654
+      ],
+      "babai_snap_error": 0.0,
+      "exact_recovery": true
+    },
+    "dilatereduce_16": {
+      "n": 16,
+      "q": 4093,
+      "threshold_2_n_over_2": 256,
+      "time_s": 0.007,
+      "quantum_calls": 0,
+      "dilations": 0,
+      "recovered_rank": 8,
+      "expected_rank": 8,
+      "success": true
+    },
+    "regev_850bit": {
+      "N_bits": 850,
+      "d_generators": 30,
+      "lattice_dim": 31,
+      "time_s": 0.0108,
+      "short_relation_norm": 3.0,
+      "honest_note": "Classical Regev post-processing step is ~8 ms once O(d^{3/2}) quantum period vectors are supplied; factoring RSA-896 without fault-tolerant quantum queries remains infeasible on classical CPU."
+    },
+    "total_time_s": 185.592
+  },
+  "P20_C_tu_darmstadt": {
+    "challenge_dir": "challenges",
+    "available": true,
+    "benchmarks": {
+      "LWE_40_005": {
+        "m_sub": 129,
+        "lattice_dim": 130,
+        "bkz_blocks": [
+          15,
+          22
+        ],
+        "time_s": 2.59,
+        "b0_norm": 94.46,
+        "best_e_full_norm": 327.13,
+        "expected_e_full": 320.2,
+        "exact_secret_recovered": true,
+        "secret_prefix": [
+          451,
+          410,
+          1055,
+          253,
+          1038,
+          456,
+          1300,
+          406
+        ],
+        "n": 40,
+        "m": 1600,
+        "q": 1601,
+        "alpha": 0.005
+      },
+      "LWE_45_010": {
+        "m_sub": 136,
+        "lattice_dim": 137,
+        "bkz_blocks": [
+          20,
+          32,
+          42,
+          46
+        ],
+        "time_s": 41.15,
+        "b0_norm": 843.62,
+        "best_e_full_norm": 24743.09,
+        "expected_e_full": 912.1,
+        "exact_secret_recovered": false,
+        "secret_prefix": null,
+        "n": 45,
+        "m": 2025,
+        "q": 2027,
+        "alpha": 0.01
+      },
+      "Ajtai_850": {
+        "n": 850,
+        "c1": 132,
+        "c2": 132,
+        "sub_dim": 220,
+        "bkz": 36,
+        "time_s": 39.4,
+        "best_all_norm": 132.0,
+        "best_nontrivial_norm": 256.39,
+        "hof_threshold": 850,
+        "hof_record": 100.0,
+        "beats_hof_record": false
+      },
+      "ideallatticedim852index853seed0": {
+        "dim": 852,
+        "log10_det": 2564.6,
+        "det_root": 1023.49,
+        "alpha_svp_threshold": 872017.3,
+        "required_rhf": 1.00795,
+        "honest_note": "Full-rank LLL/BKZ on 8520..10240-bit HNF exceeds fast laptop window; threshold requires beta~150..180."
+      },
+      "ideallatticedim1024index2048seed0": {
+        "dim": 1024,
+        "log10_det": 3082.4,
+        "det_root": 1023.58,
+        "alpha_svp_threshold": 1048142.6,
+        "required_rhf": 1.00679,
+        "honest_note": "Full-rank LLL/BKZ on 8520..10240-bit HNF exceeds fast laptop window; threshold requires beta~150..180."
+      }
+    },
+    "time_s": 83.457
+  },
+  "P20_D_lean_suite": {
+    "n_certificates": 37,
+    "total_lines": 12027,
+    "total_time_s": 99.52,
+    "peak_rss_mb": 1251.3,
+    "certificates": [
+      {
+        "file": "Bead105_Minkowski4.lean",
+        "lines": 146,
+        "time_s": 1.95,
+        "rss_mb": 419.5
+      },
+      {
+        "file": "Bead106_Parallelogram.lean",
+        "lines": 104,
+        "time_s": 0.38,
+        "rss_mb": 416.4
+      },
+      {
+        "file": "Bead107_Remark64.lean",
+        "lines": 193,
+        "time_s": 0.38,
+        "rss_mb": 424.1
+      },
+      {
+        "file": "Bead109_LRR26_GapSVP.lean",
+        "lines": 82,
+        "time_s": 0.28,
+        "rss_mb": 399.0
+      },
+      {
+        "file": "Bead110_Prop38_TightKappa.lean",
+        "lines": 62,
+        "time_s": 0.32,
+        "rss_mb": 403.1
+      },
+      {
+        "file": "Bead111_AndreRank4.lean",
+        "lines": 236,
+        "time_s": 0.53,
+        "rss_mb": 434.6
+      },
+      {
+        "file": "Bead112_Prop74_TightR.lean",
+        "lines": 64,
+        "time_s": 0.28,
+        "rss_mb": 403.8
+      },
+      {
+        "file": "Bead113_P04_FullSharp.lean",
+        "lines": 57,
+        "time_s": 0.24,
+        "rss_mb": 405.4
+      },
+      {
+        "file": "Bead114_Prob232_BlackBox.lean",
+        "lines": 52,
+        "time_s": 0.21,
+        "rss_mb": 397.3
+      },
+      {
+        "file": "Bead115_AndreAllDimK1.lean",
+        "lines": 251,
+        "time_s": 0.55,
+        "rss_mb": 447.6
+      },
+      {
+        "file": "Bead116_Delta5_Plucker.lean",
+        "lines": 396,
+        "time_s": 1.77,
+        "rss_mb": 555.5
+      },
+      {
+        "file": "Bead117_Part3_WeylSlack.lean",
+        "lines": 421,
+        "time_s": 0.55,
+        "rss_mb": 435.8
+      },
+      {
+        "file": "Bead118_Delta5_All15HN_Frames.lean",
+        "lines": 204,
+        "time_s": 0.55,
+        "rss_mb": 430.7
+      },
+      {
+        "file": "Bead119_Downstream_TheoremA.lean",
+        "lines": 169,
+        "time_s": 0.33,
+        "rss_mb": 411.8
+      },
+      {
+        "file": "Bead120_Delta5_K4_Dichotomy.lean",
+        "lines": 205,
+        "time_s": 3.1,
+        "rss_mb": 929.3
+      },
+      {
+        "file": "Bead121_KEM_LRR26_Bridge.lean",
+        "lines": 129,
+        "time_s": 1.04,
+        "rss_mb": 403.5
+      },
+      {
+        "file": "Bead122_Rankin_Universal_AndreBost.lean",
+        "lines": 89,
+        "time_s": 0.36,
+        "rss_mb": 422.6
+      },
+      {
+        "file": "Bead123_RS24_LRR26_130Collapse.lean",
+        "lines": 126,
+        "time_s": 0.91,
+        "rss_mb": 416.3
+      },
+      {
+        "file": "Bead124_P03_AdviceBarrier_And_P01Rank4.lean",
+        "lines": 149,
+        "time_s": 0.36,
+        "rss_mb": 415.9
+      },
+      {
+        "file": "Bead125_P02_TheoremAB_Remark311_Slack.lean",
+        "lines": 223,
+        "time_s": 0.43,
+        "rss_mb": 420.9
+      },
+      {
+        "file": "Bead126_P03_Blaschke_P04_Wallis32.lean",
+        "lines": 163,
+        "time_s": 0.59,
+        "rss_mb": 426.2
+      },
+      {
+        "file": "Bead127_Bost2x5_SingularPencil_DoubleAbel.lean",
+        "lines": 145,
+        "time_s": 0.73,
+        "rss_mb": 420.1
+      },
+      {
+        "file": "Bead128_MehlerHermite_LRR26_Sub10Collapse.lean",
+        "lines": 215,
+        "time_s": 2.01,
+        "rss_mb": 431.5
+      },
+      {
+        "file": "Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean",
+        "lines": 112,
+        "time_s": 0.42,
+        "rss_mb": 406.6
+      },
+      {
+        "file": "Bead130_DoubleContour_Sub7_2eLowerBound.lean",
+        "lines": 237,
+        "time_s": 2.54,
+        "rss_mb": 518.9
+      },
+      {
+        "file": "Bead131_Cyclic_Prop74_TraceWall_And_C7Cascade.lean",
+        "lines": 142,
+        "time_s": 1.53,
+        "rss_mb": 408.2
+      },
+      {
+        "file": "Bead132_DoubleContour_C6_And_575_All9NIST.lean",
+        "lines": 447,
+        "time_s": 15.5,
+        "rss_mb": 1251.3
+      },
+      {
+        "file": "Bead133_Bost2x5_MinDisc3_And_Prop74Breakdown.lean",
+        "lines": 152,
+        "time_s": 0.64,
+        "rss_mb": 433.1
+      },
+      {
+        "file": "Bead134_Hybrid550_And_KEMLaws_PotentialWall.lean",
+        "lines": 519,
+        "time_s": 23.29,
+        "rss_mb": 1101.1
+      },
+      {
+        "file": "Bead135_SpechtLattice_Arakelov_Bost2x5_And_Andre.lean",
+        "lines": 395,
+        "time_s": 0.82,
+        "rss_mb": 462.1
+      },
+      {
+        "file": "Bead136_Delta5_K5_Split126_Q5_And_J4.lean",
+        "lines": 235,
+        "time_s": 1.23,
+        "rss_mb": 485.6
+      },
+      {
+        "file": "Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean",
+        "lines": 699,
+        "time_s": 1.55,
+        "rss_mb": 478.2
+      },
+      {
+        "file": "Bead138_Delta5_K5_J4_GrassmannSharp.lean",
+        "lines": 908,
+        "time_s": 3.45,
+        "rss_mb": 623.6
+      },
+      {
+        "file": "Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean",
+        "lines": 2146,
+        "time_s": 8.42,
+        "rss_mb": 686.1
+      },
+      {
+        "file": "Bead140_GlobalT30_Q6_KempfNess_AndreK5.lean",
+        "lines": 1135,
+        "time_s": 4.93,
+        "rss_mb": 640.6
+      },
+      {
+        "file": "Bead141_Walls_AnisotropicTrace_Cyclotomic_And_NullconeMultiBlock.lean",
+        "lines": 882,
+        "time_s": 16.85,
+        "rss_mb": 1056.4
+      },
+      {
+        "file": "Bead142_PracticalEstimator_SubfieldNTRU_And_UnifiedSolver.lean",
+        "lines": 137,
+        "time_s": 0.46,
+        "rss_mb": 404.6
+      }
+    ]
+  }
+}
