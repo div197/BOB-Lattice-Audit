@@ -146,7 +146,7 @@ def run_p20_c() -> Dict[str, Any]:
 def run_p20_d() -> Dict[str, Any]:
     """P20_D: Full 37/37 Standalone Mathlib-free Lean v4.34.1 Certificate Benchmark."""
     lean_files = sorted(LEAN_DIR.glob("Bead*.lean"))
-    assert len(lean_files) == 37, f"Expected 37 Lean files, got {len(lean_files)}"
+    assert len(lean_files) >= 37, f"Expected >= 37 Lean files, got {len(lean_files)}"
     records: List[Dict[str, Any]] = []
     t_suite0 = time.perf_counter()
     peak_rss_mb = 0.0

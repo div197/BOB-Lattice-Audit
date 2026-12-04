@@ -4,9 +4,9 @@
 
 **Author:** Divyanshu Singh Chouhan — CEO & Founder, ABC Steps Technologies Pvt Ltd ([ABCsteps.com](https://abcsteps.com)), Jodhpur, Rajasthan, India (`divyanshu@abcsteps.com`)  
 **Repository:** [https://github.com/div197/BOB-Lattice-Audit](https://github.com/div197/BOB-Lattice-Audit) · [`mala-research/`](.)  
-**Monograph:** [`paper/bob_lattice_audit.pdf`](paper/bob_lattice_audit.pdf) (**50 pages**, compiled from [`paper/bob_lattice_audit.tex`](paper/bob_lattice_audit.tex) with **`0` compiler warnings**)  
+**Monograph:** [`paper/bob_lattice_audit.pdf`](paper/bob_lattice_audit.pdf) (**52 pages**, compiled from [`paper/bob_lattice_audit.tex`](paper/bob_lattice_audit.tex) with **`0` compiler warnings**)  
 **Preprint Status:** IACR ePrint Submission **`xxxx/113777`** *(confirmed; in editorial review — holds Phase XVII v1, `Revise` available for v2)* · arXiv **`cs.CR` / `cs.AI`** Draft **`8471355`** ([`paper/arxiv_bob_lattice_audit.tar.gz`](paper/arxiv_bob_lattice_audit.tar.gz), awaiting external `cs.CR` endorsement `NJPXEG`)  
-**Formal Verification:** **37 / 37** standalone Mathlib-free Lean `v4.34.1` certificates (`12,027` lines, `0 sorry`, `0 admit`, `0 axiom`, `0` warnings; `99.52 s` total compile time, `<= 1,251.3 MB` peak RSS)  
+**Formal Verification:** **38 / 38** standalone Mathlib-free Lean `v4.34.1` certificates (`12,340` lines, `0 sorry`, `0 admit`, `0 axiom`, `0` warnings; `96.39 s` total compile time, `<= 1,206.7 MB` peak RSS)  
 **Upstream Hygiene:** `formal-math/` remains **100% unmodified** (`0` dirty files). All probes, proofs, cryptanalytic attacks, and builds run cleanly on a single MacBook (`Python 3.13`, `numpy`, `scipy`, `sympy`, optional `fpylll`, standalone `lean v4.34.1`, `tectonic`).
 
 ---
@@ -16,18 +16,18 @@
 1. [Overview & Epistemic Standard](#overview--epistemic-standard)
 2. [Executive Breakthrough Summary Across All Four Papers](#executive-breakthrough-summary-across-all-four-papers)
 3. [Taxonomic Audit Matrix: Tightenable Proof Slack vs. Structural Walls vs. Open Frontiers](#taxonomic-audit-matrix-tightenable-proof-slack-vs-structural-walls-vs-open-frontiers)
-4. [Seven Core Breakthrough Families (Phases I–XX)](#seven-core-breakthrough-families-phases-ixx)
+4. [Seven Core Breakthrough Families (Phases I–XXI)](#seven-core-breakthrough-families-phases-ixxi)
    - [1. Unconditional $`507\times`$ Dual-Norm Compression, `Prop 7.4` Bloat / Anisotropic Wall 2, & `Part 5` Crossover](#1-unconditional-507times-dual-norm-compression-prop-74-bloat--anisotropic-wall-2--part-5-crossover)
-   - [2. Arakelov–André & Bost Tensor-Height Theory and the Phase XV–XIX Global $`(J_4, F_{12}, T_{30})`$ Klein Ring, Kempf–Ness, & Multi-Block Nullcone Closure](#2-arakelovandré--bost-tensor-height-theory-and-the-phase-xvxix-global-j_4-f_12-t_30-klein-ring-kempfness--multi-block-nullcone-closure)
+   - [2. Arakelov–André & Bost Tensor-Height Theory and the Phase XV–XXI Global $`(J_4, F_{12}, T_{30})`$ Klein Ring, Kempf–Ness, Galois $`H^1`$, & Nullcone Closure](#2-arakelovandré--bost-tensor-height-theory-and-the-phase-xvxxi-global-j_4-f_12-t_30-klein-ring-kempfness-galois-h1--nullcone-closure)
    - [3. Part 3 Bootstrap / Weyl Formal Slack Removal, `Theorem A` Cascade, & Weyl Lift Wall 1](#3-part-3-bootstrap--weyl-formal-slack-removal-theorem-a-cascade--weyl-lift-wall-1)
    - [4. Constructive `[LRR26]` Crossovers, Hybrid Double-Contour $`130 \to 5.50`$ (`+1.17%` of $`2e`$), `KEM/Laws`, & `ML-DSA-87` List & Galois Walls](#4-constructive-lrr26-crossovers-hybrid-double-contour-130-to-550-117-of-2e-kemlaws--ml-dsa-87-list--galois-walls)
    - [5. Problem 23.2 Classical Query Lower Bounds & Deployed NIST PQC Security Status](#5-problem-232-classical-query-lower-bounds--deployed-nist-pqc-security-status)
    - [6. Forensic Audits of Papers 2–3 & Arbitrary-$`k`$ Static Advice Barriers](#6-forensic-audits-of-papers-23--arbitrary-k-static-advice-barriers)
-   - [7. Phase XX Practical Suite: `BOB-Estimate` Auditor, `BOB-StructBreak` (`dim 233–2,048`), & TU Darmstadt Benchmarks](#7-phase-xx-practical-suite-bob-estimate-auditor-bob-structbreak-dim-2332048--tu-darmstadt-benchmarks)
-5. [Chronological 20-Phase Research Arc (Phases I–XX)](#chronological-20-phase-research-arc-phases-ixx)
+   - [7. Phases XX–XXI Practical & Galois Suite: `BOB-Estimate` v2 (FHE/Hawk), `BOB-StructBreak` (`dim 233–2,048`), & Galois $`H^1`$](#7-phases-xxxxi-practical--galois-suite-bob-estimate-v2-fhehawk-bob-structbreak-dim-2332048--galois-h1)
+5. [Chronological 21-Phase Research Arc (Phases I–XXI)](#chronological-21-phase-research-arc-phases-ixxi)
 6. [Complete Repository Structure](#complete-repository-structure)
 7. [Quick Reproduction & Verification Guide](#quick-reproduction--verification-guide)
-8. [Complete Registry of All 37 Standalone Lean `v4.34.1` Certificates](#complete-registry-of-all-37-standalone-lean-v4341-certificates)
+8. [Complete Registry of All 38 Standalone Lean `v4.34.1` Certificates](#complete-registry-of-all-38-standalone-lean-v4341-certificates)
 9. [Manuscript, arXiv Packaging, & Citation](#manuscript-arxiv-packaging--citation)
 10. [Nishkaam Dedication & Surrender of Fruits](#nishkaam-dedication--surrender-of-fruits)
 
@@ -39,7 +39,7 @@ Anthropic's November 2026 release of four foundational lattice manuscripts toget
 
 > **Which of these astronomical exponents and constants are mere proof-artifact slack, and which sit directly on intrinsic convex-geometric or complexity-theoretic walls?**
 
-`BOB-Lattice-Audit` answers that question systematically across **20 progressive research phases** (`Phase I` through `Phase XX`), spanning a 108-probe single-laptop verification suite (`108/108 PASS` in `108.944 s`), the first Lean-4-certifying 2026 PQC/FHE estimator (**`BOB-Estimate`**) calibrated end-to-end by a reproducible classical validation harness (**`BOB-StructBreak`**, implementing known structural reductions up to `dim = 2,048` overstretched NTRU-FHE in `51.359 s` plus official TU Darmstadt challenges), and **37 Mathlib-free Lean `v4.34.1` formal certificates**—all while leaving `formal-math/` untouched.
+`BOB-Lattice-Audit` answers that question systematically across **21 progressive research phases** (`Phase I` through `Phase XXI`), spanning a 108-probe single-laptop verification suite (`108/108 PASS` in `108.944 s`), constructive Galois-descent closure without external `[RS90]` reliance (`|G| = 250, 500, 750` in `SU(5)` and explicit twisted real forms), the first Lean-4-certifying 2026 PQC & production FHE estimator (**`BOB-Estimate` v2**, `29` profiles including `OpenFHE`, `Microsoft SEAL`, `Lattigo`, `TFHE-rs`, and `Hawk-512/1024`) calibrated end-to-end by a reproducible classical validation harness (**`BOB-StructBreak`**, implementing known structural reductions up to `dim = 2,048` overstretched NTRU-FHE in `51.359 s` plus official TU Darmstadt challenges), and **38 Mathlib-free Lean `v4.34.1` formal certificates**—all while leaving `formal-math/` untouched.
 
 Every claim in this repository obeys a strict four-tier epistemic boundary (**Nindaka audit discipline**):
 
@@ -65,7 +65,7 @@ Every claim in this repository obeys a strict four-tier epistemic boundary (**Ni
 | `[LRR26]` / `RS24` smoothing parameter constant $`C_{\mathrm{LRR}}`$ | $`130`$ | **`5.50`** (**`23.64x`** drop, within **`+1.167%`** of exact $`2e \approx 5.4366`$ floor) | [`Bead123`](lean/Bead123_RS24_LRR26_130Collapse.lean), [`Bead128`](lean/Bead128_MehlerHermite_LRR26_Sub10Collapse.lean), [`Bead130`](lean/Bead130_DoubleContour_Sub7_2eLowerBound.lean), [`Bead132`](lean/Bead132_DoubleContour_C6_And_575_All9NIST.lean), [`Bead134`](lean/Bead134_Hybrid550_And_KEMLaws_PotentialWall.lean) |
 | Paper 2 `cAll`, `cPair`, & Paper 3 `cB` inflations | `cAll > 2^{28M}`, `cB = 2.25e27` | `cPair` `4x` drop, `FineJ` `5.44x`, `cB -> 1.76e12` (**`1.28e15x`** strip) | [`Bead125`](lean/Bead125_P02_TheoremAB_Remark311_Slack.lean), [`Bead126`](lean/Bead126_P03_Blaschke_P04_Wallis32.lean), [`Bead129`](lean/Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean) |
 | NIST PQC deployed parameters (`ML-KEM`, `ML-DSA`, `Falcon`) | Mostly unquantified below $`n=558.9`$ | All **9/9** `KEM/Family` clear $`n=256`$ (`a_0 <= 7`), `ML-DSA-87` clears `OneSmall`, yet **`VJ.lean` $`J \ge 97`$ (`2^{9604}`) + Galois Wall 3 (`2^8`) keep PQC unbroken** | [`Bead121`](lean/Bead121_KEM_LRR26_Bridge.lean), [`Bead132`](lean/Bead132_DoubleContour_C6_And_575_All9NIST.lean), [`Bead134`](lean/Bead134_Hybrid550_And_KEMLaws_PotentialWall.lean), [`Bead137`](lean/Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean), [`Bead141`](lean/Bead141_Walls_AnisotropicTrace_Cyclotomic_And_NullconeMultiBlock.lean) |
-| Practical PQC/FHE Estimator & Calibration (`Phase XX`) | Asymptotic bounds only | **`BOB-Estimate`** (`22` profiles/`2.261 s` + live Lean 4 export); calibrated via **`BOB-StructBreak`** harness ($`b_n=64`$ `[ABD16]` NTRU-FHE up to **`dim = 2,048`** in **`51.359 s`**, Orth `256` in `68.02 s`, $`\omega`$-Kannan `233` in `16.82 s`, & TU `LWE_40_005` `2.59 s` vs `LWE_45_010` `BKZ-48` stall) | [`Bead142`](lean/Bead142_PracticalEstimator_SubfieldNTRU_And_UnifiedSolver.lean), [`bob_pqc_auditor.py`](bob_pqc_auditor.py), [`bob_struct_break.py`](bob_struct_break.py), [`phase20_practical_suite.py`](phase20_practical_suite.py) |
+| Practical PQC/FHE Estimator, Galois $`H^1`$ Real Forms, & Calibration (`Phases XX–XXI`) | External `[RS90]` reliance & asymptotic bounds only | Constructive $`\mu_{\mathbb{R}}=0\Rightarrow\mu_{\mathbb{C}}=0`$, **exact $`G \subset \mathrm{SU}(5)`$ ($`250/500/750`$) & $`|H^1|=2`$ real forms (`5` vs `1` $`\mathbb{P}^1(\mathbb{R})`$ lines)**; **`BOB-Estimate` v2** (`29` PQC, `OpenFHE`/`SEAL`/`Lattigo`/`TFHE-rs` FHE, & `Hawk` profiles + Lean 4 export at $`d_{\mathrm{lat}}\ge 2{,}942`$); calibrated via **`BOB-StructBreak`** ($`b_n=64`$ `[ABD16]` NTRU-FHE **`dim = 2,048`** in **`51.359 s`**, Orth `256` in `68.02 s`, $`\omega`$-Kannan `233` in `16.82 s`, & TU `LWE_40_005` `2.59 s` vs `LWE_45_010` `BKZ-48` stall) | [`Bead142`](lean/Bead142_PracticalEstimator_SubfieldNTRU_And_UnifiedSolver.lean), [`Bead143`](lean/Bead143_GlobalGaloisRealForms_And_ProductionFHE.lean), [`bob_pqc_auditor.py`](bob_pqc_auditor.py), [`bob_struct_break.py`](bob_struct_break.py), [`phase21_galois_and_fhe.py`](phase21_galois_and_fhe.py) |
 
 ---
 
@@ -80,7 +80,7 @@ Every claim in this repository obeys a strict four-tier epistemic boundary (**Ni
 
 ---
 
-## Seven Core Breakthrough Families (Phases I–XX)
+## Seven Core Breakthrough Families (Phases I–XXI)
 
 ### 1. Unconditional $`507\times`$ Dual-Norm Compression, `Prop 7.4` Bloat / Anisotropic Wall 2, & `Part 5` Crossover
 *Lean certificates: [`Bead105`](lean/Bead105_Minkowski4.lean), [`Bead106`](lean/Bead106_Parallelogram.lean), [`Bead110`](lean/Bead110_Prop38_TightKappa.lean), [`Bead112`](lean/Bead112_Prop74_TightR.lean), [`Bead131`](lean/Bead131_Cyclic_Prop74_TraceWall_And_C7Cascade.lean), [`Bead133`](lean/Bead133_Bost2x5_MinDisc3_And_Prop74Breakdown.lean), [`Bead141`](lean/Bead141_Walls_AnisotropicTrace_Cyclotomic_And_NullconeMultiBlock.lean) · Scripts: [`phase2_deep_probes.py`](phase2_deep_probes.py), [`phase3_breakthroughs.py`](phase3_breakthroughs.py), [`phase12_frontiers.py`](phase12_frontiers.py), [`phase13_frontiers.py`](phase13_frontiers.py), [`phase19_walls_and_multi_nullcone.py`](phase19_walls_and_multi_nullcone.py)*
@@ -91,8 +91,8 @@ Every claim in this repository obeys a strict four-tier epistemic boundary (**Ni
 - Lowers $`m=1024`$ copy-count exponents unconditionally from $`841.12 \to 541.08`$ bits (`Part 1`, $`\kappa\colon 43 \to 28`$) and $`545.89 \to 354.98`$ bits (`Part 5`, $`\kappa\colon 31 \to 22`$), pulling `Part 5`'s quantum crossover against the classical $`2^{0.146 m}`$ ZLIP solver from $`m = 4{,}700 \to 2{,}942`$ (and QRAM $`2^{0.1235 m}`$ from $`m = 5{,}900 \to 3{,}549`$).
 - A Chen (2013) / BDGL16 hybrid BKZ Pareto audit (`P2-E`, `P3-B`) proves that forcing $`R = 2m`$ classically already consumes $`\beta = 923`$ ($`2^{269.52}`$) at $`m=1{,}900`$ and strictly exceeds $`2^{0.146 m}`$ by $`m = 2{,}300`$ ($`336.38 > 335.80`$). Once capped at $`R_{\mathrm{uncond}}(m)`$, **zero-BKZ preprocessing strictly outperforms conservative size-reduced hybrid BKZ** ($`2{,}942`$ vs. $`3{,}400`$).
 
-### 2. Arakelov–André & Bost Tensor-Height Theory and the Phase XV–XIX Global $`(J_4, F_{12}, T_{30})`$ Klein Ring, Kempf–Ness, & Multi-Block Nullcone Closure
-*Lean certificates: [`Bead111`](lean/Bead111_AndreRank4.lean), [`Bead115`](lean/Bead115_AndreAllDimK1.lean), [`Bead116`](lean/Bead116_Delta5_Plucker.lean), [`Bead118`](lean/Bead118_Delta5_All15HN_Frames.lean), [`Bead120`](lean/Bead120_Delta5_K4_Dichotomy.lean), [`Bead122`](lean/Bead122_Rankin_Universal_AndreBost.lean), [`Bead127`](lean/Bead127_Bost2x5_SingularPencil_DoubleAbel.lean), [`Bead129`](lean/Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean), [`Bead130`](lean/Bead130_DoubleContour_Sub7_2eLowerBound.lean), [`Bead133`](lean/Bead133_Bost2x5_MinDisc3_And_Prop74Breakdown.lean), [`Bead135`](lean/Bead135_SpechtLattice_Arakelov_Bost2x5_And_Andre.lean), [`Bead136`](lean/Bead136_Delta5_K5_Split126_Q5_And_J4.lean), [`Bead137`](lean/Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean), [`Bead138`](lean/Bead138_Delta5_K5_J4_GrassmannSharp.lean), [`Bead139`](lean/Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean), [`Bead140`](lean/Bead140_GlobalT30_Q6_KempfNess_AndreK5.lean), [`Bead141`](lean/Bead141_Walls_AnisotropicTrace_Cyclotomic_And_NullconeMultiBlock.lean)*
+### 2. Arakelov–André & Bost Tensor-Height Theory and the Phase XV–XXI Global $`(J_4, F_{12}, T_{30})`$ Klein Ring, Kempf–Ness, Galois $`H^1`$, & Nullcone Closure
+*Lean certificates: [`Bead111`](lean/Bead111_AndreRank4.lean), [`Bead115`](lean/Bead115_AndreAllDimK1.lean), [`Bead116`](lean/Bead116_Delta5_Plucker.lean), [`Bead118`](lean/Bead118_Delta5_All15HN_Frames.lean), [`Bead120`](lean/Bead120_Delta5_K4_Dichotomy.lean), [`Bead122`](lean/Bead122_Rankin_Universal_AndreBost.lean), [`Bead127`](lean/Bead127_Bost2x5_SingularPencil_DoubleAbel.lean), [`Bead129`](lean/Bead129_FreudFloor2e_AdviceKCopy_RankinDelta78.lean), [`Bead130`](lean/Bead130_DoubleContour_Sub7_2eLowerBound.lean), [`Bead133`](lean/Bead133_Bost2x5_MinDisc3_And_Prop74Breakdown.lean), [`Bead135`](lean/Bead135_SpechtLattice_Arakelov_Bost2x5_And_Andre.lean), [`Bead136`](lean/Bead136_Delta5_K5_Split126_Q5_And_J4.lean), [`Bead137`](lean/Bead137_Specht3Row_Bost3x4_And_MLDSA87Wall.lean), [`Bead138`](lean/Bead138_Delta5_K5_J4_GrassmannSharp.lean), [`Bead139`](lean/Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean), [`Bead140`](lean/Bead140_GlobalT30_Q6_KempfNess_AndreK5.lean), [`Bead141`](lean/Bead141_Walls_AnisotropicTrace_Cyclotomic_And_NullconeMultiBlock.lean), [`Bead143`](lean/Bead143_GlobalGaloisRealForms_And_ProductionFHE.lean)*
 
 - **Exact Rank-$`\le 4`$ André & Bost (`Bead111`):** Proves unconditionally (without semistability) that $`\mu_{\max}(\bigwedge^c U) \le p_U(c)`$ holds with **zero additive error**—eliminating Gaudron–Rémond's $`\frac{1}{2}\ln 12`$ bound—for all Euclidean lattices of rank $`\delta \le 4`$, via the split signature-$`(3,3)`$ Hodge involution on $`\bigwedge^2\mathbb{R}^4`$, $`\det(A+B) \ge \lvert \det(A-B) \rvert`$, Klein incidence geometry, and exact exterior duality, alongside Bost $`2\times 2`$.
 - **All-Dimension Rank-1 (`Bead115`):** Schur skew-normal-form Pfaffian and SVD rank induction prove $`\mu(\mathbb{Z} w) \le p_U(2) - \frac{1}{2}\ln r`$ unconditionally for every rank-$`2r`$ bivector $`w \in \bigwedge^2 U_\delta`$ and $`\mu(\mathbb{Z} M) \le \mu_{\max}(U_m) + \mu_{\max}(U'_n) - \frac{1}{2}\ln r`$ for arbitrary-rank Bost rank-1 tensors.
@@ -149,12 +149,16 @@ Every claim in this repository obeys a strict four-tier epistemic boundary (**Ni
 - **Paper 2 (`QL/P02/`):** Proves `dilation(n) = 2^{14n} > 6400 n^3` for all $`n \ge 1`$, inflating `cAll` (`nZero=1000`) past $`2^{28{,}000{,}021}`$ (`8.43M` digits) vs. $`2^{30} < 2^{32}`$ at $`n=1`$; cuts `cPair` `4x` ($`2^{18}\to 2^{16}`$), `Cor 9.1` $`2C+2c+8 \to C+2c+6`$, and `Rem 3.11` `23.64x` inside the radical at $`C=5.50`$.
 - **Paper 3 (`QL/P03/`):** Proves arbitrary-$`k \ge 1`$ static advice non-amplification via Bernoulli's induction $`1 - (1-p)^k \le k p`$ and Helstrom limits $`\le \sqrt{1 - (1-2p)^{2k}}`$ vs. coherent Grover $`\sin^2((2k+1)\theta)`$ (`38.17x` at $`k=10, p=10^{-3}`$); tightens `FineJ` $`70^2 \to 30^2`$ (`5.44x`), `mbar` $`40 \to 12\,n\ell`$, `Thm 5.1` $`\to \sqrt{32\ln(r+1)}`$, and decouples `normA` (`78`) from `callsA` ($`10^{16}`$) stripping `1.2821e15x` bloat in `cLv` and `cB` ($`2.2528\times 10^{27} \to 1.7572\times 10^{12}`$).
 
-### 7. Phase XX Practical Suite: `BOB-Estimate` Auditor, `BOB-StructBreak` (`dim 233–2,048`), & TU Darmstadt Benchmarks
-*Lean certificate: [`Bead142`](lean/Bead142_PracticalEstimator_SubfieldNTRU_And_UnifiedSolver.lean) · Scripts: [`bob_pqc_auditor.py`](bob_pqc_auditor.py), [`bob_struct_break.py`](bob_struct_break.py), [`phase20_practical_suite.py`](phase20_practical_suite.py) · Log: [`results/phase20_practical_suite.json`](results/phase20_practical_suite.json)*
+### 7. Phases XX–XXI Practical & Galois Suite: `BOB-Estimate` v2 (FHE/Hawk), `BOB-StructBreak` (`dim 233–2,048`), & Galois $`H^1`$
+*Lean certificates: [`Bead142`](lean/Bead142_PracticalEstimator_SubfieldNTRU_And_UnifiedSolver.lean), [`Bead143`](lean/Bead143_GlobalGaloisRealForms_And_ProductionFHE.lean) · Scripts: [`bob_pqc_auditor.py`](bob_pqc_auditor.py), [`bob_struct_break.py`](bob_struct_break.py), [`phase20_practical_suite.py`](phase20_practical_suite.py), [`phase21_galois_and_fhe.py`](phase21_galois_and_fhe.py) · Logs: [`results/phase20_practical_suite.json`](results/phase20_practical_suite.json), [`results/phase21_galois_and_fhe.json`](results/phase21_galois_and_fhe.json)*
 
-- **`BOB-Estimate` (`bob_pqc_auditor.py`, `2.261 s`):** Fuses Paper 1 Prop 7.4 ($`R_{\mathrm{uncond}}`$), Wall 2 ($`\mathrm{Tr}(A)\mathrm{Tr}(A^{-1}) \ge m^2`$), Paper 4 Hybrid $`C_{\mathrm{LRR}} = 11/2 = 5.50`$, `KEM/Laws` $`a_{\min}`$, Wall 3 `ML-DSA-87` $`J \ge 97`$ ($`\lvert\mathrm{Gal}\rvert=2^8`$), Albrecht–Bai–Ducas subfield descent thresholds, and Chen–Nguyen Core-SVP estimates to audit **22 PQC, FHE, Overstretched NTRU, structural-break, and TU challenge profiles** in `2.261 s` with live zero-warning Lean `v4.34.1` certificate generation (`--export-lean --verify-lean`):
-  - All 9 standardized PQC schemes (`ML-KEM-{512,768,1024}`: $`\beta = 394, 624, 874`$ / `115.05–255.21 b` cl; `ML-DSA-{44,65,87}`: $`\beta = 424, 624, 863`$ / `123.81–252.00 b` cl; `Falcon-{512,1024}`: $`\beta = 482, 974`$; `NTRU-HPS-2048-677`: $`\beta = 541`$, `SUBFIELD_PRIME_OBSTRUCTION`) verify cleanly as **`SECURE_BEHIND_WALLS`**.
-  - All 9 mis-parameterized / algebraically vulnerable targets (`Overstretched-NTRU-*` down to $`\beta = 2, 0.58\,\mathrm{b}`$, `Unbalanced-LWE-128-Omega256`, `SubSmoothing-LWE-24-Q20`, `Orthogonal-Hawk-Fragile-256`) trigger immediate **`STRUCTURAL_BREAK (CRITICAL)`** alerts (`Bead142`).
+- **Phase XXI Pure-Math Constructive Galois Closure (`Bead143`, `phase21_galois_and_fhe.py`):**
+  - **Constructive Moment Lift (Eliminating `[RS90]`):** Formally proves $`\mathrm{Tr}(W \, \mathrm{d}\rho(B) W^\top) \equiv 0`$ symbolically across all $`50 + 10`$ real variables (`real_moment_lift_skew_trace_zero` in [`Bead143`](lean/Bead143_GlobalGaloisRealForms_And_ProductionFHE.lean)), establishing $`\mu_{\mathbb{R}}(W)=0 \implies \mu_{\mathbb{C}}(W)=0`$ constructively without citing `[RS90]`, paired with a `100,001`-point Klein $`\mathbb{P}^1(\mathbb{R})`$ sweep (`5,725` $`(+,+)`$, `71,047` $`(+,-)`$, `23,228` $`(-,-)`$, `0` $`(-,+)`$).
+  - **Exact Finite Stabilizers $`G \subset \mathrm{SU}(5)`$ & Galois $`H^1 = 2`$:** Reconstructs exact unitary stabilizers across all semistable strata (`24/24` tangent $`\mathfrak{sl}_5`$ rank): generic $`s=2`$ (`|G|=250`, `|Z^1|=50`, `25+25`), CM-$`i`$ (`|G|=500`, `250` non-monomial Weil elements, `|Z^1|=100`, `50+50`), and CM-$`\omega`$ (`|G|=750`, `500` non-monomial, `|Z^1|=150`, `75+75`), all in $`\mathrm{SU}(5)`$ within $`1.33\times 10^{-15}`$.
+  - **Twisted Real Family $`W_u(s)`$ & Plücker Obstruction:** Explicit $`h_{\mathrm{ex}} \in \mathrm{SU}(5)`$ ($`\det=1`$, $`h_{\mathrm{ex}} R_{\mathrm{flip}} = \bar{h}_{\mathrm{ex}}`$) generates balanced $`W_u(s)`$ ($`G_V=2(1+s^2)I_5`$, $`J_4=H_{20}(s^5)`$, $`F_{12}=F_{12}(s^5)`$ across `61` integer points fixing degree $`\le 60`$), separated from $`W_{C_5}(0)`$ (`5` vs `1` real $`\mathbb{P}^1(\mathbb{R})`$ lines + isolated `[0:0:0:0:1]`, `tw0_plucker_real_lines_exact`).
+- **`BOB-Estimate` v2 (`bob_pqc_auditor.py`, `29` profiles):** Fuses Paper 1 Prop 7.4 ($`R_{\mathrm{uncond}}`$), Wall 2 ($`\mathrm{Tr}(A)\mathrm{Tr}(A^{-1}) \ge m^2`$), Paper 4 Hybrid $`C_{\mathrm{LRR}} = 11/2 = 5.50`$, `KEM/Laws` $`a_{\min}`$, Wall 3 `ML-DSA-87` $`J \ge 97`$ ($`\lvert\mathrm{Gal}\rvert=2^8`$), Albrecht–Bai–Ducas subfield thresholds, and Chen–Nguyen Core-SVP + gate-bit estimates to audit **29 NIST PQC, production FHE, Round-2 Hawk, Overstretched NTRU/RLWE, structural-break, and TU challenge profiles** with live zero-warning Lean `v4.34.1` certificate export (`--export-lean --verify-lean`):
+  - All 9 standardized PQC schemes (`ML-KEM-{512,768,1024}`, `ML-DSA-{44,65,87}`, `Falcon-{512,1024}`, `NTRU-HPS-2048-677`), both NIST Round-2 signatures (`Hawk-512-Round2` `beta=335` / `97.82 b` cl / `118.84 b` gate; `Hawk-1024-Round2` `beta=786` / `229.51 b` cl / `251.47 b` gate), and all 4 standardized FHE profiles (`OpenFHE-BFV-N4096-109b` `d=8,017, beta=327, 95.48 b cl`, `SEAL-CKKS-N8192-218b` `d=15,739, beta=325, 94.90 b cl`, `Lattigo-CKKS-N16384-438b` `d=32,023, beta=321, 93.73 b cl`, `TFHE-rs-LWE-742` `d=1,354, beta=354, 103.37 b cl` with zero-false-positive `BAI_GALBRAITH_ACCOUNTED`) verify cleanly as **`SECURE_BEHIND_WALLS`**.
+  - All 10 mis-parameterized / algebraically vulnerable targets—including `FHE-Misconfig-N4096-Q220` (`HE_STD_OVERSTRETCHED_RLWE`, `beta=101`, `29.49 b` cl / `53.43 b` gate), `Overstretched-NTRU-*` down to $`\beta = 2, 0.58\,\mathrm{b}`$, `Unbalanced-LWE-128-Omega256`, `SubSmoothing-LWE-24-Q20`, and `Orthogonal-Hawk-Fragile-256`—trigger immediate **`STRUCTURAL_BREAK (CRITICAL)`** alerts (`Bead142`, `Bead143`).
 - **`BOB-StructBreak` (`bob_struct_break.py`, `185.592 s`) — Empirical Calibration Harness (Not a Novel Attack):** Implements known classical structural reductions as a reproducible validation & calibration harness confirming `BOB-Estimate`'s `STRUCTURAL_BREAK` vs. `SECURE_BEHIND_WALLS` boundary (rather than claiming a new attack primitive or world record):
   - **Overstretched NTRU-FHE Subfield Calibration (`[ABD16]`) up to `dim = 2,048`:** Formally verifies the exact ring decryption trapdoor congruence $`u c - (v r + u m) = q(u t + k_q r)`$ and centered recovery window (`Bead142`), then runs the Albrecht–Bai–Ducas subfield reduction on $`b_n = 64`$ instances across **`dim = 512` ($`q = 40\,\mathrm{b}`$) in `2.293 s`**, **`dim = 1,024` ($`q = 80\,\mathrm{b}`$) in `21.458 s`**, and **`dim = 2,048` ($`n=1024, q \approx 2^{155}`$) in `51.359 s`** (`0.0684 s` norm descent + `51.096 s` MPFR-`100` subfield LLL; lifted norm $`7.0425 \times 10^{21} \ll \sqrt{q} = 2.1371 \times 10^{23}`$; `decrypt_trapdoor_exact = true`).
   - **Orthogonal Commutant Split (`dim = 256` = `50 + 206`):** Recovers exact commutant block dims `[50, 206]` and planted short vector **`b0 = 14.04`** in **`68.02 s`** (raw `BKZ-16` stalls at `251.00` in `5.48 s`).
@@ -166,7 +170,7 @@ Every claim in this repository obeys a strict four-tier epistemic boundary (**Ni
 
 ---
 
-## Chronological 20-Phase Research Arc (Phases I–XX)
+## Chronological 21-Phase Research Arc (Phases I–XXI)
 
 | Phase | Entry Script | JSON Log (`results/`) | Lean Certificates Added | Core Milestone |
 |---|---|---|---|---|
@@ -188,7 +192,8 @@ Every claim in this repository obeys a strict four-tier epistemic boundary (**Ni
 | **XVII** | [`phase17_j4_klein_universal.py`](phase17_j4_klein_universal.py) | [`phase17_j4_klein_universal.json`](results/phase17_j4_klein_universal.json) | [`Bead139`](lean/Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean) | Universal $`\mathrm{Spec}\,\mathbb{Z}`$ $`(J_4, F_{12}, T_{30}^2)\in\mathbb{Z}^3`$, mod-`625` IFT, Klein syzygy & $`(5/27)^5`$ $`F_{12}`$ bound |
 | **XVIII** | [`phase18_j4_t30_kempf_universal.py`](phase18_j4_t30_kempf_universal.py) | [`phase18_j4_t30_kempf_universal.json`](results/phase18_j4_t30_kempf_universal.json) | [`Bead140`](lean/Bead140_GlobalT30_Q6_KempfNess_AndreK5.lean) | Global $`T_{30}\in\mathbb{Z}`$, $`Q_6`$, Dual-Quintic, $`\frac{585}{16}`$, **Kempf–Ness $`(J_4,F_{12})\neq (0,0)`$ `0`-error**, `6/6` $`2`$-block Nullcone, $`\mathrm{Gr}(3/4,10)`$ |
 | **XIX** | [`phase19_walls_and_multi_nullcone.py`](phase19_walls_and_multi_nullcone.py) | [`phase19_walls_and_multi_nullcone.json`](results/phase19_walls_and_multi_nullcone.json) | [`Bead141`](lean/Bead141_Walls_AnisotropicTrace_Cyclotomic_And_NullconeMultiBlock.lean) | **`13/26` strict / `26/26` weak Nullcone**, **all `252/252` coordinate $`5`$-planes (`6/6` $`S_5`$-orbits)**, **Walls 1–3** (`Weyl`, **general anisotropic `Width`**, `ML-DSA-87` Galois $`2^8`$ vs `VJ`) |
-| **XX** | [`bob_pqc_auditor.py`](bob_pqc_auditor.py), [`bob_struct_break.py`](bob_struct_break.py), [`phase20_practical_suite.py`](phase20_practical_suite.py) | [`phase20_practical_suite.json`](results/phase20_practical_suite.json) | [`Bead142`](lean/Bead142_PracticalEstimator_SubfieldNTRU_And_UnifiedSolver.lean) | **`BOB-Estimate`** (`22` profiles/`2.261 s` + Lean export), calibrated by **`BOB-StructBreak`** harness (**`dim=2,048` `[ABD16]` NTRU-FHE `51.359 s`**, Orth `256`, Kannan `233`, TU `LWE_40_005` `2.59 s`), **37/37 Lean (`99.52 s`)** |
+| **XX** | [`bob_pqc_auditor.py`](bob_pqc_auditor.py), [`bob_struct_break.py`](bob_struct_break.py), [`phase20_practical_suite.py`](phase20_practical_suite.py) | [`phase20_practical_suite.json`](results/phase20_practical_suite.json) | [`Bead142`](lean/Bead142_PracticalEstimator_SubfieldNTRU_And_UnifiedSolver.lean) | **`BOB-Estimate`** (`22` profiles + Lean export), calibrated by **`BOB-StructBreak`** harness (**`dim=2,048` `[ABD16]` NTRU-FHE `51.359 s`**, Orth `256`, Kannan `233`, TU `LWE_40_005` `2.59 s`), **37/37 Lean (`99.52 s`)** |
+| **XXI** | [`phase21_galois_and_fhe.py`](phase21_galois_and_fhe.py), [`bob_pqc_auditor.py`](bob_pqc_auditor.py) | [`phase21_galois_and_fhe.json`](results/phase21_galois_and_fhe.json) | [`Bead143`](lean/Bead143_GlobalGaloisRealForms_And_ProductionFHE.lean) | **Constructive moment lift (`0` `[RS90]` reliance), `|G|=250/500/750 < SU(5)`, `|H^1|=2` real forms (`5` vs `1` $`\mathbb{P}^1`$ lines), `BOB-Estimate` v2 (`29` FHE/Hawk profiles)**, **38/38 Lean (`96.39 s`)** |
 
 ---
 
@@ -219,9 +224,10 @@ mala-research/
 ├── phase17_j4_klein_universal.py          # Phase XVII universal Spec Z integrality & Klein syzygy
 ├── phase18_j4_t30_kempf_universal.py      # Phase XVIII global T_30, Q_6, Kempf-Ness semistable closure
 ├── phase19_walls_and_multi_nullcone.py    # Phase XIX multi-block Nullcone, 252 orbits, & Walls 1-3
-├── bob_pqc_auditor.py                     # Phase XX BOB-Estimate: Lean-4-certifying PQC/FHE/wall auditor
+├── bob_pqc_auditor.py                     # Phase XX-XXI BOB-Estimate v2: Lean-4-certifying 29-profile PQC/FHE/Hawk auditor
 ├── bob_struct_break.py                    # Phase XX BOB-StructBreak: classical validation & calibration harness
-├── phase20_practical_suite.py             # Phase XX end-to-end suite (P20_A..D + 37/37 Lean audit)
+├── phase20_practical_suite.py             # Phase XX end-to-end suite (P20_A..D + Lean audit)
+├── phase21_galois_and_fhe.py              # Phase XXI constructive Galois H^1 real forms & production FHE suite (38/38 Lean)
 ├── mala/                                  # Modular Phase I probe modules & shared utilities
 │   ├── __init__.py
 │   ├── common.py
@@ -235,15 +241,15 @@ mala-research/
 │   ├── ch7_smoothing_regev.py
 │   ├── ch8_dual_converse.py
 │   └── ch9_bost_adaptive.py
-├── lean/                                  # 37 standalone Mathlib-free Lean v4.34.1 certificates
-│   └── Bead105_... .. Bead142_...         # (12,027 lines, 0 sorry, 0 admit, 0 axiom, 0 warnings)
+├── lean/                                  # 38 standalone Mathlib-free Lean v4.34.1 certificates
+│   └── Bead105_... .. Bead143_...         # (12,340 lines, 0 sorry, 0 admit, 0 axiom, 0 warnings)
 ├── results/                               # Machine-readable JSON logs
 │   ├── ch1.json .. ch9.json
 │   ├── meru_synthesis.json
 │   ├── phase2_probes.json .. phase20_practical_suite.json
 │   └── phase9_forensics.json
 └── paper/                                 # Monograph & arXiv / ePrint release bundle
-    ├── bob_lattice_audit.pdf              # Compiled 50-page PDF (0 warnings via Tectonic)
+    ├── bob_lattice_audit.pdf              # Compiled 52-page PDF (0 warnings via Tectonic)
     ├── bob_lattice_audit.tex              # Full LaTeX source
     ├── bob_lattice_audit.bbl              # Precompiled bibliography for arXiv upload
     ├── references.bib                     # BibTeX references
@@ -259,18 +265,22 @@ mala-research/
 
 ```bash
 # Enter research root (if cloned as div197/BOB-Lattice-Audit, run from the repo root)
-# 1. Confirm upstream formal-math/ (if present alongside mala-research/) is untouched, and check zero sorry/admit/axiom in code of all 37 certs
+# 1. Confirm upstream formal-math/ (if present alongside mala-research/) is untouched, and check zero sorry/admit/axiom in code of all 38 certs
 rg -ni "\b(sorry|admit|axiom)\b" lean/Bead*.lean
 
-# 2. Independently type-check all 37 standalone Mathlib-free Lean v4.34.1 certificates
-#    (12,027 total lines, 99.52s elapsed, <= 1,251.3 MB peak RSS in Phase XX benchmark)
+# 2. Independently type-check all 38 standalone Mathlib-free Lean v4.34.1 certificates
+#    (12,340 total lines, 96.39s elapsed, <= 1,206.7 MB peak RSS in Phase XXI benchmark)
 for f in lean/Bead*.lean; do lean "$f" || exit 1; done
 
-# 3. Run Phase XX estimator & validation suite (~4.7-6.2 min; pass BOB_CHALLENGE_DIR to include TU Darmstadt files)
+# 3. Run Phase XXI Galois H^1 & Production FHE / Hawk suite (~1.8 min, incl. 38/38 Lean)
+python3.13 phase21_galois_and_fhe.py
+
+# Or run Phase XX estimator & validation suite (~4.7-6.2 min; pass BOB_CHALLENGE_DIR to include TU Darmstadt files)
 python3.13 phase20_practical_suite.py
 
-# Or invoke the Phase XX estimator and calibration harness directly:
+# Or invoke the Phase XX-XXI BOB-Estimate v2 auditor and calibration harness directly:
 python3.13 bob_pqc_auditor.py --all
+python3.13 bob_pqc_auditor.py --profile OpenFHE-BFV-N4096-109b --export-lean /tmp/he_cert.lean --verify-lean
 python3.13 bob_pqc_auditor.py --profile Overstretched-NTRU-1024-Q45 --export-lean /tmp/ntru_cert.lean --verify-lean
 python3.13 bob_struct_break.py --mode ntru   # classical validation harness (or orthogonal, unbalanced, gamma_dilate, regev, tu_darmstadt)
 
@@ -297,15 +307,15 @@ python3.13 phase16_j4_grassmann.py           # Phase XVI J_4 Grassmannian & Klei
 python3.13 phase17_j4_klein_universal.py     # Phase XVII Spec Z Jacobians, mod-625 IFT, Klein syzygy (~111s)
 python3.13 phase18_j4_t30_kempf_universal.py # Phase XVIII global T_30, Q_6, Kempf-Ness semistable closure (~221s)
 
-# 6. Recompile the 50-page manuscript cleanly (0 warnings) and check logs
+# 6. Recompile the 52-page manuscript cleanly (0 warnings) and check logs
 cd paper && tectonic -X compile -k --keep-logs bob_lattice_audit.tex
 ```
 
 ---
 
-## Complete Registry of All 37 Standalone Lean `v4.34.1` Certificates
+## Complete Registry of All 38 Standalone Lean `v4.34.1` Certificates
 
-Every certificate compiles directly with standalone `lean <file>.lean` (`0 sorry`, `0 admit`, `0 axiom`, `0 warnings`, Mathlib-free). Metrics below reflect the Phase XX full-suite benchmark logged in [`results/phase20_practical_suite.json`](results/phase20_practical_suite.json) (**`12,027` total lines**, **`99.52 s` total compile time**, peak RSS **`1,251.3 MB`**):
+Every certificate compiles directly with standalone `lean <file>.lean` (`0 sorry`, `0 admit`, `0 axiom`, `0 warnings`, Mathlib-free). Phase XXI totals across all 38 files logged in [`results/phase21_galois_and_fhe.json`](results/phase21_galois_and_fhe.json): **`12,340` total lines**, **`96.39 s` total compile time**, peak RSS **`1,206.7 MB`**:
 
 | # | Module | Headline Formalized Theorems | Lines | Time (s) | Peak RSS (MB) |
 |---:|---|---|---:|---:|---:|
@@ -344,8 +354,9 @@ Every certificate compiles directly with standalone `lean <file>.lean` (`0 sorry
 | 33 | [`Bead138_Delta5_K5_J4_GrassmannSharp.lean`](lean/Bead138_Delta5_K5_J4_GrassmannSharp.lean) | $`8000 \to 80`$, exact $`W_{C_5}`$ Hessian, reflected SOS 5D Luna $`\lvert H_{\mathrm{icos}}(t^5)\rvert \le (1+t^2)^{10}`$ | 908 | 3.45 | 623.6 |
 | 34 | [`Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean`](lean/Bead139_Delta5_K5_UniversalIntegrality_And_KleinSyzygy.lean) | First-principles Laplace `detList`, 3 $`25\times 25`$ $`\mathrm{Spec}\,\mathbb{Z}`$ Jacobians ($`\gcd=1`$, mod-`625` IFT), universal $`80 \mid \mathrm{val}_{80}`$ & $`76{,}250 \mid (10J_4^3+c_3)`$, Klein syzygy $`H_{20}^3 - 1728 F_{12} = T_{30}^2`$, $`R_4 \mid H_{20}(t^5)`$, sharp $`(5/27)^5`$ $`F_{12}`$ Luna bound, $`\{J_4=0, F_{12}\neq 0\} \implies \det G_W \ge 5`$ | 2,146 | 8.42 | 686.1 |
 | 35 | [`Bead140_GlobalT30_Q6_KempfNess_AndreK5.lean`](lean/Bead140_GlobalT30_Q6_KempfNess_AndreK5.lean) | Global $`\mathbb{Z}[t]`$ SOS + 5-var AM–GM ($`H_{20}`$ Luna bound), 20/24-term $`Q_6`$ Bézout discriminant radical & slice factor $`\mu - 3125 s^2`$, prime-free Euclid–Bézout $`T_{30}\in\mathbb{Q}\Rightarrow\mathbb{Z}`$, global $`\{J_4=0,F_{12}\neq 0\}\implies F_{12}\le -3`$ & $`\det G_W\ge 5`$, Casimir $`\frac{585}{16}`$, `6/6` $`2`$-block Nullcone (`0`-error), $`\mathrm{Gr}(k,10)`$ ($`k\in\{3,4\}`$) rigidity | 1,135 | 4.93 | 640.6 |
-| 36 | [`Bead141_Walls_AnisotropicTrace_Cyclotomic_And_NullconeMultiBlock.lean`](lean/Bead141_Walls_AnisotropicTrace_Cyclotomic_And_NullconeMultiBlock.lean) | Grassmann pigeonhole **`13/26` strict / `26/26` weak Nullcone**, lex $`\bigwedge^2 R`$ strict upper triangularity, structural $`N`$-var SOS closing **all `6` $`S_5`$-orbits ($`252/252`$ coordinate $`5`$-planes)**, general anisotropic **Wall 2** ($`\mathrm{Tr}(A)\mathrm{Tr}(A^{-1})\ge m^2`$ all $`H\in\mathrm{PD}_m(\mathbb{R})`$, $`m=256`$ gap), **Weyl Wall 1** & **`ML-DSA-87` Galois Wall 3** ($`2^8`$ vs $`2^{149.51}/2^{9604}/2^{1.3878\times 10^9}`$) | 882 | 16.85 | 1,056.4 |
-| 37 | [`Bead142_PracticalEstimator_SubfieldNTRU_And_UnifiedSolver.lean`](lean/Bead142_PracticalEstimator_SubfieldNTRU_And_UnifiedSolver.lean) | Exact `Int` overstretched NTRU trapdoor congruence & centered window, norm-tower dim collapse, subfield vs Falcon gap, $`\omega`$-balanced Kannan SNR energy, orthogonal split `50+206`, sub-smoothing Prop 23.1, & `BOB-Estimate` separation | 137 | 0.46 | 404.6 |
+| 36 | [`Bead141_Walls_AnisotropicTrace_Cyclotomic_And_NullconeMultiBlock.lean`](lean/Bead141_Walls_AnisotropicTrace_Cyclotomic_And_NullconeMultiBlock.lean) | Grassmann pigeonhole **`13/26` strict / `26/26` weak Nullcone**, lex $`\bigwedge^2 R`$ strict upper triangularity, structural $`N`$-var SOS closing **all `6` $`S_5`$-orbits ($`252/252`$ coordinate $`5`$-planes)**, general anisotropic **Wall 2** ($`\mathrm{Tr}(A)\mathrm{Tr}(A^{-1})\ge m^2`$ all $`H\in\mathrm{PD}_m(\mathbb{R})`$, $`m=256`$ gap), **Weyl Wall 1** & **`ML-DSA-87` Galois Wall 3** ($`2^8`$ vs $`2^{149.51}/2^{9604}/2^{1.3878\times 10^9}`$) | 882 | 10.25 | 1,206.7 |
+| 37 | [`Bead142_PracticalEstimator_SubfieldNTRU_And_UnifiedSolver.lean`](lean/Bead142_PracticalEstimator_SubfieldNTRU_And_UnifiedSolver.lean) | Exact `Int` overstretched NTRU trapdoor congruence & centered window, norm-tower dim collapse, subfield vs Falcon gap, $`\omega`$-balanced Kannan SNR energy, orthogonal split `50+206`, sub-smoothing Prop 23.1, & `BOB-Estimate` separation | 137 | 0.27 | 403.6 |
+| 38 | [`Bead143_GlobalGaloisRealForms_And_ProductionFHE.lean`](lean/Bead143_GlobalGaloisRealForms_And_ProductionFHE.lean) | Universal $`5\times 10`$ skew-bilinear lift ($`\mu_{\mathbb{R}}=0\Rightarrow\mu_{\mathbb{C}}=0`$, removing `[RS90]`), GIT strata $`|G|=250/500/750`$, $`W_{\mathrm{tw}}(0)`$ Plücker $`5`$ vs $`1`$ real $`\mathbb{P}^1(\mathbb{R})`$ lines, & `BOB-Estimate` v2 FHE/Hawk separation | 313 | 0.55 | 552.0 |
 
 ---
 

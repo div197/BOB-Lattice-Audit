@@ -334,6 +334,83 @@ BUILTIN_PROFILES: Dict[str, SchemeProfile] = {
         m_samples=1024,
         notes="Official TU Darmstadt Ideal Lattice Challenge dim=1024 (threshold n*det^{1/n} ~ 1.03e6)",
     ),
+    "OpenFHE-BFV-N4096-109b": SchemeProfile(
+        name="OpenFHE-BFV-N4096-109b",
+        scheme="rlwe",
+        n=4096,
+        k=1,
+        q=(1 << 109) - 1,
+        sigma_e=3.2,
+        sigma_s=math.sqrt(2.0 / 3.0),
+        m_samples=4096,
+        notes="HomomorphicEncryption.org 128-bit standard (OpenFHE / Microsoft SEAL / Lattigo N=4096, log2(q)=109, ternary key)",
+    ),
+    "SEAL-CKKS-N8192-218b": SchemeProfile(
+        name="SEAL-CKKS-N8192-218b",
+        scheme="rlwe",
+        n=8192,
+        k=1,
+        q=(1 << 218) - 1,
+        sigma_e=3.2,
+        sigma_s=math.sqrt(2.0 / 3.0),
+        m_samples=8192,
+        notes="HomomorphicEncryption.org 128-bit standard (Microsoft SEAL / OpenFHE / Lattigo N=8192, log2(q)=218, ternary key)",
+    ),
+    "Lattigo-CKKS-N16384-438b": SchemeProfile(
+        name="Lattigo-CKKS-N16384-438b",
+        scheme="rlwe",
+        n=16384,
+        k=1,
+        q=(1 << 438) - 1,
+        sigma_e=3.2,
+        sigma_s=math.sqrt(2.0 / 3.0),
+        m_samples=16384,
+        notes="HomomorphicEncryption.org 128-bit standard (Lattigo / OpenFHE / SEAL N=16384, log2(q)=438, ternary key)",
+    ),
+    "FHE-Misconfig-N4096-Q220": SchemeProfile(
+        name="FHE-Misconfig-N4096-Q220",
+        scheme="rlwe",
+        n=4096,
+        k=1,
+        q=(1 << 220) - 1,
+        sigma_e=3.2,
+        sigma_s=math.sqrt(2.0 / 3.0),
+        m_samples=4096,
+        notes="Misconfigured FHE RLWE modulus (log2(q)=220 at N=4096 exceeds 109-bit HEStd cap -> collapses Core-SVP)",
+    ),
+    "TFHE-rs-LWE-742": SchemeProfile(
+        name="TFHE-rs-LWE-742",
+        scheme="lwe",
+        n=742,
+        k=1,
+        q=1 << 64,
+        sigma_e=7.069849454709433e-6 * (1 << 64),
+        sigma_s=0.5,
+        m_samples=1484,
+        notes="Zama TFHE-rs PARAM_MESSAGE_2_CARRY_2_KS_PBS default LWE profile (n=742, q=2^64, binary key)",
+    ),
+    "Hawk-512-Round2": SchemeProfile(
+        name="Hawk-512-Round2",
+        scheme="mlwe_sig",
+        n=512,
+        k=1,
+        q=18433,
+        sigma_e=1.5,
+        sigma_s=1.5,
+        m_samples=1024,
+        notes="NIST Additional Signatures Round-2 Hawk-512 (n=512, sigma_PK=1.5 Q-ary proxy alongside Module-LIP)",
+    ),
+    "Hawk-1024-Round2": SchemeProfile(
+        name="Hawk-1024-Round2",
+        scheme="mlwe_sig",
+        n=1024,
+        k=1,
+        q=18433,
+        sigma_e=1.5,
+        sigma_s=1.5,
+        m_samples=2048,
+        notes="NIST Additional Signatures Round-2 Hawk-1024 (n=1024 Q-ary proxy alongside Module-LIP)",
+    ),
 }
 
 
@@ -414,12 +491,16 @@ def core_svp_usvp_beta(
 
     if best_beta >= 10**9:
         best_beta = n_eff + min(m_avail, n_eff)
+    lat_d = (best_m + 1) if uniform_mod_q_secret else (n_eff + best_m + 1)
+    cl_bits = round(CORE_SVP_CLASSICAL * best_beta, 2)
+    gate_bits = round(cl_bits + math.log2(max(8, 8 * lat_d)) + 8.0, 2)
     return {
         "optimal_m_sub": best_m,
-        "lattice_dim": (best_m + 1) if uniform_mod_q_secret else (n_eff + best_m + 1),
+        "lattice_dim": lat_d,
         "beta_core_svp": best_beta,
-        "classical_bits": round(CORE_SVP_CLASSICAL * best_beta, 2),
+        "classical_bits": cl_bits,
         "quantum_bits": round(CORE_SVP_QUANTUM * best_beta, 2),
+        "gate_bits_est": gate_bits,
     }
 
 
@@ -554,16 +635,40 @@ def check_structural_vulnerabilities(prof: SchemeProfile, classical: Dict[str, o
         bal_est = core_svp_usvp_beta(prof.n_secret, prof.m_samples or 2 * prof.n_secret, prof.log2_q, prof.sigma_e, omega=1.0)
         gain = round(bal_est["classical_bits"] - unbal_est["classical_bits"], 2)
         if gain >= 1.5:
-            alerts.append({
-                "id": "UNBALANCED_OMEGA_SECRET",
-                "severity": "HIGH" if gain < 15.0 else "CRITICAL",
-                "theorem": "Ch. 5 Bead 55 (Bai-Galbraith omega-Balanced Kannan)",
-                "detail": (
-                    f"Unbalanced secret omega = sigma_e/sigma_s = {omega:.2f} reduces Core-SVP cost by "
-                    f"{gain} bits (from {bal_est['classical_bits']} naive to {unbal_est['classical_bits']} balanced)."
-                ),
-                "metrics": {"omega": round(omega, 3), "classical_bit_gain": gain},
-            })
+            if unbal_est["classical_bits"] < 80.0:
+                alerts.append({
+                    "id": "UNBALANCED_OMEGA_SECRET",
+                    "severity": "HIGH" if gain < 15.0 else "CRITICAL",
+                    "theorem": "Ch. 5 Bead 55 (Bai-Galbraith omega-Balanced Kannan)",
+                    "detail": (
+                        f"Unbalanced secret omega = sigma_e/sigma_s = {omega:.2f} reduces Core-SVP cost by "
+                        f"{gain} bits (from {bal_est['classical_bits']} naive to {unbal_est['classical_bits']} balanced)."
+                    ),
+                    "metrics": {"omega": round(omega, 3), "classical_bit_gain": gain},
+                })
+            else:
+                alerts.append({
+                    "id": "BAI_GALBRAITH_ACCOUNTED",
+                    "severity": "INSULATED",
+                    "theorem": "Ch. 5 Bead 55 (Bai-Galbraith Accounted)",
+                    "detail": (
+                        f"Small/binary-ternary key omega = {omega:.2f} (-{gain}b vs unscaled) is already reflected "
+                        f"in Core-SVP={unbal_est['classical_bits']}b (gate ~{unbal_est['gate_bits_est']}b)."
+                    ),
+                    "metrics": {"omega": round(omega, 3), "classical_bit_gain": gain},
+                })
+
+    # 3b. Overstretched RLWE/FHE modulus check (exceeding HEStd ~109b/4096 ratio -> CoreSVP < 80b)
+    if prof.scheme == "rlwe" and classical["classical_bits"] < 80.0:
+        alerts.append({
+            "id": "HE_STD_OVERSTRETCHED_RLWE",
+            "severity": "CRITICAL",
+            "theorem": "HomomorphicEncryption.org uSVP Modulus Bound",
+            "detail": (
+                f"RLWE modulus log2(q)={prof.log2_q:.1f} at ring degree n={prof.n} collapses classical Core-SVP "
+                f"to beta={classical['beta_core_svp']} ({classical['classical_bits']}b < 80.0b threshold)."
+            ),
+        })
 
     # 4. Orthogonal Direct-Sum Commutant Split check (Ch. 6 Thm 31.1/33.2)
     if prof.has_orthogonal_split and prof.max_orthogonal_block is not None:
@@ -719,6 +824,21 @@ def export_lean_certificate(audit_report: Dict[str, object], out_path: str) -> s
         lines += [
             "-- Below anisotropic Wall 2 crossover (d < 2942), Paper 5 prep exceeds 0.146*d:",
             "theorem wall2_resists_anisotropic_prep : part5PrepX100 > classicalPrepX100 := by",
+            "  decide",
+            "",
+        ]
+    else:
+        lines += [
+            "-- Above 2942-dim FHE/high-rank regime, verify positive-exponent Core-SVP and dLat >= 2942:",
+            f"theorem fhe_high_dim_regime : dLat ≥ {ANISO_CROSSOVER_DIM} ∧ classicalBitsX100 > 0 := by",
+            "  decide",
+            "",
+        ]
+    if "HE_STD_OVERSTRETCHED_RLWE" in crit_ids:
+        lines += [
+            "def minSafeCoreSvpX100 : Nat := 8000",
+            "-- Overstretched RLWE modulus drops Core-SVP security strictly below 80-bit floor:",
+            "theorem he_std_overstretch_break : classicalBitsX100 < minSafeCoreSvpX100 := by",
             "  decide",
             "",
         ]
